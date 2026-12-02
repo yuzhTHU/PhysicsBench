@@ -1,0 +1,20 @@
+﻿benchmark,first_public,venue_year,evidence,url,index_date
+SciCode,2024-07-16,NeurIPS 2024,独立公开 fork 的创建记录（不把更早的草稿部署当作确定发布）,https://api.github.com/repos/codestoryai/SciCode,2024-07-18
+Gravity-Bench,2025-01-31,ICML 2025,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2501.18411,2025-01-30
+TPBench,2025-02-25,MLST 2025,预印本 DOI 公开登记（UTC；首版投稿日期更早）,https://api.datacite.org/dois/10.48550/arxiv.2502.15815,2025-02-19
+AstroVisBench,2025-05-21,NeurIPS 2025,项目网站部署记录（该版含 benchmark 说明和榜单；早于预印本）,https://api.github.com/repos/AstroVisBench/astrovisbench.github.io/deployments/2530767641,2025-05-26
+PhySense,2025-06-02,NeurIPS Workshop 2025,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2505.24823,2025-05-30
+PhysGym,2025-07-22,NeurIPS 2025,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2507.15550,2025-07-21
+CMPhysBench,2025-08-26,ICLR 2026,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2508.18124,2025-08-25
+CritPt,2025-10-01,arXiv 2025,首版预印本 DOI 公开登记（UTC；图中为 v2 题量）,https://api.datacite.org/dois/10.48550/arxiv.2509.26574,2025-09-30
+CMT-Benchmark,2025-10-08,ICLR 2026,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2510.05228,2025-10-06
+NewtonBench,2025-10-09,ICLR 2026,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2510.07172,2025-10-08
+FrontierScience – Physics,2025-12-16,arXiv 2026,OpenAI 发布基准与物理任务（先于 2026 年预印本）,https://openai.com/index/frontierscience/,2025-12-16
+QMBench,2025-12-24,arXiv 2025,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2512.19753,2025-12-19
+PRBench,2026-03-31,arXiv 2026,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2603.27646,2026-03-29
+QMP-Bench,2026-04-02,PRX Intelligence 2026,预印本 DOI 公开登记（UTC；期刊后续接收）,https://api.datacite.org/dois/10.48550/arxiv.2604.00149,2026-03-31
+PRL-Bench,2026-04-20,arXiv 2026,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2604.15411,2026-04-16
+DiscoverPhysics,2026-05-26,NeurIPS 2026,预印本 DOI 公开登记（UTC；会议后续接收）,https://api.datacite.org/dois/10.48550/arxiv.2605.26087,2026-05-25
+FrontierPhysics,2026-07-27,arXiv 2026,作者公开预览站部署（当时 4 题；图中为后续版 56 题）,https://github.com/wenjun-ke/frontierphysics-site/actions/runs/30270085286,2026-11-04
+Terminal-Bench-Science,2026-08-26,GitHub 2026,GitHub 首个 v0.1.0 正式发布（不是先前的征稿）,https://github.com/harbor-framework/terminal-bench-science/releases/tag/v0.1.0,2026-08-27
+TheoPhysEval,2026-10-14,arXiv 2026,预印本 DOI 公开登记（UTC）,https://api.datacite.org/dois/10.48550/arxiv.2610.16733,2026-10-09

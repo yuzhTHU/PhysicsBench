@@ -1,0 +1,945 @@
+﻿Benchmark,版本或赛道,题目 ID 或行序,标题或备注,提交选项,提交数值,提交公式,提交可调用函数,提交科学程序,提交科学报告,提交科学产物,其他固定短答,原始来源
+PRL-Bench,2026-08 · 人工主类,0,Transient and Steady-State Quantum Chaos in Dissipative Light-Matter Systems: Dynamical Diagnostics Beyond Spectral Statistics,0,1,0,0,0,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,1,Symmetry Oscillations in SU(2)-Breaking One-Dimensional Bosonic Quantum Mixtures,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,2,Mechanical Squeezed-Fock Qubit: Exponentially Enhanced Anharmonicity via Two-Phonon Driving for Quantum Weak-Force Sensing,0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,3,Ab Initio Quantized Quasinormal Mode Theory of Dissipation in the Broadband and Ultrastrong Coupling Regimes of Cavity Quantum Electrodynamics,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,4,"Floquet Band Structure, Negative Local Density of States, and Broadband Dipole Absorption in Dispersive Photonic Time Crystals",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,5,"Quantum Time Crystals from Chiral Solitons in Atomic Bose-Einstein Condensates: Mean-Field Theory, Exact Few-Body Solutions, and the Page-Wootters Mechanism",0,1,1,0,0,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,6,"Geometrical Programming of Dipolar Spin Dynamics: Magic-Angle Decoherence Suppression, Geometric Echoes, and Rearrangement-Enhanced Spin Squeezing in Molecular Tweezer Arrays",0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,7,Frequency-Domain Berry Curvature and Geometric Deflection of Wave Packets in Adiabatically Time-Varying Magnetoplasmon Systems,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,8,"Casimir-Lifshitz Ground-State Energy in Fabry-Perot Cavities: Nonperturbative Macroscopic QED, Static Screening, and Breakdown of Single-Mode Descriptions",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,9,"Driven-Dissipative Landau Polaritons: Coupled-Oscillator Reduction, Entanglement Spectroscopy, and Nonequilibrium Quantum Dynamics",0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,10,"Disorder-Induced Photon Antibunching and Nearly Perfect Photon Blockade in Multi-Qubit Waveguide QED: Second-Order Correlations, Monte Carlo Statistics, and Destructive Interference Mechanism",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,11,Optimal Bayesian Inference and Real-Time Nonlinear Kalman Filtering for Larmor Frequency Tracking in a Spin-Precession Magnetometer under Free-Induction Decay,0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,12,"Disorder-promoted frequency synchronization and stability transitions in delay-coupled semiconductor laser networks: stationary multistability, numerical integration of Lang-Kobayashi delay differential equations, and linear stability phase diagrams with Chebyshev spectral collocation",0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,13,"Hybrid Acousto-Optical Spin Control in Quantum Dots: Jacobi-Anger Expansion, Adiabatic Elimination, and Lindblad Simulation of Gate Fidelity",0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,14,Asymmetric detuned π-2π-π Rydberg gate protocol: Conditional phase accumulation and time-optimal control in the weak blockade regime,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,15,"Multipartite Bell Nonclassicality from Interwoven Frustrated Parametric Down-Conversion: Output-State Reconstruction, Lifted Clauser-Horne Violation, and GHZ-Type Paradox",0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,16,"Near-Field Interference Order and Coherence Tomography in One-Dimensional Bose-Condensed Chains: Talbot Revival, Random-Phase Spectral Structuring, and Correlation-Length Metrology",0,1,0,0,0,1,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,17,High-Order Perfect Absorption without Exceptional Points via Asynchronous Coherent Input: Delay-Induced Momentum-Sensitive Interference and Absorption Lineshape Reshaping,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,18,"Semiclassical Convergence Dynamics in the Quantum Rabi Model: Trace Distance, Entanglement Entropy, and Quantum-Corrected Floquet Dynamics Scaling Laws for Displaced Fock States",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,19,Counterdiabatic Optimization of Dicke-State Preparation via Rapid Adiabatic Passage in Collective Spin Systems,0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,20,Dimensionality-Driven Enhancement of Eccentric Black Hole Mergers: From 2D-vs-3D Scattering Geometry to Gravitational-Wave Spin-Orbit Tilt Observables,0,1,0,0,1,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,21,"Dynamics of Gap Formation in Cold Stellar Streams from Dark Matter Subhalo Impacts: Impulse Approximation, Angle-Frequency Evolution, and Density Plateau Physics",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,22,Dimensionality-Induced Enhancement of Eccentric Black Hole Mergers in AGN Disk Environments: From Binary-Single Scattering Geometry to Observable Gravitational-Wave Signatures,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,23,Temporal Coherence and Spatial Localization of Supernova-Neutrino-Boosted Dark Matter Signatures from Galactic Core-Collapse Events,0,1,1,0,0,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,24,"Rotating Black Holes in Dark Matter Halos: Einstein Cluster Model, Spin-Dependent Metric Deformations, and Observational Signatures via Shadow and Orbital Dynamics",0,1,0,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,25,Resonant Sterile Neutrino Dark Matter Production with Large Lepton Flavor Asymmetries: Narrow-Width Analysis of the Shi-Fuller Mechanism,0,1,1,0,0,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,26,Spectral-modal construction of scalar fields on Kerr black holes in scalar-Gauss-Bonnet gravity across all subextremal spins,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,27,"Causal Relativistic Thermoelectric Transport: Charge Separation, Joule Heating Asymmetry, and Charge Stratification in Accelerating Frames and Compact Stars",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,28,Renormalized angular momentum and factorized gravitational waveforms from the confluent Heun equation: anomalous dimensions of black hole multipole moments,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,29,Unruh-DeWitt detector response in a position-superposed BTZ black hole spacetime: quantum reference frame analysis and interference signatures,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,30,Twisting Operator as a Diagnostic for Gapless Phases in SO(3)-Symmetric Spin Chains,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,31,Intra-Unit-Cell Pairing and Topological Superconductivity Mediated by Altermagnetic Fluctuations,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,32,Interacting Dirac Magnons in Honeycomb Ferromagnets: Perturbation Theory Beyond the Thermal Magnon Approximation,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,33,"Deterministic Switching of the Neel Vector by Asymmetric Spin Torque: Lagrangian Formalism, Phase Diagrams, and Macro-Spin Simulations",0,0,1,0,0,1,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,34,Anisotropic Josephson Coupling of d-Vectors in Triplet Superconductors from Frustrated Spin Textures,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,35,"Quantum Geometric Contributions to Superfluid Stiffness: Bounds, Saturation Conditions, and the Role of Broken Galilean Invariance in Time-Reversal Symmetric Superconductors",0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,36,Striped Excitonic Supersolid in Anisotropic Semiconductors with Screened Dipole-Dipole Interactions,0,1,0,0,0,1,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,37,Semidefinite Programming Relaxations for Unsupervised Quantum Phase Transition Detection in Spin Systems,0,1,0,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,38,Miniband Generation and Topological Band Engineering in Acoustoelectric Superlattices on Massive Graphene,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,39,Stabilizer Renyi Entropy as a Universal Probe of Conformal Defect Fusion Rules in Critical Spin Chains,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,40,Chiral Wigner Crystal Phases Induced by Berry Curvature in Bernal Bilayer Graphene,0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,41,Floquet Spin Splitting and Bath-Controlled Spin Generation in Collinear Antiferromagnets,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,42,Non-Abelian Chern Band in Rhombohedral Graphene Multilayers,0,1,0,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,43,"Structural Twirls, Chirality Frustration, and Hysteresis in Relaxed Moire Heterobilayers: Continuum Elasticity, Lattice $\phi^4$ Theory, and Numerical Exploration",0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,44,Effective Delocalization and Perturbative Structure of the 1D Anderson Model with Stealthy Disorder,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,45,"Orbital Magnetization of Correlated Moire Systems: Hartree-Fock Extension, Kane-Mele-Hubbard Benchmark, and Twist-Angle Dependence",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,46,"Mode Decomposition, Thermal Diffusion Equation, and Non-Trivial Wiedemann-Franz Law Breakdown in a One-Dimensional Coulomb Island Chain in the Heat Coulomb Blockade Regime",0,0,1,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,47,Temporal Entanglement Transitions in the Periodically Driven Ising Chain,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,48,"Microwave Circulation in an Extended Josephson Junction Ring: Fluxon Bands, Mode Splitting, and Temporal Coupled-Mode Theory",0,1,0,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,49,"Non-Hermitian Multichannel Kondo Effect: Renormalization Group, Boundary Conformal Field Theory, and Universal Anomalous Conductance Driven by Dissipation-Correlation Interplay",0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,50,Quasiparticle Lifetime and Spectral Function of a Topological Heavy Fermion Mott Semimetal: Hubbard-III Theory of Correlation-Driven Dispersion and Damping in Flat Bands with Concentrated Berry Curvature,0,0,1,0,0,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,51,"Thermal fluctuation effects on the Casimir torque between birefringent plates: high-temperature limit, angular anomaly, and sign reversal control",0,1,1,0,0,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,52,Non-Hermiticity induced fractional nonlinear Thouless pumping: Chern number analysis and soliton dynamics in the non-Hermitian Rice-Mele model,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,53,"Universal low-temperature depletion of superfluid density without Galilean symmetry: Popov's hydrodynamic theory, anharmonic corrections, and the breakdown of the phonon-wind paradigm",0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,54,"Thermodynamics of SU(N) Yang-Mills Plasma in the Large-N Limit: Lattice Integral Method, Trace Anomaly Scaling, and AdS/CFT Phenomenology",0,1,0,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,55,"First Global Extraction of Transverse-Momentum-Dependent Helicity Distributions: TMD Factorization, Wigner Rotation Dynamics, and Nucleon Spin Structure",0,0,1,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,56,"Next-to-Next-to-Leading Order QCD Corrections to Semi-Inclusive Deep-Inelastic Scattering: Analytical Coefficient Functions, Infrared Structure, and Precision Phenomenology",0,0,1,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,57,"Polarized Semi-Inclusive Deep-Inelastic Scattering at Next-to-Next-to-Leading Order: Spin-Dependent Coefficient Functions, Flavor Decomposition of the Proton Spin, and Precision QCD Phenomenology",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,58,"Neural-Network Variational Monte Carlo for Multiquark Bound States: Color Coupling, Confinement, and the Molecular-to-Compact Transition",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,59,Integrable Spin Chains in Angular Dipole-Deformed Maximally Supersymmetric Yang-Mills Theory via Drinfel'd Twist Formalism,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,60,"Gluon Fragmentation into Heavy Quarkonium at Next-to-Leading Order: DGLAP Evolution via Laplace Transform, Non-Relativistic QCD Factorization, and Phenomenology of Quarkonium Production at High Transverse Momentum",0,0,1,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,61,Krylov Winding and Emergent Phase Coherence in Finite-Temperature Operator Growth,0,0,1,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,62,Non-Local Orbital-Free Density Functional Theory for Nuclear Shell Effects: Kinetic Energy Functional Construction via Linear Response Theory and the Challenge of Quantum Shell Structure without Auxiliary Orbitals,0,0,1,0,1,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,63,Hawking Thermality at the Roots of the Double Copy: Color-Thermal Spectrum in Non-Abelian Gauge Theory and Semi-Classical Black Hole Radiation,0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,64,Generalized Effective Range Expansion with Left-Hand Cut: Higher-Order Extension and Relativistic Formulation for Near-Threshold Two-Body Scattering,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,65,Shallow $T_{bc}$ bound states and HQSS spin partners from EFT analysis of $B^{(*)}\bar{D}^{(*)}$ finite-volume spectra,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,66,Quantifying the Coherence-to-Entanglement Conversion Driven by Newtonian Gravity in Spatially Superposed Test Masses via Quantum Resource Theory,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,67,"Statistical Mechanics of Quarkyonic Matter at Finite Temperature: Density of States, Jacobian Thermodynamics, and Phase Structure",0,1,0,0,1,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,68,Non-Hermitian dynamics in two-flavor neutrino oscillations: bi-orthonormal G-metric versus trace-preserving density matrix prescription across PT-symmetry regimes,0,0,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,69,"UV-Complete Wedge in Fifth-Force Parameter Space from Asymptotically Safe O(N) Scalar-Tensor Gravity: Critical Coupling, Marginality Breaking, and Experimental Falsifiability",0,1,0,0,1,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,70,Quantifying Imaginarity of Quantum Operations: Norm-Based and Weight-Based Resource Measures,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,71,"Roughening Transition of Entanglement Membranes in (3+1)-Dimensional Quantum Circuits: Scaling Theory, Tilted Regime, and Fluctuation Diagnostics",0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,72,"Energy Spectra of Compressed Quantum States: Stable Schmidt Rank, Entanglement Constraints, and Inverse-Square Spectral Decay",0,1,0,1,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,73,"Quantum Skyrmion Qudit: Ince-Strutt Spectrum, Adiabatic Density-Matrix Evolution, and l1-Norm Coherence in a Triangular-Lattice Magnet",0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,74,Quantum Advantage in Identifying the Parity of Permutations with Certainty,0,0,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,75,The Multiqubit Elegant Joint Measurement: Constructing and Classifying Tetrahedrally Symmetric Entangled Bases via Phase Polynomials and the Clifford Hierarchy,0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,76,Constant Commutative-Depth Synthesis of Clifford Operations: Efficient Prefix Sum Circuits and Depth/Size Trade-off Lower Bounds,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,77,Geometric Diagram Method for Generic Bell Inequalities with Multiple Observables in Tripartite Systems,0,1,0,0,1,0,1,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,78,Harnessing Non-convex Quantum Correlations of Independent Qubits via Uncertainty Relations,0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,79,Entanglement as a Resource for Antidiscrimination of Quantum Measurements in Even Dimensions,0,1,0,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,80,"Unified-Entropy Concentratable Entanglements: Computation, Ordering Relations, and Entanglement Detection",0,1,0,1,0,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,81,"General Quantum Backflow: Classical Bounds, Unified Kernel Formulation, and Supremum of Nonclassical Probability Transport for Arbitrary Momentum Distributions",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,82,Quantum Braess's Paradox: Noncooperative LOCC Protocols and Counterintuitive Fidelity Reduction in Entanglement Networks,0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,83,Nonadiabatic Self-Healing of Trotter Errors in Digitized Counterdiabatic Dynamics,0,1,0,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,84,"Run-Length Certificates in Quantum Learning: Stopping-Time Sample Complexity, Search-Certification Decomposition, and Classification-Noise Thresholds",0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,85,"Non-perturbative switching rates in bistable open quantum systems: Keldysh path integral, hidden time-reversal symmetry, and the time-reversed instanton Ansatz",0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,86,"Chaos-assisted tunneling in Kerr-cat qubits: Floquet quasienergy splitting, semiclassical WKB theory, and fundamental coherence limits from mixed phase-space dynamics",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,87,"Verified Spectral Computation for Non-Hermitian Systems: Locally Trivial Pseudospectra, Rectangular Truncations, and the Imaginary Cubic Oscillator",0,1,0,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,88,"Device-Independent Quantum Secret Sharing via Multiparty Pseudo-Telepathy Parity Game: Combinatorial Structure, Key Rate, and Round Efficiency",0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,89,Robustness of Self-Testing Protocols for Multipartite GHZ States via the STOPI Method,0,1,0,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,90,Open-ensemble Hamiltonian Monte Carlo for crystalline point defects and entropy-stabilized grain-boundary phases,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,91,"Boundary-Layer Emergence, Nonuniform Convergence, and Essential Scaling in the Nonperturbative Functional Renormalization Group Approach to the Lower Critical Dimension of the Ising Universality Class",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,92,"Balancing Condition and Quenched Disorder in Binary-Choice Dynamics: Equivalence, Dimensional Reduction, and Emergent Oscillations",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,93,"Hyperuniformity exponent in two-dimensional jammed packings: structure factor scaling, real-space density fluctuations, and the mean-field origin of $\alpha$ = 2/3",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,94,"Harnessing Higher-Dimensional Fluctuations in Information Engines: Feedback Cooling, Dimensional Scaling, and the Modularization of Measurement and Free-Energy Storage",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,95,Diverging Conditional Correlation Lengths in Classical Heating Dynamics,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,96,Duality of Dissipation-Coherence Trade-off and Thermodynamic Speed Limit for Stochastic Limit Cycles via Thermodynamic Uncertainty Relations,0,0,1,0,1,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,97,"Coherence-induced deep thermalization transition in random permutation quantum dynamics: phase boundary derivation, numerical detection via projected ensemble moments, and universality from inverse participation ratio scaling",0,1,1,0,1,0,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,98,"Friction-induced scale-selection in the extended Cahn-Hilliard model for zonal staircase: linear stability, nonlinear heuristics, and spectral simulation",0,0,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRL-Bench,2026-08 · 人工主类,99,"Mutual Linearity of Probabilities and Observables in Perturbed Steady-State Markov Networks: Adjugate Susceptibilities, Spanning-Tree Bounds, and Thermodynamic Constraints",0,1,1,0,0,1,0,0,https://huggingface.co/datasets/AdrianMiao/PRL_Bench
+PRBench,当前公开版 · Full,task_bude_2021,"Accelerating simulations of electromagnetic waves in hot, magnetized fusion plasmas",0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_davighi_2024,Topological Portal to the Dark Sector,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_dimitrov_2000,Chirality of Nuclear Rotation,0,0,0,0,1,1,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_dong_2025,Enhanced nonlinear Hall effect by Cooper pairs near the superconducting phase transition,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_fu_2001,Classical collisional trajectories as the source of strong-field double ionization of helium in the knee regime,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_fu_2008,Energetic-Particle-Induced Geodesic Acoustic Mode,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_fukushima_2004,Chiral effective model with the Polyakov loop,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_gralla_2018,Observational Signature of High Spin at the Event Horizon Telescope,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_harris_1989,Lasers without Inversion: Interference of Lifetime-Broadened Resonances,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_harris_1999,Nonlinear Optics at Low Light Levels,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_ishikawa_1982,The glueball mass spectrum in QCD: first results of a lattice Monte Carlo calculation,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_kolb_2003,Hydrodynamic description of ultrarelativistic heavy-ion collisions,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_li_2014,Classical-Quantum Correspondence for Above-Threshold Ionization,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_lin_2020,Bootstraps to Strings: Solving Random Matrix Models with Positivity,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_liu_2025,Scattering Entanglement Entropy and Its Implications for Electroweak Phase Transitions,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_luscher_1991,Signatures of unstable particles in finite volume,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_monmayrant_2010,A newcomer's guide to ultrashort pulse shaping and characterization,0,0,0,0,1,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_parke_1986,Amplitude for n-Gluon Scattering,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_ratti_2006,Phases of QCD: Lattice thermodynamics and a field theoretical model,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_roothaan_1960,Self-Consistent Field Theory for Atomic Systems,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_rosenbluth_1998,Poloidal Flow Driven by Ion-Temperature-Gradient Turbulence in Tokamaks,0,1,0,0,1,1,0,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_shvetsov_2016,Semiclassical two-step model for strong-field ionization,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_vautherin_1972,Hartree-Fock Calculations with Skyrme's Interaction. I. Spherical Nuclei,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_wang_2015,Quantum Computation under Micromotion in a Planar Ion Crystal,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_white_1993,Density-matrix algorithms for quantum renormalization groups,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_wu_2013,Time-domain Perspective on Autler-Townes Splitting in Attosecond Transient Absorption,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_wu_2018,Noise analysis for high-fidelity quantum entangling gates in an anharmonic linear Paul trap,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_wu_2021,High-fidelity entangling gates in a three-dimensional ion crystal under micromotion,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_xie_2025,Developing a linear fluid plasma model with accurate kinetic Bernstein waves: A first step,0,0,0,0,1,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_xue_2023,Generalized Quantum Measurements on a Higher-Dimensional System via Quantum Walks,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+PRBench,当前公开版 · Full,task_yee_1966,Numerical Solution of Initial Boundary Value Problems Involving Maxwell's Equations in Isotropic Media,0,0,0,0,0,0,1,0,https://huggingface.co/datasets/Rise-AGI/PRBench/blob/main/tasks.jsonl
+CMT-Benchmark,v2.1.0,0,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,1,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,2,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,3,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,4,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,5,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,6,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,7,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,8,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,9,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,10,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,11,,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,12,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,13,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,14,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,15,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,16,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,17,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,18,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,19,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,20,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,21,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,22,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,23,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,24,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,25,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,26,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,27,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,28,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,29,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,30,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,31,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,32,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,33,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,34,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,35,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,36,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,37,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,38,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,39,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,40,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,41,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,42,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,43,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,44,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,45,,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,46,,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,47,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,48,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMT-Benchmark,v2.1.0,49,,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark
+CMPhysBench,公开题库,1,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,2,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,3,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,4,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,5,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,6,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,7,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,8,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,9,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,10,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,11,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,12,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,13,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,14,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,15,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,16,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,17,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,18,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,19,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,20,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,21,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,22,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,23,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,24,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,25,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,26,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,27,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,28,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,29,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,30,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,31,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,32,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,33,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,34,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,35,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,36,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,37,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,38,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,39,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,40,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,41,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,42,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,43,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,44,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,45,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,46,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,47,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,48,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,49,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,50,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,51,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,52,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,53,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,54,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,55,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,56,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,57,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,58,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,59,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,60,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,61,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,62,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,63,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,64,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,65,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,66,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,67,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,68,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,69,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,70,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,71,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,72,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,73,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,74,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,75,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,76,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,77,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,78,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,79,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,80,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,81,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,82,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,83,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,84,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,85,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,86,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,87,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,88,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,89,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,90,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,91,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,92,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,93,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,94,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,95,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,96,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,97,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,98,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,99,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,100,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,101,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,102,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,103,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,104,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,105,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,106,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,107,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,108,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,109,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,110,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,111,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,112,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,113,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,114,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,115,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,116,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,117,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,118,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,119,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,120,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,121,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,122,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,123,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,124,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,125,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,126,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,127,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,128,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,129,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,130,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,131,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,132,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,133,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,134,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,135,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,136,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,137,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,138,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,139,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,140,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,141,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,142,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,143,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,144,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,145,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,146,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,147,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,148,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,149,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,150,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,151,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,152,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,153,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,154,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,155,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,156,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,157,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,158,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,159,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,160,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,161,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,162,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,163,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,164,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,165,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,166,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,167,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,168,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,169,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,170,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,171,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,172,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,173,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,174,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,175,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,176,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,177,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,178,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,179,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,180,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,181,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,182,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,183,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,184,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,185,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,186,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,187,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,188,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,189,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,190,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,191,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,192,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,193,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,194,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,195,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,196,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,197,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,198,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,199,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,200,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,201,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,202,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,203,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,204,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,205,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,206,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,207,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,208,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,209,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,210,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,211,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,212,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,213,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,214,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,215,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,216,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,217,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,218,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,219,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,220,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,221,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,222,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,223,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,224,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,225,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,226,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,227,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,228,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,229,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,230,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,231,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,232,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,233,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,234,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,235,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,236,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,237,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,238,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,239,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,240,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,241,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,242,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,243,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,244,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,245,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,246,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,247,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,248,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,249,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,250,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,251,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,252,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,253,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,254,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,255,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,256,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,257,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,258,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,259,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,260,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,261,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,262,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,263,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,264,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,265,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,266,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,267,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,268,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,269,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,270,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,271,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,272,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,273,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,274,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,275,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,276,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,277,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,278,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,279,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,280,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,281,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,282,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,283,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,284,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,285,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,286,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,287,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,288,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,289,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,290,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,291,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,292,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,293,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,294,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,295,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,296,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,297,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,298,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,299,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,300,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,301,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,302,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,303,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,304,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,305,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,306,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,307,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,308,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,309,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,310,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,311,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,312,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,313,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,314,Interval,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,315,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,316,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,317,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,318,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,319,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,320,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,321,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,322,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,323,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,324,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,325,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,326,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,327,Interval,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,328,Interval,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,329,Interval,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,330,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,331,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,332,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,333,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,334,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,335,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,336,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,337,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,338,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,339,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,340,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,341,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,342,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,343,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,344,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,345,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,346,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,347,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,348,Tuple,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,349,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,350,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,351,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,352,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,353,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,354,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,355,Tuple,0,?,?,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,356,Tuple,0,?,?,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,357,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,358,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,359,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,360,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,361,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,362,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,363,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,364,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,365,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,366,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,367,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,368,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,369,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,370,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,371,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,372,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,373,Tuple,0,?,?,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,374,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,375,Tuple,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,376,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,377,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,378,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,379,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,380,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,381,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,382,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,383,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,384,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,385,Tuple,0,?,?,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,386,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,387,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,388,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,389,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,390,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,391,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,392,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,393,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,394,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,395,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,396,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,397,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,398,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,399,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,400,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,401,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,402,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,403,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,404,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,405,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,406,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,407,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,408,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,409,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,410,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,411,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,412,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,413,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,414,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,415,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,416,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,417,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,418,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,419,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,420,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,421,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,422,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,423,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,424,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,425,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,426,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,427,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,428,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,429,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,430,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,431,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,432,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,433,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,434,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,435,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,436,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,437,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,438,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,439,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,440,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,441,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,442,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,443,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,444,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,445,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,446,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,447,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,448,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,449,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,450,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,451,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,452,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,453,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,454,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,455,Tuple,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,456,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,457,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,458,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,459,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,460,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,461,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,462,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,463,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,464,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,465,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,466,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,467,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,468,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,469,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,470,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,471,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,472,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,473,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,474,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,475,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,476,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,477,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,478,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,479,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,480,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,481,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,482,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,483,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,484,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,485,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,486,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,487,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,488,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,489,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,490,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,491,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,492,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,493,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,494,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,495,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,496,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,497,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,498,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,499,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,500,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,501,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,502,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,503,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,504,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,505,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,506,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,507,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,508,Numeric,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,509,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,510,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,511,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,512,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,513,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,514,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,515,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,516,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,517,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,518,Equation,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,519,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+CMPhysBench,公开题库,520,Expression,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/weidawang/CMPhysBench
+QMBench,2025-08-26 快照,0,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,1,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,2,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,3,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,4,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,5,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,6,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,7,官网从 0 开始的行序 · text,1,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,8,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,9,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,10,官网从 0 开始的行序 · text,0,0,1,0,0,1,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,11,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,12,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,13,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,14,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,15,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,16,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,17,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,18,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,19,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,20,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,21,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,22,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,23,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,24,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,25,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,26,官网从 0 开始的行序 · text,0,0,0,0,0,0,1,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,27,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,28,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,29,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,30,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,31,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,32,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,33,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,34,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,35,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,36,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,37,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,38,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,39,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,40,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,41,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,42,官网从 0 开始的行序 · text,0,0,1,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,43,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,44,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,45,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,46,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,47,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,48,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,49,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,50,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,51,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,52,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,53,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,54,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,55,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,56,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,57,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,58,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,59,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,60,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,61,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,62,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,63,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,64,官网从 0 开始的行序 · poscar,0,0,0,0,0,0,1,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,65,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,66,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,67,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,68,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,69,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,70,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,71,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,72,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,73,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,74,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,75,官网从 0 开始的行序 · poscar,0,0,0,0,0,0,1,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,76,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,77,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,78,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,79,官网从 0 开始的行序 · text,0,0,0,0,0,0,0,1,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,80,官网从 0 开始的行序 · text,0,0,1,0,0,1,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,81,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,82,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,83,官网从 0 开始的行序 · poscar,0,0,0,0,0,0,1,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,84,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,85,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,86,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,87,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,88,官网从 0 开始的行序 · poscar,0,0,0,0,0,0,1,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,89,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,90,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,91,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,92,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,93,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,94,官网从 0 开始的行序 · text,0,0,1,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,95,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,96,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,97,官网从 0 开始的行序 · multiple-choice,1,0,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,98,官网从 0 开始的行序 · numeric,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,99,官网从 0 开始的行序 · text,0,0,1,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,100,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,101,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+QMBench,2025-08-26 快照,102,官网从 0 开始的行序 · text,0,1,0,0,0,0,0,0,https://bench.science/published/c7a1d16a-447c-45ad-b194-5cf13857316c
+FrontierScience–Physics,Olympiad · 公开 gold,1,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,2,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,3,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,4,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,5,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,6,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,7,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,8,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,9,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,10,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,11,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,12,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,13,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,14,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,15,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,16,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,17,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,18,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,19,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,20,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,21,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,22,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,23,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,24,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,25,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,26,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,27,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,28,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,29,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,30,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,31,仅保留物理题后从 1 开始的行序,1,0,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,32,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,33,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,34,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,35,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,36,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,37,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,38,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,39,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,40,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,41,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,42,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,43,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,44,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,45,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,46,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,47,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,48,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,49,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Olympiad · 公开 gold,50,仅保留物理题后从 1 开始的行序,0,1,0,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,1,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,2,仅保留物理题后从 1 开始的行序,0,1,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,3,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,4,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,5,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,6,仅保留物理题后从 1 开始的行序,0,1,0,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,7,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,8,仅保留物理题后从 1 开始的行序,0,0,0,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,9,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,10,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,11,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,12,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,13,仅保留物理题后从 1 开始的行序,0,0,0,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,14,仅保留物理题后从 1 开始的行序,0,0,0,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,15,仅保留物理题后从 1 开始的行序,0,0,0,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,16,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,17,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,18,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,19,仅保留物理题后从 1 开始的行序,0,0,1,0,0,0,0,0,https://huggingface.co/datasets/openai/frontierscience
+FrontierScience–Physics,Research · 公开 gold,20,仅保留物理题后从 1 开始的行序,0,0,1,0,0,1,0,0,https://huggingface.co/datasets/openai/frontierscience
+Terminal-Bench-Science,v0.1 · 全学科,sparse-network-assimilation,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,hysteretic-aquifer-control,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,duan-thesis,,0,1,0,1,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,hbv-calibration-1,,0,1,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,mendota-ice-phenology,,0,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,stereo-dem-icesat2,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,supraglacial-lake-classification,,1,0,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,masked-spherical-remap,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,reactor-safety-control,,0,1,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,rolling-shutter-oma,,0,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,microarch-modeling,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,navigation-sensor-calibration,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,baseline-free-localization,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,guided-wave-localization,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,inelastic-constitutive-discovery,,1,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,tamp-skill-planning,,0,0,0,1,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,virtual-baseline-localization,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,ambient-rna-correction,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,betalactam-multimodal-transfer,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,cell-lineage-reconstruction,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,cilia-segmentation,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,diag-chipseq,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,genomic-model-ranking,,1,1,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,ont-tn-qc,,1,0,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,protein-active-learning,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,animal-reid,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,ankle-mri-findings,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,clinical-metadata-recovery,,1,0,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,dapi-he-alignment,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,longitudinal-clinical-agent,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,spatial-cell-annotation,,1,0,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,tumor-immune-interface,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,eeg-erp-recovery,,1,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,foraging-cognitive-model,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,mri-harmonization,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,qsm-reconstruction,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,amr-poisson-optimize,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,dna-storage-codec,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,koopman-mfg-id,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,localized-sspd-solver,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,ode-law-discovery,,0,0,1,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,traffic-flux-inversion,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,finite-free-stam,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,gen-turan-paths,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,onsager-ising-lean,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,certified-sparse-regression,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,energy-routing,,0,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,linked-cell-suppression,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,noisy-blackbox-optimization,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,regularized-game-proof,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,highdim-mediation-debiasing,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,small-area-equivalence,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,symbolic-regression,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,3x2pt-inference,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,cmb-cross-inference,,0,1,0,1,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,neo-orbit-determination,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,rv-astrometry-fitting,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,tess-transit-vetting,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,variable-star-vetting,,1,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,geometric-pharmacophore-alignment,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,rdkit-ic-constraints,,0,0,0,1,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,nanoindentation-property-extraction,,0,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,si-fracture-fbc,,0,1,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,stacking-disorder-diffraction,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,xrd-multiphase-qpa,,0,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,frustrated-heisenberg-nqs,,0,1,0,0,0,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,inverse-lithography,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,inverse-waveguide-shape,,0,0,0,0,1,0,0,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,leaky-bloch-meep,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
+Terminal-Bench-Science,v0.1 · 全学科,spin-glass-groundstate,,0,0,0,0,0,0,1,0,https://github.com/harbor-framework/terminal-bench-science/tree/v0.1.0
