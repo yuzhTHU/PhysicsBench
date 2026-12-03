@@ -1,0 +1,847 @@
+problem_id,scinet_subfield,verification_tier,adapter,判读依据,归类理由,选项,数值,简答,公式,函数,科学程序,科学报告,科学产物
+ARXP-30001,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30002,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30003,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30004,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30005,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30006,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30007,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30008,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ARXP-30009,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30010,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30011,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30012,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30013,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30014,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30015,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30016,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30017,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30018,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30019,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30020,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30021,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30022,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30023,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30024,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30025,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30027,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30028,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30029,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30030,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30031,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30032,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30033,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30034,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30035,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30036,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30037,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30038,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30039,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30040,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30041,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30042,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30043,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30044,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30045,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30046,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30047,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30048,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30049,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ARXP-30050,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30051,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30052,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30053,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30054,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ARXP-30055,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30056,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30057,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30058,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30059,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30060,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30061,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30062,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30063,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,摘要提出修改恒星形成律并解释观测到的低质量端，按关系式和模型论证归类。,0,0,0,1,0,0,1,0
+ARXP-30064,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30065,Nuclear Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题名或摘要指向分元素的宇宙线能谱测量，按重建能谱归类。分元素能谱还可提交为各能段的测量值。,0,1,0,0,0,0,0,1
+ARXP-30066,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30067,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30068,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30069,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30070,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30071,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30072,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30073,Nuclear Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题名或摘要指向分元素的宇宙线能谱测量，按重建能谱归类。分元素能谱还可提交为各能段的测量值。,0,1,0,0,0,0,0,1
+ARXP-30074,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30075,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ARXP-30076,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10001,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目追问天体或地外生命的存在性，按可独立核对的观测或探测证据归类。,0,0,0,0,0,0,0,1
+ASTR-10002,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10003,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。比较转动或重联速率时也可提交模型预测的速率或速率比。,0,1,0,0,0,0,1,0
+ASTR-10004,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出土星深部转速。,0,1,0,0,0,0,0,0
+ASTR-10005,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10006,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10007,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10008,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,估计类似太阳系的行星系统出现频率。,0,1,0,0,0,0,0,0
+ASTR-10009,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10010,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目追问天体或地外生命的存在性，按可独立核对的观测或探测证据归类。,0,0,0,0,0,0,0,1
+ASTR-10011,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10012,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10013,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10014,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10015,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10016,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10017,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。比较转动或重联速率时也可提交模型预测的速率或速率比。,0,1,0,0,0,0,1,0
+ASTR-10018,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10019,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10020,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出有限相干长度下共振散射偏振的计算关系及其推导。,0,0,0,1,0,0,0,1
+ASTR-10021,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10022,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10023,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10024,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10027,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10028,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10029,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10030,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10031,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10032,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10035,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10037,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10038,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10039,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10040,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10041,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10042,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10043,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及探测方法、理论意义或可检验性，按开放式分析与讨论归类。,0,0,0,0,0,0,1,0
+ASTR-10044,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。黑洞与宿主星系之间的标度关系可用表达式提交并检验。,0,0,0,1,0,0,1,0
+ASTR-10045,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10046,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。黑洞与宿主星系之间的标度关系可用表达式提交并检验。,0,0,0,1,0,0,1,0
+ASTR-10047,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10048,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10049,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10050,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10051,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10052,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10053,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。候选机制还可给出从秒差距尺度演化到并合所需的时间。,0,1,0,0,0,0,1,0
+ASTR-10054,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注成因或演化过程，按对候选机制及支持证据的解释归类。,0,0,0,0,0,0,1,0
+ASTR-10055,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,按宇宙监督猜想的证明或给出裸奇点的反例归类。,0,0,0,0,0,0,0,1
+ASTR-10056,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,目标为黑洞质量与自旋的统计分布，按数值分布归类。,0,1,0,0,0,0,0,0
+ASTR-10057,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10058,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。检验竞争解释时可提交观测偏差、对齐显著性或模型拟合的定量结果。,0,1,0,0,0,0,1,0
+ASTR-10059,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。检验竞争解释时可提交观测偏差、对齐显著性或模型拟合的定量结果。,0,1,0,0,0,0,1,0
+ASTR-10060,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10061,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10062,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10063,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10064,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10065,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10066,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10067,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10068,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ASTR-10069,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10070,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。检验竞争解释时可提交观测偏差、对齐显著性或模型拟合的定量结果。,0,1,0,0,0,0,1,0
+ASTR-10071,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10072,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10073,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出可能的宇宙尺度或其范围，并分析由可观测区域外推至整个宇宙所依赖的假设。尺寸界限也可写成依赖宇宙学参数的表达式。,0,1,0,1,0,0,1,0
+ASTR-10074,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10075,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10076,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10077,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10078,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10079,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10080,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。,0,0,0,0,0,0,1,0
+ASTR-10082,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及观测与模型的关系，按比较解释及分析其证据归类。检验竞争解释时可提交观测偏差、对齐显著性或模型拟合的定量结果。,0,1,0,0,0,0,1,0
+ASTR-10083,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10084,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10085,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及探测方法、理论意义或可检验性，按开放式分析与讨论归类。,0,0,0,0,0,0,1,0
+ASTR-10086,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+ASTR-10087,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及探测方法、理论意义或可检验性，按开放式分析与讨论归类。,0,0,0,0,0,0,1,0
+ASTR-10088,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目涉及探测方法、理论意义或可检验性，按开放式分析与讨论归类。,0,0,0,0,0,0,1,0
+ASTR-10089,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+ASTR-10090,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目追问天体或地外生命的存在性，按可独立核对的观测或探测证据归类。,0,0,0,0,0,0,0,1
+ASTR-10091,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ASTR-10092,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ASTR-10093,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ASTR-10094,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ASTR-10095,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+ASTR-10096,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-0001,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,专门验收条款,提交量子纠错码的校验矩阵，专用验证器检查对易性、码维数和校验重量。提交码构造时，可一并提交并复算 Stim 测得的容错阈值。,0,1,0,0,0,0,0,1
+PHYS-0002,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,专门验收条款,专门条款接受可证伪的动力学定律，或从幺正演化严格导出玻恩规则的定理，按可核查的理论结果归类。选择动力学定律这条路线时，可提交预测测量偏差的方程。,0,0,0,1,0,0,0,1
+PHYS-0003,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,专门验收条款,验收条款要求用数学推导约束涨落率与衰变率。涨落率和衰变率的界也可以用不等式提交。,0,0,0,1,0,0,0,1
+PHYS-0004,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,专门验收条款,目标给出真空衰变寿命及其不确定度。高圈重整化群演化和反弹作用量计算还可提交可复现的计算程序。,0,1,0,0,0,1,0,0
+PHYS-0005,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,专门验收条款,给出负能量下界的表达式及其证明。仓库收有球对称情形的 Lean 证明。,0,0,0,1,0,0,0,1
+PHYS-0006,Astrophysics & Cosmology,tier2_simulation,python_simulator,专门验收条款,要求可复现的相对论求解器，核查能量守恒和增长率。可同时提交模拟的模增长率与能量守恒偏差，与基准值核对。,0,1,0,0,0,1,0,0
+PHYS-0007,Plasma Physics,tier2_simulation,docker_benchmark,专门验收条款,复现磁流体控制模拟，用公开放电数据核对结果。也可提交模拟达到的密度与 Greenwald 极限之比，用公开放电数据核对。,0,1,0,0,0,1,0,0
+PHYS-0008,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,专门验收条款,从统一理论推导精细结构常数，核对数值和标度依赖。,0,1,0,0,0,0,0,1
+PHYS-0009,Astrophysics & Cosmology,tier2_simulation,python_simulator,专门验收条款,模拟验收条款要求复现谱模型，并与观测灵敏度比较。谱模型可提交分能段的预期信号或灵敏度作数值比较。题干另列霍金谱微观态幺正性的严格证明。,0,1,0,0,0,1,0,1
+PHYS-10001,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10002,Fluid Dynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10003,Fluid Dynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10004,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10005,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10006,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出独立无量纲常数的最少个数，并论证其余常数如何由它们导出。,0,1,0,0,0,0,0,1
+PHYS-10007,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10008,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10009,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-10010,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10011,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10012,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10013,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10014,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10015,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10016,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10017,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10018,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10019,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出可能的宇宙尺度或其范围，并分析由可观测区域外推至整个宇宙所依赖的假设。尺寸界限也可写成依赖宇宙学参数的表达式。,0,1,0,1,0,0,1,0
+PHYS-10020,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。可以给出理论预言的不对称度或能量密度，与观测值直接比较。,0,1,0,0,0,0,1,0
+PHYS-10021,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。,0,0,0,0,0,0,1,0
+PHYS-10022,Nuclear Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。,0,0,0,0,0,0,1,0
+PHYS-10023,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10024,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。,0,0,0,0,0,0,1,0
+PHYS-10025,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10026,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干同时追问额外维度的尺度及其物理起源。,0,1,0,0,0,0,1,0
+PHYS-10027,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。可以提交不同观测方法推断的哈勃常数、误差或两者的差值。,0,1,0,0,0,0,1,0
+PHYS-10028,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。可以给出理论预言的不对称度或能量密度，与观测值直接比较。,0,1,0,0,0,0,1,0
+PHYS-10029,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10030,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10031,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,比较两类中子寿命测量的数值并说明差异。,0,1,0,0,0,0,1,0
+PHYS-10032,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10033,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10034,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10035,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10036,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10037,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10038,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出中微子的绝对质量并用可复核的实验约束判别其性质和质量排序。,0,1,0,0,0,0,0,1
+PHYS-10039,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。中微子通量或捕获率的观测值和预测值可作为定量结果。,0,1,0,0,0,0,1,0
+PHYS-10040,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10041,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。反常磁矩或实测值与理论值之差可作为提交量。,0,1,0,0,0,0,1,0
+PHYS-10042,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10043,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10044,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。带电轻子质量关系可写成代数式，也可提交由测得质量算出的无量纲比值。,0,1,0,1,0,0,1,0
+PHYS-10045,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10046,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目指向可在实验中检验的存在性结论，按能独立复核的实验证据归类。,0,0,0,0,0,0,0,1
+PHYS-10047,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。中微子通量或捕获率的观测值和预测值可作为定量结果。,0,1,0,0,0,0,1,0
+PHYS-10048,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10049,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10050,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10051,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10052,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10053,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10054,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。飞掠或星系旋转速度的观测偏差可以数值或速度曲线提交。,0,1,0,0,0,0,1,0
+PHYS-10055,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目讨论观测现象能否由不同的物理机制或测量偏差解释，按证据分析归类。飞掠或星系旋转速度的观测偏差可以数值或速度曲线提交。,0,1,0,0,0,0,1,0
+PHYS-10056,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10057,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10058,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,给出土星深部转速，同时解释磁层周期性。,0,1,0,0,0,0,1,0
+PHYS-10059,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10060,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10061,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。原初锂丰度的观测值及核合成预测可用于定量比较。,0,1,0,0,0,0,1,0
+PHYS-10062,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10063,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10064,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10065,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10066,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10067,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10068,Fluid Dynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10069,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10070,Fluid Dynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10071,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10072,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10073,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10074,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10075,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-10076,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10077,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10078,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10079,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-10080,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10081,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10082,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10083,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10084,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目指向可在实验中检验的存在性结论，按能独立复核的实验证据归类。,0,0,0,0,0,0,0,1
+PHYS-10085,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10086,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10087,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-10088,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干询问一般量子信道的容量，按刻画其容量的表达式归类。,0,0,0,1,0,0,0,0
+PHYS-10089,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10090,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10091,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10092,Plasma Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10093,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10094,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-10095,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-10096,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10097,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10098,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10099,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,依据题名和题干，按预测三维构象并解释折叠机理归类。,0,0,0,0,0,0,1,1
+PHYS-10100,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10101,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-10102,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10103,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10104,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10105,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干追问机制、起源或物理解释，按对解释及其论据的评议归类。,0,0,0,0,0,0,1,0
+PHYS-10106,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干用贝尔检验的统计显著性表述结果，按可复算的检验统计量归类。用于复算贝尔检验统计量的实验测量记录也可作为提交物。,0,1,0,0,0,0,0,1
+PHYS-10107,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,以双黑洞并合的引力波信号及其探测数据为评价物，可由独立分析复核。双黑洞并合产生的应变波形还可按时间序列提交并比较。,0,1,0,0,0,0,0,1
+PHYS-10108,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,历史条目将双体问题的突破明确定位为可计算的数值相对论解法。双黑洞并合产生的应变波形还可按时间序列提交并比较。,0,1,0,0,0,1,0,0
+PHYS-10109,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,比较恒星与宇宙的年龄估计，并解释冲突如何消解。,0,1,0,0,0,0,1,0
+PHYS-10110,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目指向可在实验中检验的存在性结论，按能独立复核的实验证据归类。,0,0,0,0,0,0,0,1
+PHYS-10111,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目指向可在实验中检验的存在性结论，按能独立复核的实验证据归类。,0,0,0,0,0,0,0,1
+PHYS-10112,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10113,Nuclear Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干直接比较质子电荷半径的测量值。,0,1,0,0,0,0,0,0
+PHYS-10114,Optics & Photonics,tier1_formal,exact_numeric_verifier,题干或摘要判读,可用同一双中子星并合事件的引力波和电磁对应体观测核对短暴起源。,0,0,0,0,0,0,0,1
+PHYS-10115,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干以星系际热气体的观测补足重子预算，按可核查的探测证据归类。热气体中的重子丰度及其对重子预算的贡献可用数值提交。,0,1,0,0,0,0,0,1
+PHYS-10116,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。,0,0,0,0,0,0,1,0
+PHYS-10117,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题目关注物理现象的成因，按对机理、假说及其物理依据的解释归类。中微子通量或捕获率的观测值和预测值可作为定量结果。,0,1,0,0,0,0,1,0
+PHYS-10118,Nuclear Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干将解决差异的证据归于更新的太阳金属丰度测量。,0,1,0,0,0,0,0,0
+PHYS-10119,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,题干或摘要判读,以土星引力场推断内部自转率。,0,1,0,0,0,0,0,0
+PHYS-10120,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,题干或摘要判读,题干给出数学命题或要求严格构造，按可逐步核查的证明或反例归类。,0,0,0,0,0,0,0,1
+PHYS-20007,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20010,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20021,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20047,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-20053,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-20054,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20059,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20060,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20068,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20070,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20075,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。数值电磁求解的场值或误差也可作为结果，与参考解核对。,0,1,0,0,0,1,0,0
+PHYS-20083,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20087,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20094,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20095,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。数值电磁求解的场值或误差也可作为结果，与参考解核对。,0,1,0,0,0,1,0,0
+PHYS-20096,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20098,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20105,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20107,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20108,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20115,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20121,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20122,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20128,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20129,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20131,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20132,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20137,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20138,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。数值电磁求解的场值或误差也可作为结果，与参考解核对。,0,1,0,0,0,1,0,0
+PHYS-20139,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20142,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20143,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20145,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20147,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20150,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20151,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20154,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20156,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20157,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20158,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20166,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20167,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20169,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20172,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20173,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20174,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20175,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20177,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20178,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20184,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20185,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20186,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20189,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20190,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20191,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20192,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20194,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20195,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20196,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20197,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名将某个耗散系数的第一性原理推导作为结果。耗散系数的第一性原理推导可同时给出系数的解析式。,0,1,0,1,0,0,0,1
+PHYS-20201,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20202,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20205,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20208,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20211,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20212,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20213,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20215,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名给出有待推导的具体比例关系、标度律或响应公式。,0,0,0,1,0,0,0,1
+PHYS-20216,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20217,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20221,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20226,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20227,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20228,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20230,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20240,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20243,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20245,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20246,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20247,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20250,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20251,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20252,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20254,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20255,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-20256,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20258,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20259,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20260,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20261,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20262,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20263,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-20264,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20265,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20266,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20268,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20269,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20270,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20271,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20273,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20274,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20275,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20276,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20277,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20278,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20280,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20281,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20282,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20283,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20285,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20287,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名给出有待推导的具体比例关系、标度律或响应公式。推导的无量纲不变量给出了可精确核对的数值 4/5。,0,1,0,1,0,0,0,1
+PHYS-20290,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20291,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20292,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20293,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20294,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20295,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20296,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20297,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20298,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20299,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20300,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20301,Nuclear Physics,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名给出有待推导的具体比例关系、标度律或响应公式。,0,0,0,1,0,0,0,1
+PHYS-20302,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20303,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20304,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20305,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20306,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20307,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20308,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20309,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20310,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20311,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20312,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-20313,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20314,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20315,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20316,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20317,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20318,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20319,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20320,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20321,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20322,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20323,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20324,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20325,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20327,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20329,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20330,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20331,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20332,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20333,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20334,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20336,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20337,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20338,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20339,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名给出有待推导的具体比例关系、标度律或响应公式。,0,0,0,1,0,0,0,1
+PHYS-20340,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20342,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20345,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20346,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20347,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20348,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20358,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20359,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20362,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20367,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20370,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20371,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20374,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20375,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20376,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20378,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20379,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20380,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20384,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20388,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20389,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20390,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20391,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20415,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20421,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名指明模拟透镜图或全天图，按图产品估计。,0,0,0,0,0,0,0,1
+PHYS-20422,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名指明暗晕和星系目录，按目录数据产品估计。,0,0,0,0,0,0,0,1
+PHYS-20429,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。文献题名指向合成 CT，重建影像可与程序一同提交。,0,0,0,0,0,1,0,1
+PHYS-20433,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20435,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20454,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20469,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20477,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20487,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20494,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20495,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。文献题名指向合成 CT，重建影像可与程序一同提交。,0,0,0,0,0,1,0,1
+PHYS-20504,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20537,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。目标跟踪的预测位置可作为随时间变化的坐标提交。,0,1,0,0,0,1,0,0
+PHYS-20548,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20590,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20604,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20644,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20656,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20665,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20686,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20699,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20714,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20715,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20728,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20752,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。文献题名指向合成 CT，重建影像可与程序一同提交。,0,0,0,0,0,1,0,1
+PHYS-20762,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名指明模拟透镜图或全天图，按图产品估计。,0,0,0,0,0,0,0,1
+PHYS-20774,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20784,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20797,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20798,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20799,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20801,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20805,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20806,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20807,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20808,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20812,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20814,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20818,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20819,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20820,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20828,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20829,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20830,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,来源题名明确目标为分子的平衡几何构型。平衡几何也可提交为原子坐标、键长和键角。,0,1,0,0,0,0,0,1
+PHYS-20831,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20839,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20840,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20842,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20845,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20846,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20847,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20848,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,文献题名侧重现象的起源、解释或对开放问题的讨论，按论据与分析归类。,0,0,0,0,0,0,1,0
+PHYS-20851,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20854,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20855,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20859,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20860,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20867,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20869,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20873,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20874,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20876,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20877,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20878,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20882,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20886,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20887,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20888,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20889,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20891,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20894,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20899,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20900,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20906,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20908,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20912,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20913,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20917,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20920,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20923,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20925,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20926,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20928,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20930,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20932,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20933,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20935,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20939,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20941,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20942,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20943,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20945,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20947,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20951,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20952,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20954,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20955,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20958,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20960,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20964,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20966,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20968,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20970,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20971,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20972,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20973,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20974,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20975,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20977,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20978,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20979,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20980,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20981,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20982,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20983,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20989,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20991,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20994,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20996,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-20997,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-20998,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21000,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21003,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21004,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21005,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21006,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21007,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,文献题名讨论对量子理论与经典物理的理解，按论据和解释的评议估计。,0,0,0,0,0,0,1,0
+PHYS-21008,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21009,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21011,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21012,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21013,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21014,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21015,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21016,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21017,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21018,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21019,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21021,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21022,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21023,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21024,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21030,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21032,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21035,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21036,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21040,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21042,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21043,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21046,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21048,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21050,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21053,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21054,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21062,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21063,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21066,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21074,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21085,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21099,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21100,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21102,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21103,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21104,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21110,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21115,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21119,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21122,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21124,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21129,Fluid Dynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21130,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21135,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21137,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21139,Optics & Photonics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21148,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21150,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21152,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21155,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21156,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21159,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21161,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21166,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21172,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21178,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21182,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21184,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21188,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21190,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21198,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21200,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21205,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21206,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21207,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21209,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21210,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21217,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21220,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21233,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21235,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21241,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21254,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21256,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21260,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21261,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21264,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21267,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21271,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21273,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21274,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21276,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21277,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21279,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21281,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21282,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21284,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21287,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21290,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21298,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21299,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21302,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21304,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21311,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21313,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21314,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21315,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21316,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21317,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21319,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,文献题名侧重现象的起源、解释或对开放问题的讨论，按论据与分析归类。元素的同位素组成可用相对丰度提交。,0,1,0,0,0,0,1,0
+PHYS-21321,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21325,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21326,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21331,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21332,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21333,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21334,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21336,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21337,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21338,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21339,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21343,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21344,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21345,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21346,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21348,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21351,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21354,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21355,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21357,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21358,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21359,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21360,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21362,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21365,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21368,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21369,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21371,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21372,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21373,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21374,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21377,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21378,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21379,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21380,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21382,"Atomic, Molecular & Optical Physics",tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21384,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21385,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21388,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21390,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,文献题名侧重现象的起源、解释或对开放问题的讨论，按论据与分析归类。,0,0,0,0,0,0,1,0
+PHYS-21391,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21392,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21393,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21394,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21397,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21398,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21399,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21401,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21404,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21405,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21406,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21409,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21411,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21413,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21414,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21416,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21418,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21421,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21424,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21429,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21431,Plasma Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21432,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21434,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,文献题名侧重现象的起源、解释或对开放问题的讨论，按论据与分析归类。,0,0,0,0,0,0,1,0
+PHYS-21436,Condensed Matter Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21437,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21439,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21440,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21441,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21442,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21443,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21445,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21447,Nuclear Physics,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21448,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,形式验收模板,通用条款接受形式证明或精确代数、数值检验。题目未指定具体交付物，按可提交的证明、代数表达式和数值结果分别计入三类。,0,1,0,1,0,0,0,1
+PHYS-21456,Applied Physics & Instrumentation,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21457,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21458,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21459,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21460,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21461,Biophysics,tier2_simulation,docker_benchmark,模拟验收模板,以可重复运行的模拟或固定种子的基准容器与公开基线比较。,0,0,0,0,0,1,0,0
+PHYS-21462,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21463,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21464,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21465,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21466,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21467,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21468,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21469,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21470,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21471,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21472,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21473,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21474,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21475,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21476,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21477,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21478,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21479,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21480,Quantum Physics & Quantum Information,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21481,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21482,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21483,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21485,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21486,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21487,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21488,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21489,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21490,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21491,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21492,Particle & High-Energy Physics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21493,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21494,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21496,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21497,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21498,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21499,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21500,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21501,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21502,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21503,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21504,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21505,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21506,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21507,Statistical Mechanics & Thermodynamics,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21508,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21509,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21510,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21511,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21512,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。恒星形成律也可写成气体密度与恒星形成率的关系式。,0,0,0,1,0,0,0,1
+PHYS-21513,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21514,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21515,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。无毛猜想的观测检验也可提交由引力波反演得到的参数约束。,0,1,0,0,0,0,0,1
+PHYS-21516,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21517,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21518,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21520,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21521,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21522,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21523,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21524,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21525,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21526,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1
+PHYS-21527,Astrophysics & Cosmology,tier1_formal,exact_numeric_verifier,文献题名推断,题名指向猜想、定理或证明，按支持结论的可核查推导归类。,0,0,0,0,0,0,0,1

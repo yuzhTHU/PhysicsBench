@@ -1,0 +1,138 @@
+﻿author,venue,year,doi,title,domain_tags,method_tags,input_data,run_core_hours,windows_gui,validation_data,validation_core_hours,estimate_basis,strata
+Pyakurel,PRL,2025,10.1103/physrevlett.134.115201,Detection of Large Guide Field Electron-Only Reconnection in a Filamentary Current Sheet Immersed in a Large-Scale Magnetopause Reconnection Exhaust,"D4,D5",实验,1 GB,1,—,<100 MB,<1,MMS 磁场及粒子分布窗，重算反向喷流和霍尔场,PRL-5
+Claveria,PRL,2026,10.1103/6v3g-18gz,Modeling ultrarelativistic streaming plasma instabilities under the quasistatic approximation,D5,"理论,计算",—,10⁴†,—,~100 MB,1,准静态与全动理学 PIC 对照，比较不稳定谱和前缘增长,PRL-5
+Sridhar,PRL,2026,10.1103/h7fg-xjby,Interaction of Strong Electromagnetic Waves with Unmagnetized Pair Plasmas,D5,"理论,计算",—,10⁴†,—,~100 MB,1,解析非线性参数＋相对论 PIC，验证衰减和激波两个区间,PRL-5
+Turner,PRL,2025,10.1103/physrevlett.134.155001,Experimental Observation of the Motion of Ions in a Resonantly Driven Plasma Wakefield Accelerator,D5,"实验,计算",~100 MB,10³,—,<100 MB,1,加速器束流诊断与离子质量扫描，PIC 检验有质动力,PRL-5
+Pasko,PRL,2026,10.1103/4p6l-rzck,Relativistic Feedback Discharges in Dielectric Solids,D5,"理论,计算",—,10³,—,<100 MB,<1,固体内相对论雪崩反馈模型，数值求反馈阈值,PRL-5
+Klir,PRL,2026,10.1103/qdgp-tydj,Observation of Radially Emitted Proton Beams from Low-Mass X -Pinch Plasmas,D5,实验,~100 MB,1,—,<100 MB,<1,质子能谱和发射角的诊断数据,PRL-5
+Ma,PRL,2026,10.1103/hh65-rgwv,How Zonal Fields Suppress Reversed Shear Alfvén Eigenmode in Tokamak Plasmas,D5,"理论,计算",—,10⁵,—,~100 MB,1,非线性回旋动理学加频率啁啾理论，检验饱和时序,PRL-5
+Ardaneh,PRL,2026,10.1103/k23j-c9y7,High-Energy-Density Plasma Nanorod by Collisionless Absorption of Ultrafast Laser Pulse Inside Dielectrics,"D5,D8","实验,计算",1 GB,10⁵,—,~100 MB,10¹,飞秒光作用下的纳米等离子体诊断和第一性原理模拟,PRL-5
+Zhang,PRL,2026,10.1103/j44y-5dp6,Turbulent Nature of the Quasicontinuous Exhaust Regime for Fusion Plasmas,"D5,D7",计算,<100 MB,10⁵,—,1 GB,10¹,ASDEX 平衡和剖面输入，双流体湍流比较排热及丝状体统计,PRL-5
+Johnston,PRL,2025,10.1103/rp85-hhg4,Unified Phenomenology and Test-Particle Simulations of Ion Heating in Low- β Plasmas,"D4,D5","理论,计算",—,10²,—,~100 MB,1,测试粒子扫湍流参数，拟合离子加热标度,PRL-5
+Qu,PRL,2026,10.1103/yvn5-v3qq,Detecting Solenoidal Plasma Turbulence via Laser Polarization Rotation,"D5,D7","理论,计算",—,10³,—,~100 MB,1,把合成湍流场送入偏振传播模型，比较旋转谱,PRL-5
+Mehlhaff,PRL,2026,10.1103/n92m-jvpj,Collisionless Accretion of Finite-Angular-Momentum Plasma onto a Spinning Black Hole,"D4,D5",计算,—,10⁵,—,1 GB,10¹,轴对称广义相对论全动理学吸积，比较磁通及角动量转运,PRL-5
+Ugarov,PRL,2026,10.1103/ch72-lnfz,Fast magnetosonic turbulence in two-dimensional relativistic plasmas,"D5,D7","理论,计算",—,10⁵†,—,1 GB,10¹,二维相对论 PIC 强弱驱动扫描，检查色散关系与惯性区谱,PRL-5
+Yao,PRL,2026,10.1103/dywf-v5sf,Laser-Intensity-Spike-Dominated Hot Electron Generation from Two-Plasmon Decay Instability Driven by Moderate-Bandwidth Pulses,"D5,D8","实验,计算",1 GB,10⁴†,—,~100 MB,1,低相干激光诊断加 PIC，检验电子谱和强度峰对应,PRL-5
+Cu-Castillo,PRL,2026,10.1103/nd3p-yb9t,Significance of Microtearing Turbulence in Turbulence-Reduced High-Density-Gradient Plasmas in Wendelstein 7-X,"D5,D7","实验,计算",<100 MB,10⁵,—,~100 MB,10¹,W7-X 放电的剖面/平衡，非线性回旋动理学与留出热流,PRL-5
+Gudinetsky,PRL,2025,10.1103/physrevlett.134.155101,Autoresonant Removal of Fusion Products in Mirror Machines,D5,"理论,计算",—,10²,—,<100 MB,<1,三维粒子轨道和相空间采样，比对共振清除效率,PRL-5
+Geracitano,PRL,2026,10.1103/pd91-32q3,Universal Critical Dynamics of Vortex Shedding in Quantum Fluids,"D1,D7","理论,计算",—,10²,—,~100 MB,1,超流场求解和分岔理论，核对近临界脱涡周期,PRL-7
+Cocconi,PRL,2025,10.1103/cl9m-cmhb,Information-Optimal Mixing at Low Reynolds Number,"D6,D7","理论,计算",—,10¹,—,<100 MB,<1,Stokes 流的混合映射，计算粒子混合互信息,PRL-7
+Kooij,PRL,2025,10.1103/jf6w-l5sy,What Determines the Breakup Length of a Jet?,D7,"理论,实验",1 GB,10¹,—,<100 MB,1,喷流高速影像与毛细波模型，拟合跨喷嘴破碎长度,PRL-7
+Fache,PRL,2025,10.1103/hwpr-628r,Perturbed Nonlinear Evolution of Optical Soliton Gases: Growth and Decay in Integrable Turbulence,"D6,D7,D8",实验,1 GB,10¹,—,~100 MB,1,光纤实测复场时间序列，比较传播各程的孤子气谱,PRL-7
+Mailybaev,PRL,2026,10.1103/6qrr-3646,Perturbative Anomalous Exponents from Kolmogorov Multipliers,D7,"理论,计算",—,10¹,—,<100 MB,<1,壳模型及 Fokker–Planck 微扰，比较间歇标度,PRL-7
+Jakhar,PRL,2026,10.1103/v28b-5qmp,"Analytical and AI-Discovered Stable, Accurate, and Generalizable Subgrid-Scale Closure for Geophysical Turbulence",D7,"理论,计算",1 GB,10³,—,1 GB,10¹,论文用小规模 DNS 学闭合，另跑 LES 验证留出工况与极端统计,PRL-7
+Molefe,PRL,2025,10.1103/w3qq-cnj3,Drops Can Perpetually Bounce over a Vibrating Wettable Solid,D7,"理论,实验",~100 MB,1,—,<100 MB,<1,滴体反弹高速影像和耦合弹簧模型,PRL-7
+Vo,PRL,2026,10.1103/2ndf-sgy8,Statistical Signatures of Velocity-Space Turbulence in the Earth’s Magnetosheath,"D4,D5,D7",实验,10 GB,10¹,—,~100 MB,10¹,MMS 多工况离子速度分布，估计谱和等离子体参数分组,PRL-7
+Das,PRL,2026,10.1103/c66f-6msc,Vorticity-induced surfing and trapping in porous media,D7,"理论,计算",—,10²,—,1 GB,10¹,孔隙有限元速度场和随机轨迹，重估首次通过时间尾,PRL-7
+Arrò,PRL,2025,10.1103/hx6s-8ns8,Spatiotemporal Energy Cascade in Three-Dimensional Magnetohydrodynamic Turbulence,"D5,D7",计算,—,10⁵,—,1 GB,10²,三维 MHD 时空谱与通量，比较频率间能量级联,PRL-7
+Coimbra,PRL,2026,10.1103/qx3f-85mf,Spatiotemporal Architecture of Energy Transfer in Wall-Bounded Turbulence,D7,计算,100 GB,10³,—,10 GB,10²,壁湍速度快照的时空交叉尺度诊断，复算传递统计,PRL-7
+Liu,PRL,2025,10.1103/physrevlett.134.098201,Diffusioosmotic Reversal of Colloidal Focusing Direction in a Microfluidic T-Junction,"D7,D9","理论,实验,计算",1 GB,10²,—,~100 MB,10¹,微流控示踪图像、界面迁移模型与耦合数值流场,PRL-7
+Yang,PRL,2026,10.1103/jq6g-pmq6,Active Wave Turbulence in Hexatic Phase,"D7,D9",计算,—,10³,—,1 GB,10¹,主动圆盘模拟，检查速度谱、间歇性与缺陷分布,PRL-7
+Yang,PRL,2025,10.1103/physrevlett.134.214001,Jet Size Prediction in Compound Multiphase Bubble Bursting,D7,"理论,实验",1 GB,10¹,—,<100 MB,1,复合气泡的高速成像和波阻尼模型，比较液滴尺寸,PRL-7
+Beattie,PRL,2026,10.1103/zp1g-rkjc,"Local Relaxation and Scale-Dependent Alignment in Compressible, Magnetized Turbulence","D5,D7","理论,计算",—,10⁷,—,10 GB,10²,"最高 10,368³ 网格的 MHD 与惯性区对齐标度，验收抽样场及统计",PRL-7
+Hu,PRL,2026,10.1103/cj7w-f9vx,Anomalous Transport of Elongated Particles in Oscillatory Vortical Flows,D7,"实验,计算",1 GB,10¹,—,~100 MB,10¹,振荡涡流速度场和长粒子轨迹，比较滞留率,PRL-7
+Rouzaire,PRL,2025,10.1103/physrevlett.134.188301,Activity Leads to Topological Phase Transition in 2D Populations of Heterogeneous Oscillators,D9,"理论,计算",—,10³,—,~100 MB,1,二维噪声振子格点有限尺寸扫参，核对关联和相变,PRL-9
+Valsecchi,PRL,2026,10.1103/dbck-v8nm,Molecular Insights on the Thermal Welding of Semicrystalline Polymers,D9,计算,—,10⁴,—,1 GB,10¹,半结晶聚乙烯分子动力学，比较扩散与结晶前沿,PRL-9
+Cunha,PRL,2025,10.1103/z7jb-fvjl,Hierarchical Knot Formation of Semiflexible Filaments Driven by Hydrodynamics,D9,计算,—,10³,—,1 GB,10¹,含流体相互作用的布朗动力学，评估打结概率和拓扑,PRL-9
+Dopierala,PRL,2025,10.1103/r3dx-7lrd,Inescapable Anisotropy of Nonreciprocal XY Models,D9,"理论,计算",—,10³,—,~100 MB,1,非互易 XY 连续极限加格点扫参，比较有序度和缺陷,PRL-9
+Gomez,PRL,2026,10.1103/8brp-kdpy,Cochlear Nonlinear Network Correlate of Consonant vs Dissonant Sounds Perception,D9,"理论,计算",<100 MB,10¹,—,<100 MB,<1,耳蜗耦合振子与行为评分，用留出音程检查模型排序,PRL-9
+Anop,PRL,2025,10.1103/physrevlett.134.118101,Unveiling Crystalline Order from Glassy Behavior of Charged Rods at Very Low Salt Concentrations,D9,"实验,计算",1 GB,10³,—,~100 MB,10¹,SAXS、光学数据与胶体棒模拟，判别晶态和玻璃态,PRL-9
+Zhang,PRL,2025,10.1103/physrevlett.134.168202,Hindered Stokesian Settling of Discs and Rods,"D7,D9","理论,实验",~100 MB,1,—,<100 MB,<1,圆盘/棒沉降实验及阻碍因子数据坍塌,PRL-9
+Metzger,PRL,2026,10.1103/t1pn-7fkr,Equation of state for the edge flow of chiral colloidal fluids,"D7,D9","理论,计算",—,10³,—,~100 MB,1,手性胶体边界流与奇应力关系，用粒子轨迹验证,PRL-9
+Xu,PRL,2025,10.1103/physrevlett.134.084001,Restoration of Axisymmetric Flow Structure in Turbulent Thermal Convection by Polymer Additives,"D7,D9",实验,10 GB,10²,—,~100 MB,10¹,聚合物热对流实验的流场序列及热流，比较流态恢复,PRL-9
+Datt,PRL,2026,10.1103/z1hs-ydjc,Fluid Flow and Spatiotemporal Chaos in Chemically Active Emulsions,"D6,D7,D9","理论,计算",—,10³,—,1 GB,10¹,反应相分离流体求解，核对界面应力与时空混沌,PRL-9
+Sato,PRL,2026,10.1103/rh1y-bsjj,Spontaneous Mean Flow Emerging from Electrohydrodynamic Turbulence in Nematic Liquid Crystals,"D7,D9","理论,实验,计算",10 GB,10⁴,—,1 GB,10¹,液晶高速成像、粒子追踪和三维向列流体模拟,PRL-9
+Bonato,PRL,2025,10.1103/physrevlett.134.188203,Formation of Topological Bigels in Mixtures of Colloidal Rings and Polymers,D9,"理论,计算",—,10³,—,~100 MB,10¹,胶体环和聚合物混合，模拟判渗流并与临界半径解析式比较,PRL-9
+Karin,PRL,2026,10.1103/gz26-8ryj,Compositional Proofreading through Critical Self-Tuning,D9,"理论,计算",—,10¹,—,~100 MB,1,多组分动力学和临界条件推导，以合成轨迹验证筛选,PRL-9
+Sun,PRL,2025,10.1103/physrevlett.134.018201,Colloidal Crystallization on Cones,D9,"理论,实验",1 GB,10¹,—,~100 MB,1,锥面胶体成像和晶界几何，比较取向角分布,PRL-9
+Hooijschuur,PRL,2026,10.1103/p8b6-sgfc,Emergent Isotropic-Nematic Transition in 3D Semiflexible Active Polymers,D9,计算,—,10⁴,—,1 GB,10¹,三维活性聚合物布朗动力学，比较序参量的密度阈值,PRL-9
+Tyukodi,PRL,2025,10.1103/5yjp-kx2j,Magic Sizes Enable Minimal-Complexity High-Fidelity Assembly of Programmable Shells,D9,"理论,计算",—,10²,—,~100 MB,10¹,壳装配的组合规则与动力学 Monte Carlo，比较产率/缺陷,PRL-9
+Dominguez-Palacios,Nature Physics,2025,10.1038/s41567-024-02715-6,Effect of energetic ions on edge-localized modes in tokamak plasmas,D5,计算,<100 MB,10⁵,—,1 GB,10¹,非线性混合动理学 MHD，以托卡马克平衡和粒子分布为输入,NP-5
+Bonn,Nature Physics,2026,10.1038/s41567-026-03408-y,Fully developed active turbulence defined through a non-equilibrium phase transition,"D6,D7,D9","实验,计算",10 GB,10⁴,—,1 GB,10¹,两组实测主动流体电影及向列模拟，检验临界活动阈值,NP-7
+Lee,Nature Physics,2025,10.1038/s41567-025-03020-6,Filamentous fungi control multiphase flow and fluid distribution in porous media,"D7,D9","实验,计算",10 GB,10³,—,1 GB,10¹,多相孔隙介质中的成像数据与受控流动模型,NP-7
+Wimmi,Nature Physics,2026,10.1038/s41567-026-03530-x,Differential active adhesion and a capillary instability drive global eversion and dissemination of bacterial colonies,"D7,D9","实验,计算",10 GB,10³,—,1 GB,10¹,菌落立体形变影像与计算模型，比较翻转的厚度阈值,"NP-7,NP-9"
+Huh,Nature Physics,2025,10.1038/s41567-025-02982-x,Stable singular fractional skyrmion spin texture from the quantum Kelvin–Helmholtz instability,"D1,D2,D7","理论,实验,计算",1 GB,10³,—,~100 MB,10¹,冷原子界面成像加自旋动力学模拟，比较缺陷结构,NP-7
+Yang,Nature Physics,2026,10.1038/s41567-025-03166-3,Discontinuous transition to shear flow turbulence,D7,"实验,计算",1 GB,10⁵,—,1 GB,10¹,剪切流转捩实验和三维 DNS，比较湍流分数与滞后,NP-7
+Song,Nature Physics,2025,10.1038/s41567-025-02869-x,Strain-stiffening universality in composite hydrogels and soft tissues,D9,"理论,实验,计算",~100 MB,10²,—,~100 MB,1,凝胶和组织力学曲线与网络建模，验证应变硬化标度,NP-9
+Grober,Nature Physics,2026,10.1038/s41567-026-03189-4,The hydrodynamic torque dipole from rotary bacterial flagella powers symmetric discs,"D7,D9","理论,实验,计算",1 GB,10²,—,~100 MB,10¹,微尺度旋转轨迹与流体力学模型，比较转矩符号和大小,NP-9
+Kalukula,Nature Physics,2025,10.1038/s41567-025-02980-z,The actin cortex acts as a mechanical memory of morphology in confined migrating cells,D9,"实验,计算",10 GB,10²,—,1 GB,10¹,受限细胞迁移电影、轮廓和皮质动力学模型,NP-9
+Sciortino,Nature Physics,2025,10.1038/s41567-025-02839-3,Active membrane deformations of a minimal synthetic cell,D9,"理论,实验",10 GB,10²,—,1 GB,10¹,显微电影、膜轮廓和涨落谱，拟合活动相关时标,NP-9
+Ren,Nature Physics,2025,10.1038/s41567-025-02878-w,Robust and resource-optimal dynamic pattern formation of Min proteins in vivo,D9,"理论,实验,计算",10 GB,10²,—,1 GB,10¹,活细胞定量成像和反应扩散模型，核对相图和波长,NP-9
+Liu,Nature Physics,2025,10.1038/s41567-025-02807-x,Light-induced cortical excitability reveals programmable shape dynamics in starfish oocytes,D9,"实验,计算",10 GB,10²,—,1 GB,10¹,可控刺激下的卵母细胞形态时序，模拟预测动力学,NP-9
+Lampart,Nature Physics,2025,10.1038/s41567-024-02735-2,Morphometry and mechanical instability at the onset of epithelial bladder cancer,D9,"实验,计算",100 GB,10³,—,1 GB,10²,组织切片体数据、AFM 刚度和差异生长仿真,NP-9
+Tanner,Nature Physics,2025,10.1038/s41567-025-02996-5,Enhancing nanoscale charged colloid crystallization near a metastable liquid binodal,D9,实验,1 GB,10¹,—,~100 MB,1,纳米晶散射/成像动力学，重估晶化速率和有序度,NP-9
+Wu,Nature Physics,2025,10.1038/s41567-025-02827-7,Single-fluorogen imaging reveals distinct environmental and structural features of biomolecular condensates,D9,实验,100 GB,10²,—,1 GB,10¹,单分子定位与超分辨电影，区分慢簇与快扩散群,NP-9
+Moid,Nature Physics,2026,10.1038/s41567-026-03299-z,Structural origin of line-tension reversal in nanoscale wetting of water,D9,"理论,计算",—,10⁴,—,1 GB,10¹,纳米液滴分子动力学和热力学，比较线张力翻号,NP-9
+Zhao,Nature Physics,2026,10.1038/s41567-026-03208-4,Wetting by active fluids,D9,"理论,计算",—,10³,—,1 GB,10¹,非平衡润湿方程和流场模拟，验证角度及界面流,NP-9
+Feng,Nature Physics,2026,10.1038/s41567-026-03415-z,Fibres and glasses are competing material states in protein condensation,D9,"理论,实验",10 GB,10²,—,~100 MB,10¹,共聚焦与恢复时序，比较凝聚体老化和纤维位置,NP-9
+Ruppel,Nature Physics,2026,10.1038/s41567-026-03311-6,A minimal in vitro assay for cell intercalation highlights the importance of interfacial tension and migratory forces,D9,"理论,实验,计算",10 GB,10²,—,1 GB,10¹,细胞四元组的活成像和牵引力重建，与顶点模型比较,NP-9
+Floroni,Nature Physics,2025,10.1038/s41567-025-02935-4,Membraneless protocell confined by a heat flow,D9,"实验,计算",10 GB,10²,—,1 GB,10¹,热场下的浓度/形态时空图和传输模型,NP-9
+Sun,Nature Physics,2025,10.1038/s41567-025-02919-4,Feedback between F-actin organization and active stress governs criticality and energy localization in the cell cytoskeleton,"D6,D9","理论,实验,计算",10 GB,10³,—,1 GB,10¹,细胞骨架活动成像和力学模型，比对耗散事件分布,NP-9
+Fernández-Pacheco,PRX,2026,10.1103/jcks-2bzg,Piecewise Omnigenous Magnetohydrodynamic Equilibria as Fusion Reactor Candidates,D5,"理论,计算",—,10³,—,1 GB,10¹,磁流体平衡数值求解和轨道测试，比较约束与禁闭,PRX-5
+Nastac,PRX,2026,10.1103/d24d-8746,Universal small-scale fluctuation spectrum of Vlasov-Poisson turbulence,"D5,D7","理论,计算",—,10⁴,—,1 GB,10¹,Vlasov–Poisson 数值谱与解析小尺度标度，比较留出谱斜率,"PRX-5,PRX-7"
+Jorge,PRX,2026,10.1103/xyym-pjh7,Order by Inertia in Spinning Active Matter: Holey Fluids and Spin-Textured Crystals,"D7,D9","理论,计算",—,10³,—,1 GB,10¹,受惯性流影响的旋转粒子动力学，比较渗流和孔洞统计,"PRX-7,PRX-9"
+McIntyre,PRX,2025,10.1103/physrevx.15.031008,Evidence for the Helicity Barrier from Measurements of the Turbulence Transition Range in the Solar Wind,"D4,D5,D7",实验,1 GB,10¹,—,~100 MB,1,太阳风磁场和粒子实测时间窗，检验过渡区谱,PRX-7
+Gomé,PRX,2026,10.1103/rjxp-pcy2,Waves Maintain Large-Scale 2D Flows in Rotating Turbulence and Cause Their Demise,D7,"理论,计算",—,10⁵,—,1 GB,10¹,旋转三维 DNS 和准线性理论，比较跨维能量转移,PRX-7
+Martin,PRX,2025,10.1103/physrevx.15.041015,Transition to Collective Motion in Nonreciprocal Active Matter: Coarse Graining Agent-Based Models into Fluctuating Hydrodynamics,"D6,D9","理论,计算",—,10³,—,~100 MB,10¹,粒子模型精确粗粒化加有限体系动力学，比较相关函数,PRX-9
+Lee,PRX,2026,10.1103/tq6h-f5ws,Topological Flowscape Reveals State Transitions in Nonreciprocal Living Matter,D9,"实验,计算",10 GB,10²,—,1 GB,10¹,实测活性粒子轨迹与非互易相互作用反演，验证状态图,PRX-9
+Lu,PRX,2026,10.1103/wbfq-qqz5,"Particle retention triggered by trace amounts of polymers in ""Clean"" water",D9,实验,1 GB,10¹,—,~100 MB,10¹,微流道实验和粒子轨迹，按留出聚合物浓度验证滞留,PRX-9
+Zheng,PRX,2025,10.1103/spyg-kl86,Torsion-Driven Plectoneme Formation During Nanopore Translocation of DNA Polymers,D9,"实验,计算",1 GB,10⁴,—,1 GB,10¹,纳米孔事件实测与聚合物—溶剂模拟，比较扭结/易位信号,PRX-9
+Drozdowski,PRX,2026,10.1103/x82g-cq7n,Cell Bulging and Extrusion in a Three-Dimensional Bubbly Vertex Model for Curved Epithelial Sheets,D9,"理论,实验,计算",10 GB,10³,—,1 GB,10¹,类器官三维图像与曲面顶点模型，检查挤出和膨出统计,PRX-9
+Lobato-Dauzier,PRX,2025,10.1103/physrevx.15.021007,Confinement Determines Transport of a Reaction-Diffusion Active Matter Front,"D7,D9","理论,实验,计算",1 GB,10²,—,1 GB,10¹,反应－扩散－平流前沿成像和模型，验证速度及局限性,PRX-9
+Bebon,PRX,2025,10.1103/physrevx.15.021050,Thermodynamics of Active Matter: Tracking Dissipation across Scales,"D6,D9","理论,计算",—,10³,—,~100 MB,1,微观催化模型与随机热力学，核对多尺度耗散,PRX-9
+Bain,PRX,2026,10.1103/8msx-l8s7,Multiscale Interfacial Mechanics of Soft Solids,D9,"理论,实验",1 GB,10¹,—,~100 MB,10¹,硅凝胶界面位移和载荷数据，检验表面弹性,PRX-9
+Johnson,PRX,2025,10.1103/fnx3-htyx,Clifford Algebras and Liquid Crystalline Fermions,D9,理论,—,<1,—,—,—,Clifford 代数给出缺陷分类，验收推导与拓扑等价关系,PRX-9
+Höfler,PRX,2026,10.1103/rkms-2v1l,Entropic Tug of War: Topological Constraints Spontaneously Rectify the Dynamics of a Polymer with Heterogeneous Fluctuations,D9,"理论,计算",—,10³,—,1 GB,10¹,聚合物标度理论和多链模拟，比较漂移速度,PRX-9
+Meng,PRX,2025,10.1103/physrevx.15.021084,Emergent Dimer-Model Topological Order and Quasiparticle Excitations in Liquid Crystals: Combinatorial Vortex Lattices,"D1,D9","理论,实验,计算",10 GB,10³,—,1 GB,10¹,液晶缺陷显微成像与场模拟，验证涡旋晶格及激发,PRX-9
+Edera,PRX,2025,10.1103/physrevx.15.011043,"Mechanical Tuning of Residual Stress, Memory, and Aging in Soft Glassy Materials",D9,"实验,计算",10 GB,10³,—,1 GB,10¹,软玻璃流变数据与粒子动力学，验证残余应力和记忆,PRX-9
+Jose,PRX,2026,10.1103/ht63-96gl,Evolution of Polycrystallinity in Homogeneously Nucleated Colloidal Crystals,D9,实验,100 GB,10²,—,1 GB,10¹,三维共聚焦晶粒序列，比较局域序与取向统计,PRX-9
+Lefranc,PRX,2025,10.1103/8csn-71jk,Synthetic Quorum Sensing and Absorbing Phase Transitions in Colloidal Active Matter,"D6,D9","理论,实验,计算",10 GB,10³,—,1 GB,10¹,活性胶体影像、理论和模拟，检验吸收相变,PRX-9
+Gao,PRX,2025,10.1103/physrevx.15.011053,Damaging Intermolecular Relaxation Processes Initiated by Heavy-Ion Irradiation of Hydrated Biomolecules,"D3,D9",实验,~100 MB,10¹,—,<100 MB,1,重离子实验的符合谱和对照谱，检验弛豫特征,PRX-9
+Rud,Nuclear Fusion,2025,10.1088/1741-4326/adc400,Fast-ion phase-space tomography with wave–particle interactions in the ion cyclotron frequency range as prior,D5,计算,<100 MB,10²,—,1 GB,10¹,合成快离子诊断由 Agent 生成，磁几何为给定输入,NF-5
+Lerche,Nuclear Fusion,2026,10.1088/1741-4326/ae7986,Heating D ions to optimal D–T fusion energies in JET-ILW,D5,"实验,计算",~100 MB,10⁴,—,~100 MB,10¹,JET 实测诊断、加热扫描和束离子数值模型,NF-5
+Yang,Nuclear Fusion,2025,10.1088/1741-4326/adfd72,Study of the effect of the pedestal density profiles on the pedestal structure in EAST,D5,"实验,计算",~100 MB,10³,—,~100 MB,10¹,EAST 边缘剖面与模型比较，检查位移引起的台基变化,NF-5
+Bao,Nuclear Fusion,2026,10.1088/1741-4326/ae511d,Efficient modelling of tungsten x-ray and EUV emission under ITER plasma conditions,D5,计算,~100 MB,10³,—,~100 MB,1,原子率系数/谱线库和正演模型，比较钨离子发射谱,NF-5
+Chen,Nuclear Fusion,2025,10.1088/1741-4326/adb0de,Saturation of a quasi-mode parametric instability in an inhomogeneous plasma,D5,"理论,计算",—,10¹,—,<100 MB,<1,非均匀等离子体的解析增益和有限泵浦剖面求解,NF-5
+Hoffmann,Nuclear Fusion,2026,10.1088/1741-4326/ae4eff,Towards fully predictive gyrokinetic full- f simulations: validation and triangularity studies in TCV,D5,"实验,计算",<100 MB,10⁴,—,1 GB,10¹,TCV 平衡、标定参数和观测剖面，Gkeyll 非线性模拟数百 GPU 小时,NF-5
+Miller,Nuclear Fusion,2025,10.1088/1741-4326/ada1e3,Enhanced pedestal transport driven by edge collisionality on Alcator C-Mod and its role in regulating H-mode pedestal gradients,D5,"实验,计算",~100 MB,10³,—,~100 MB,10¹,Alcator C-Mod 台基剖面及中性粒子诊断，模拟输运,NF-5
+Chandrasekhar,Nuclear Fusion,2026,10.1088/1741-4326/ae63e2,Nuclear technology considerations and neutronics for the ST-E1 fusion power plant,"D3,D5",计算,1 GB,10⁴,—,~100 MB,10¹,反应截面库和反应堆几何用于中子输运，比较屏蔽量,NF-5
+Di Siena,Nuclear Fusion,2025,10.1088/1741-4326/ae1a98,Full-device turbulence simulations with core-edge coupling,"D5,D7",计算,<100 MB,10⁵,—,1 GB,10¹,ASDEX 全装置模拟需要平衡和几何，比较跨区湍流通量,NF-5
+Nocente,Nuclear Fusion,2026,10.1088/1741-4326/ae8de9,"Alpha particle velocity- and orbit-space sensitivity of gamma-ray spectroscopy diagnostics based on the 10 B ( α , p γ ) 13 C reaction",D5,计算,<100 MB,10³,—,~100 MB,1,反应截面和诊断视线参数，算速度／轨道空间灵敏度,NF-5
+Sun,Nuclear Fusion,2025,10.1088/1741-4326/ae00dc,Active tungsten expulsion in ELM-absent H-mode plasmas via on-demand ELM triggering with lithium granule injection,D5,实验,1 GB,10¹,—,~100 MB,10¹,等离子体杂质与脉冲事件数据，核对钨排出量,NF-5
+Antonione,Nuclear Fusion,2025,10.1088/1741-4326/ada8be,Development and benchmarking of a thermal lumped model for the magnetron injection gun of the MW-power ITER European gyrotron,D5,"理论,实验,计算",~100 MB,10¹,—,<100 MB,1,基于温度时序识别并验证低阶热模型,NF-5
+Krutkin,Nuclear Fusion,2025,10.1088/1741-4326/ae248f,Gyrokinetic simulations of the core turbulence in the reference JT-60SA scenario,"D5,D7",计算,<100 MB,10⁴,—,1 GB,10¹,JT-60SA 预测或给定的平衡和剖面，扫回旋动理学通量,NF-5
+Zhang,Nuclear Fusion,2026,10.1088/1741-4326/ae7613,Flux pumping and bifurcated relaxations of helical core in 3D magnetohydrodynamic modelling of ASDEX Upgrade plasmas,D5,计算,<100 MB,10⁵,—,1 GB,10¹,ASDEX 非线性三维 MHD 通量泵浦、固定平衡和参数,NF-5
+Ling,Nuclear Fusion,2025,10.1088/1741-4326/ae0655,PaMMA-Net: plasmas magnetic measurement evolution based on data-driven incremental accumulative prediction,D5,"实验,计算",1 GB,10²,—,~100 MB,10¹,EAST 实测磁诊断时间序列，用留出放电检验预测,NF-5
+Oishi,Nuclear Fusion,2026,10.1088/1741-4326/ae712e,Exploration of emission spectra from W 43+ –W 47+ highly charged tungsten impurity ions in the x-ray wavelength range of 3.7–4.0 Å in the Large Helical Device for fusion plasma diagnostics,D5,"实验,计算",~100 MB,10²,—,~100 MB,1,实验晶体谱加碰撞辐射计算，比较强度比与温度,NF-5
+Chun,JFM,2025,10.1017/jfm.2025.225,Near-wall dynamics of non-Brownian rod-like particle suspensions in confined shear flows,"D7,D9",计算,—,10³,—,1 GB,10¹,近壁颗粒流动求解，核对杆旋转轨道及取向,JFM-7
+Cui,JFM,2025,10.1017/jfm.2024.1203,Interpretation of the amplitude modulation coefficient and a new transport-based coefficient,D7,"理论,计算",1 GB,10²,—,1 GB,10¹,预计算壁湍场提取输运相关系数，以留出时间块复核,JFM-7
+Luan,JFM,2025,10.1017/jfm.2025.10164,Molecular streaming in a charged angstrom channel: a toy model,D7,计算,—,10³,—,1 GB,10¹,纳米通道微观计算，比较离子输运趋势,JFM-7
+B.J.,JFM,2026,10.1017/jfm.2026.11602,Non-spherical oscillations of an encapsulated magnetic microbubble,"D7,D9","理论,计算",—,10²,—,~100 MB,1,封装磁性微泡膜模型和模态稳定计算,JFM-7
+Du,JFM,2026,10.1017/jfm.2026.11577,Turbulent flow in a vertical channel driven by heat-releasing particles,D7,计算,—,10⁵,—,1 GB,10¹,三维含放热颗粒的通道 DNS，检验沉降和壁面输运,JFM-7
+Neunaber,JFM,2025,10.1017/jfm.2025.10799,Induced periodicity in wakes,D7,实验,1 GB,10¹,—,~100 MB,1,热线探针采样的双尾迹时序，比较锁频和诱发周期,JFM-7
+Keylock,JFM,2025,10.1017/jfm.2024.1221,The role of normal and non-normal contributions to enstrophy production in the near-wall region of a turbulent channel flow,D7,"理论,计算",100 GB,10³,—,10 GB,10²,壁湍 DNS 数据重做涡量伸长分解，以留出场复核,JFM-7
+Vatsa,JFM,2025,10.1017/jfm.2024.1230,Dilatancy and its coupling to the kinematics in sheared granular media,"D7,D9","理论,实验",1 GB,10¹,—,~100 MB,10¹,剪切颗粒物成像与剪胀关系，验证局域速度和体积分数,JFM-7
+Hu,JFM,2026,10.1017/jfm.2026.11234,Effects of weak centrifugal force in turbulent rotating thermal convection,D7,"理论,实验",1 GB,10¹,—,~100 MB,1,旋转对流实验数据与尺度分析，核对离心效应,JFM-7
+Onuki,JFM,2026,10.1017/jfm.2026.11580,Disentangling discrete and continuous spectra of tidally forced internal waves in shear flow,D7,"理论,计算",—,10²,—,~100 MB,1,潮汐强迫内波的解析谱和数值积分，比较能量转换,JFM-7
+Zhang,JFM,2026,10.1017/jfm.2026.12049,Mechanisms of the asymmetric-to-symmetric transition in the near wake of a wall-proximity sphere,D7,计算,—,10⁴,—,1 GB,10¹,近壁球体尾流数值解，检验涡量倾转与对称性,JFM-7
+Yan,JFM,2025,10.1017/jfm.2024.1220,The role of double‐layer vortex rings with the local swirl in the rapid transition to turbulent flows in Richtmyer–Meshkov instability with reshock,"D5,D7",计算,—,10⁵,—,1 GB,10²,再冲击界面不稳定性求解，检验涡环与混合宽度,JFM-7
+Kannan,JFM,2025,10.1017/jfm.2025.379,Transition between rotation- and buoyancy-dominated regimes in rotating convection: the effect of boundary conditions,D7,"理论,计算",—,10⁵,—,1 GB,10¹,旋转对流 DNS 和边界尺度分析，验证转捩条件,JFM-7
+He,JFM,2025,10.1017/jfm.2025.41,Transition of shock reflection with downstream expansion fan interference,D7,"理论,计算",—,10³,—,1 GB,10¹,冲击反射阈值推导和二维数值流场，比较演化速度,JFM-7
+Liu,JFM,2026,10.1017/jfm.2026.12228,Particle-resolved simulation of sediment transport over vibrating beds,D7,计算,—,10⁴,—,1 GB,10¹,颗粒分辨数值模拟，比较床层扰动和输运通量,JFM-7
+Daddi-Moussa-Ider,JFM,2026,10.1017/jfm.2025.11039,Asymptotic limits of the axisymmetric solution of the Brinkman equation for a point force near a no-slip wall,D7,理论,—,<1,—,<100 MB,<1,Brinkman 格林函数推导，可用远近场数值样点验算,JFM-7
+Chapuis,Soft Matter,2025,10.1039/d5sm00748h,Emulsification of lyotropic lamellar phases: new formulation routes for stabilized water-in-water emulsions,D9,实验,~100 MB,10¹,—,<100 MB,<1,乳化的相态、显微数据与留出稳定性实验,SM-9
+Braat,Soft Matter,2025,10.1039/d5sm00222b,Shape matters: inferring the motility of confluent cells from static images,D9,计算,—,10²,—,~100 MB,10¹,以细胞形状为特征，评价模型生成样本中的运动性,SM-9
+Luo,Soft Matter,2025,10.1039/d4sm01061b,The swelling mechanism of ethylene-vinyl acetate polymer in different solvents via molecular dynamics and experimental studies,D9,"实验,计算",~100 MB,10⁴,—,~100 MB,10¹,聚合物溶胀实验与分子动力学，对照质量和体积变化,SM-9
+Rezaei,Soft Matter,2026,10.1039/d5sm00552c,Microbubble-based measurement of shear and loss moduli in polyacrylamide hydrogels at MHz frequencies,D9,实验,~100 MB,10¹,—,<100 MB,<1,微泡振荡时序，复核 MHz 流变模量,SM-9
+Watanabe,Soft Matter,2025,10.1039/d5sm00394f,Precise detection of local relaxation of amorphous polymers at low temperatures via O 2 diffusion probed by a dual-luminescent imide compound,D9,实验,~100 MB,1,—,<100 MB,<1,聚合物低温弛豫的双发光谱，核对两个转折温区,SM-9
+Behera,Soft Matter,2025,10.1039/d5sm00667h,Se -annulated unsymmetrical perylene ester imide exhibiting room-temperature columnar hexagonal mesophases,D9,实验,~100 MB,1,—,<100 MB,<1,热分析、散射及光谱，复核柱状液晶结构,SM-9
+Chen,Soft Matter,2025,10.1039/d4sm01225a,The shape of cleaved tethered membranes,D9,计算,—,10²,—,~100 MB,1,自回避薄膜模拟，比较切缝数变化的形状主曲线,SM-9
+Coupe,Soft Matter,2026,10.1039/d5sm01106j,Nonequilibrium phases of a biomolecular condensate facilitated by enzyme activity,"D6,D9",实验,1 GB,10¹,—,~100 MB,10¹,凝聚态显微时间序列，核对不同条件下的相态分类,SM-9
+Dou,Soft Matter,2026,10.1039/d5sm01057h,Effect of inorganic electrolytes on the interfacial behavior and foam properties of mixed surfactant systems containing silicone surfactants,D9,实验,<100 MB,1,—,<100 MB,<1,表面张力和泡沫寿命曲线，验证盐浓度效应,SM-9
+Fujiwara,Soft Matter,2026,10.1039/d6sm00321d,Translational diffusion and isomerization reaction of a liquid crystal molecule at solid–liquid interface of ionic liquids studied by total internal reflection-transient grating spectroscopy,D9,实验,~100 MB,1,—,<100 MB,<1,瞬态光栅谱，重新估计界面附近的平移扩散系数,SM-9
+Kanojiya,Soft Matter,2025,10.1039/d4sm01239a,Nanocarriers for intracellular delivery of molecular payloads triggered by visible light,D9,实验,1 GB,10¹,—,~100 MB,10¹,光照后颗粒与细胞定位影像，重估释放曲线,SM-9
+Unnikrishnan,Soft Matter,2025,10.1039/d5sm00900f,Self-disassembling supramolecular hydrogel from functionalized ultrashort peptides without external stimuli,D9,实验,~100 MB,1,—,<100 MB,<1,凝胶显微/流变时间序列，核对解体时标,SM-9
+Gleeson,Soft Matter,2025,10.1039/d5sm00238a,Freedericksz transitions in the nematic and smectic Z A phases of DIO,D9,实验,~100 MB,1,—,<100 MB,<1,液晶场诱导变形测量，复核转变和弹性常数,SM-9
+Desgranges,Soft Matter,2026,10.1039/d6sm00464d,Accelerated microswimmer maze solving via spatiotemporally patterned stimuli,D9,"理论,计算",—,10²,—,~100 MB,10¹,微泳体轨迹数值生成、解析穿越模型与时间统计,SM-9
+Bora,Soft Matter,2025,10.1039/d5sm00049a,Hydrodynamics-driven phase-locking and collective motility of sessile active dumbbells,"D7,D9","理论,计算",—,10³,—,1 GB,10¹,主动哑铃流体耦合模型，核对相位锁定和集体速度,SM-9
+Lo,Soft Matter,2025,10.1039/d4sm01536c,Synergistic effects of azobenzene and thiourea backbones in multiresponsive copolymers for sensing and adhesive technologies,D9,实验,~100 MB,1,—,<100 MB,<1,聚合物响应实验的光谱和力学数据,SM-9

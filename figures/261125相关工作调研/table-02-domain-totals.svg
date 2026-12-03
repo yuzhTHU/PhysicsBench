@@ -7,7 +7,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <ns2:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.7.2, https://matplotlib.org/</dc:title>
      </ns2:Agent>
     </dc:creator>
    </ns2:Work>
@@ -31,238 +31,220 @@
     <g id="xtick_1">
      <g id="line2d_1" />
      <g id="text_1">
-      <text style="fill: #515c70" transform="translate(119.683655 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D1</text>
-      <text style="fill: #515c70" transform="translate(98.582562 354.504932) scale(1.33333333333333 1)" textLength="42" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Condensed</text>
-      <text style="fill: #515c70" transform="translate(111.128577 366.4771) scale(1.33333333333333 1)" textLength="23.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">matter</text>
+      <text style="fill: #515c70" transform="translate(119.683655 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D1</text>
+      <text style="fill: #515c70" transform="translate(98.582562 353.208156) scale(1.33333333333333 1)" textLength="42.1875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Condensed</text>
+      <text style="fill: #515c70" transform="translate(111.128577 364.842719) scale(1.33333333333333 1)" textLength="23.625" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">matter</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2" />
      <g id="text_2">
-      <text style="fill: #515c70" transform="translate(193.441905 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D2</text>
-      <text style="fill: #515c70" transform="translate(182.747842 354.511162) scale(1.33333333333333 1)" textLength="26.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">AMO &amp;</text>
-      <text style="fill: #515c70" transform="translate(167.147608 366.48333) scale(1.33333333333333 1)" textLength="48.75" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">quantum info.</text>
+      <text style="fill: #515c70" transform="translate(193.441905 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D2</text>
+      <text style="fill: #515c70" transform="translate(182.747842 353.208156) scale(1.33333333333333 1)" textLength="26.625" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">AMO &amp;</text>
+      <text style="fill: #515c70" transform="translate(167.147608 365.003594) scale(1.33333333333333 1)" textLength="50.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">quantum info.</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3" />
      <g id="text_3">
-      <text style="fill: #515c70" transform="translate(267.200154 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D3</text>
-      <text style="fill: #515c70" transform="translate(250.694998 354.504932) scale(1.33333333333333 1)" textLength="34.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Particle &amp;</text>
-      <text style="fill: #515c70" transform="translate(256.193279 366.4771) scale(1.33333333333333 1)" textLength="27" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">nuclear</text>
+      <text style="fill: #515c70" transform="translate(267.200154 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D3</text>
+      <text style="fill: #515c70" transform="translate(250.694998 353.208156) scale(1.33333333333333 1)" textLength="35.53125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Particle &amp;</text>
+      <text style="fill: #515c70" transform="translate(256.193279 364.842719) scale(1.33333333333333 1)" textLength="27.1875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">nuclear</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4" />
      <g id="text_4">
-      <text style="fill: #515c70" transform="translate(340.958404 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D4</text>
-      <text style="fill: #515c70" transform="translate(329.955826 354.504932) scale(1.33333333333333 1)" textLength="27" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Astro &amp;</text>
-      <text style="fill: #515c70" transform="translate(321.701529 366.4771) scale(1.33333333333333 1)" textLength="39.75" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">cosmology</text>
+      <text style="fill: #515c70" transform="translate(340.958404 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D4</text>
+      <text style="fill: #515c70" transform="translate(329.955826 353.208156) scale(1.33333333333333 1)" textLength="27.09375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Astro &amp;</text>
+      <text style="fill: #515c70" transform="translate(321.701529 364.842719) scale(1.33333333333333 1)" textLength="39.46875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">cosmology</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5" />
      <g id="text_5">
-      <text style="fill: #515c70" transform="translate(414.716653 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D5</text>
-      <text style="fill: #515c70" transform="translate(398.211497 354.504932) scale(1.33333333333333 1)" textLength="34.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Plasma &amp;</text>
-      <text style="fill: #515c70" transform="translate(407.071653 366.4771) scale(1.33333333333333 1)" textLength="21.75" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">fusion</text>
+      <text style="fill: #515c70" transform="translate(414.716653 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D5</text>
+      <text style="fill: #515c70" transform="translate(398.211497 353.208156) scale(1.33333333333333 1)" textLength="35.34375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Plasma &amp;</text>
+      <text style="fill: #515c70" transform="translate(407.071653 364.842719) scale(1.33333333333333 1)" textLength="22.03125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">fusion</text>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_6" />
      <g id="text_6">
-      <text style="fill: #515c70" transform="translate(488.474903 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D6</text>
-      <text style="fill: #515c70" transform="translate(477.775684 354.504932) scale(1.33333333333333 1)" textLength="26.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Stats &amp;</text>
-      <text style="fill: #515c70" transform="translate(471.350996 366.4771) scale(1.33333333333333 1)" textLength="35.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">non-equil.</text>
+      <text style="fill: #515c70" transform="translate(488.474903 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D6</text>
+      <text style="fill: #515c70" transform="translate(477.775684 353.208156) scale(1.33333333333333 1)" textLength="26.625" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Stats &amp;</text>
+      <text style="fill: #515c70" transform="translate(471.350996 364.842719) scale(1.33333333333333 1)" textLength="36.46875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">non-equil.</text>
      </g>
     </g>
     <g id="xtick_7">
      <g id="line2d_7" />
      <g id="text_7">
-      <text style="fill: #515c70" transform="translate(562.233152 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D7</text>
-      <text style="fill: #515c70" transform="translate(549.396668 354.504932) scale(1.33333333333333 1)" textLength="29.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Fluids &amp;</text>
-      <text style="fill: #515c70" transform="translate(543.581277 366.4771) scale(1.33333333333333 1)" textLength="38.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">turbulence</text>
+      <text style="fill: #515c70" transform="translate(562.233152 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D7</text>
+      <text style="fill: #515c70" transform="translate(549.396668 353.208156) scale(1.33333333333333 1)" textLength="29.71875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Fluids &amp;</text>
+      <text style="fill: #515c70" transform="translate(543.581277 364.842719) scale(1.33333333333333 1)" textLength="38.8125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">turbulence</text>
      </g>
     </g>
     <g id="xtick_8">
      <g id="line2d_8" />
      <g id="text_8">
-      <text style="fill: #515c70" transform="translate(635.991401 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D8</text>
-      <text style="fill: #515c70" transform="translate(622.238823 354.511162) scale(1.33333333333333 1)" textLength="31.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Optics &amp;</text>
-      <text style="fill: #515c70" transform="translate(623.459136 366.48333) scale(1.33333333333333 1)" textLength="29.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">ultrafast</text>
+      <text style="fill: #515c70" transform="translate(635.991401 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D8</text>
+      <text style="fill: #515c70" transform="translate(622.238823 353.377281) scale(1.33333333333333 1)" textLength="31.125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Optics &amp;</text>
+      <text style="fill: #515c70" transform="translate(623.459136 365.011844) scale(1.33333333333333 1)" textLength="29.53125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">ultrafast</text>
      </g>
     </g>
     <g id="xtick_9">
      <g id="line2d_9" />
      <g id="text_9">
-      <text style="fill: #515c70" transform="translate(709.749651 342.532764) scale(1.33333333333333 1)" textLength="10.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D9</text>
-      <text style="fill: #515c70" transform="translate(684.686838 354.504932) scale(1.33333333333333 1)" textLength="47.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Soft matter &amp;</text>
-      <text style="fill: #515c70" transform="translate(691.102073 366.4771) scale(1.33333333333333 1)" textLength="39" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">biophysics</text>
+      <text style="fill: #515c70" transform="translate(709.749651 341.573594) scale(1.33333333333333 1)" textLength="10.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">D9</text>
+      <text style="fill: #515c70" transform="translate(684.686838 353.208156) scale(1.33333333333333 1)" textLength="48.46875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Soft matter &amp;</text>
+      <text style="fill: #515c70" transform="translate(691.102073 364.842719) scale(1.33333333333333 1)" textLength="38.53125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">biophysics</text>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_10">
-      <path d="M 84.672 326.7  L 758.8224 326.7  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 326.7  L 758.8224 326.7  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_11" />
      <g id="text_10">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="330.70415" transform="rotate(-0 77.672 330.70415) scale(1.33333333333333 1)" textLength="4.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">0</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="330.636797" transform="rotate(-0 77.672 330.636797) scale(1.33333333333333 1)" textLength="4.59375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">0</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_12">
-      <path d="M 84.672 301.211263  L 758.8224 301.211263  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 292.469638  L 758.8224 292.469638  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_13" />
      <g id="text_11">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="305.215413" transform="rotate(-0 77.672 305.215413) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">100</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="296.406435" transform="rotate(-0 77.672 296.406435) scale(1.33333333333333 1)" textLength="13.78125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">200</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_14">
-      <path d="M 84.672 275.722525  L 758.8224 275.722525  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 258.239275  L 758.8224 258.239275  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_15" />
      <g id="text_12">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="279.726675" transform="rotate(-0 77.672 279.726675) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">200</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="262.176072" transform="rotate(-0 77.672 262.176072) scale(1.33333333333333 1)" textLength="13.78125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">400</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_16">
-      <path d="M 84.672 250.233788  L 758.8224 250.233788  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 224.008913  L 758.8224 224.008913  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_17" />
      <g id="text_13">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="254.237938" transform="rotate(-0 77.672 254.237938) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">300</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="227.94571" transform="rotate(-0 77.672 227.94571) scale(1.33333333333333 1)" textLength="13.78125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">600</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_18">
-      <path d="M 84.672 224.74505  L 758.8224 224.74505  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 189.778551  L 758.8224 189.778551  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_19" />
      <g id="text_14">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="228.7492" transform="rotate(-0 77.672 228.7492) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">400</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="193.715348" transform="rotate(-0 77.672 193.715348) scale(1.33333333333333 1)" textLength="13.78125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">800</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_20">
-      <path d="M 84.672 199.256313  L 758.8224 199.256313  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 155.548189  L 758.8224 155.548189  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_21" />
      <g id="text_15">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="203.260463" transform="rotate(-0 77.672 203.260463) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">500</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="159.484986" transform="rotate(-0 77.672 159.484986) scale(1.33333333333333 1)" textLength="18.375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">1000</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_22">
-      <path d="M 84.672 173.767575  L 758.8224 173.767575  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
+      <path d="M 84.672 121.317826  L 758.8224 121.317826  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
      </g>
      <g id="line2d_23" />
      <g id="text_16">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="177.771725" transform="rotate(-0 77.672 177.771725) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">600</text>
+      <text style="fill: #283044; text-anchor: end" x="58.254" y="125.254623" transform="rotate(-0 77.672 125.254623) scale(1.33333333333333 1)" textLength="18.375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">1200</text>
      </g>
     </g>
-    <g id="ytick_8">
-     <g id="line2d_24">
-      <path d="M 84.672 148.278838  L 758.8224 148.278838  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
-     </g>
-     <g id="line2d_25" />
-     <g id="text_17">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="152.282988" transform="rotate(-0 77.672 152.282988) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">700</text>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_26">
-      <path d="M 84.672 122.7901  L 758.8224 122.7901  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.7; stroke-linecap: square" />
-     </g>
-     <g id="line2d_27" />
-     <g id="text_18">
-      <text style="text-anchor: end; fill: #283044" x="58.254" y="126.794251" transform="rotate(-0 77.672 126.794251) scale(1.33333333333333 1)" textLength="13.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">800</text>
-     </g>
-    </g>
-    <g id="text_19">
-     <text style="text-anchor: middle; fill: #283044" x="36.75447375" y="216.711" transform="rotate(-90 49.005965 216.711) scale(1.33333333333333 1)" textLength="74.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Reported task count</text>
+    <g id="text_17">
+     <text style="fill: #283044; text-anchor: middle" x="32.26321875" y="216.711" transform="rotate(-90 43.017625 216.711) scale(1.33333333333333 1)" textLength="73.96875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial'">Reported task count</text>
     </g>
    </g>
-   <g id="line2d_28">
-    <path d="M 84.672 326.7  L 758.8224 326.7  " clip-path="url(#pa81c996b15)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.85; stroke-linecap: square" />
+   <g id="line2d_24">
+    <path d="M 84.672 326.7  L 758.8224 326.7  " clip-path="url(#pf7f952e9ec)" style="fill: none; stroke: #d6dbe4; stroke-width: 0.85; stroke-linecap: square" />
    </g>
    <g id="patch_4">
-    <path d="M 103.849145 326.7  L 149.57926 326.7  L 149.57926 203.079623  L 103.849145 203.079623  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 103.849145 326.7  L 149.57926 326.7  L 149.57926 237.187603  L 103.849145 237.187603  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_5">
-    <path d="M 177.607394 326.7  L 223.337509 326.7  L 223.337509 245.390927  L 177.607394 245.390927  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 177.607394 326.7  L 223.337509 326.7  L 223.337509 262.004615  L 177.607394 262.004615  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_6">
-    <path d="M 251.365644 326.7  L 297.095758 326.7  L 297.095758 278.781174  L 251.365644 278.781174  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 251.365644 326.7  L 297.095758 326.7  L 297.095758 258.068124  L 251.365644 258.068124  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_7">
-    <path d="M 325.123893 326.7  L 370.854008 326.7  L 370.854008 137.063793  L 325.123893 137.063793  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 325.123893 326.7  L 370.854008 326.7  L 370.854008 137.063793  L 325.123893 137.063793  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_8">
-    <path d="M 398.882143 326.7  L 444.612257 326.7  L 444.612257 322.621802  L 398.882143 322.621802  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 398.882143 326.7  L 444.612257 326.7  L 444.612257 313.521311  L 398.882143 313.521311  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_9">
-    <path d="M 472.640392 326.7  L 518.370507 326.7  L 518.370507 249.724013  L 472.640392 249.724013  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 472.640392 326.7  L 518.370507 326.7  L 518.370507 268.508384  L 472.640392 268.508384  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_10">
-    <path d="M 546.398642 326.7  L 592.128756 326.7  L 592.128756 309.112771  L 546.398642 309.112771  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 546.398642 326.7  L 592.128756 326.7  L 592.128756 311.980944  L 546.398642 311.980944  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_11">
-    <path d="M 620.156891 326.7  L 665.887006 326.7  L 665.887006 266.54658  L 620.156891 266.54658  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 620.156891 326.7  L 665.887006 326.7  L 665.887006 284.083199  L 620.156891 284.083199  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
    </g>
    <g id="patch_12">
-    <path d="M 693.91514 326.7  L 739.645255 326.7  L 739.645255 318.033829  L 693.91514 318.033829  z " clip-path="url(#pa81c996b15)" style="fill: #c44569" />
+    <path d="M 693.91514 326.7  L 739.645255 326.7  L 739.645255 316.944347  L 693.91514 316.944347  z " clip-path="url(#pf7f952e9ec)" style="fill: #c44569" />
+   </g>
+   <g id="text_18">
+    <text style="fill: #283044; text-anchor: middle" x="95.0356515" y="229.42479" transform="rotate(-0 126.714202 229.42479) scale(1.33333333333333 1)" textLength="17.4375" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">523</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #283044; text-anchor: middle" x="150.354339" y="254.241803" transform="rotate(-0 200.472452 254.241803) scale(1.33333333333333 1)" textLength="17.4375" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">378</text>
    </g>
    <g id="text_20">
-    <text style="text-anchor: middle; fill: #283044" x="95.0356515" y="195.133334" transform="rotate(-0 126.714202 195.133334) scale(1.33333333333333 1)" textLength="18" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">485</text>
+    <text style="fill: #283044; text-anchor: middle" x="205.67302575" y="250.305311" transform="rotate(-0 274.230701 250.305311) scale(1.33333333333333 1)" textLength="17.4375" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">401</text>
    </g>
    <g id="text_21">
-    <text style="text-anchor: middle; fill: #283044" x="150.354339" y="237.444638" transform="rotate(-0 200.472452 237.444638) scale(1.33333333333333 1)" textLength="18" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">319</text>
+    <text style="fill: #283044; text-anchor: middle" x="260.99171325" y="129.300981" transform="rotate(-0 347.988951 129.300981) scale(1.33333333333333 1)" textLength="26.25" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">1,108</text>
    </g>
    <g id="text_22">
-    <text style="text-anchor: middle; fill: #283044" x="205.67302575" y="270.834884" transform="rotate(-0 274.230701 270.834884) scale(1.33333333333333 1)" textLength="18" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">188</text>
+    <text style="fill: #283044; text-anchor: middle" x="316.3104" y="305.758498" transform="rotate(-0 421.7472 305.758498) scale(1.33333333333333 1)" textLength="11.625" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">77</text>
    </g>
    <g id="text_23">
-    <text style="text-anchor: middle; fill: #283044" x="260.99171325" y="129.117504" transform="rotate(-0 347.988951 129.117504) scale(1.33333333333333 1)" textLength="18" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">744</text>
+    <text style="fill: #283044; text-anchor: middle" x="371.62908675" y="260.745572" transform="rotate(-0 495.505449 260.745572) scale(1.33333333333333 1)" textLength="17.4375" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">340</text>
    </g>
    <g id="text_24">
-    <text style="text-anchor: middle; fill: #283044" x="316.3104" y="314.675513" transform="rotate(-0 421.7472 314.675513) scale(1.33333333333333 1)" textLength="12" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">16</text>
+    <text style="fill: #283044; text-anchor: middle" x="426.94777425" y="304.218132" transform="rotate(-0 569.263699 304.218132) scale(1.33333333333333 1)" textLength="11.625" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">86</text>
    </g>
    <g id="text_25">
-    <text style="text-anchor: middle; fill: #283044" x="371.62908675" y="241.777724" transform="rotate(-0 495.505449 241.777724) scale(1.33333333333333 1)" textLength="18" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">302</text>
+    <text style="fill: #283044; text-anchor: middle" x="482.266461" y="276.320386" transform="rotate(-0 643.021948 276.320386) scale(1.33333333333333 1)" textLength="17.4375" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">249</text>
    </g>
    <g id="text_26">
-    <text style="text-anchor: middle; fill: #283044" x="426.94777425" y="301.166482" transform="rotate(-0 569.263699 301.166482) scale(1.33333333333333 1)" textLength="12" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">69</text>
+    <text style="fill: #283044; text-anchor: middle" x="537.5851485" y="309.181534" transform="rotate(-0 716.780198 309.181534) scale(1.33333333333333 1)" textLength="11.625" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">57</text>
    </g>
-   <g id="text_27">
-    <text style="text-anchor: middle; fill: #283044" x="482.266461" y="258.60029" transform="rotate(-0 643.021948 258.60029) scale(1.33333333333333 1)" textLength="18" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">236</text>
-   </g>
-   <g id="text_28">
-    <text style="text-anchor: middle; fill: #283044" x="537.5851485" y="310.08754" transform="rotate(-0 716.780198 310.08754) scale(1.33333333333333 1)" textLength="12" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">34</text>
-   </g>
+  </g>
+  <g id="text_27">
+   <text style="fill: #c44569; text-anchor: start" x="33.264" y="27.475594" transform="rotate(-0 44.352 27.475594) scale(1.33333333333333 1)" textLength="128.4375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">FIGURE 2 SUPPLEMENT  /  D1–D9</text>
+  </g>
+  <g id="text_28">
+   <text style="fill: #283044; text-anchor: start" x="33.264" y="53.580938" transform="rotate(-0 44.352 53.580938) scale(1.33333333333333 1)" textLength="205.3125" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Noto Sans CJK JP'" font-weight="700">Reported task counts by physics domain</text>
   </g>
   <g id="text_29">
-   <text style="text-anchor: start; fill: #c44569" x="33.264" y="27.610301" transform="rotate(-0 44.352 27.610301) scale(1.33333333333333 1)" textLength="128.25" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">FIGURE 2 SUPPLEMENT  /  D1–D9</text>
+   <text style="fill: #515c70; text-anchor: start" x="33.264" y="79.311994" transform="rotate(-0 44.352 79.311994) scale(1.33333333333333 1)" textLength="307.21875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Noto Sans CJK JP'">Raw counts summed over benchmark rows; the heatmap percentages are not used.</text>
   </g>
   <g id="text_30">
-   <text style="text-anchor: start; fill: #283044" x="33.264" y="53.752383" transform="rotate(-0 44.352 53.752383) scale(1.33333333333333 1)" textLength="211.5" lengthAdjust="spacingAndGlyphs" font-size="14px" font-family="'Arial', 'Microsoft YaHei'" font-weight="700">Reported task counts by physics domain</text>
+   <text style="fill: #515c70; text-anchor: start" x="33.264" y="395.5248" transform="rotate(-0 44.352 395.5248) scale(1.33333333333333 1)" textLength="242.53125" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Noto Sans CJK JP'">Blank cells are omitted; Others and non-public tasks are excluded.</text>
   </g>
   <g id="text_31">
-   <text style="text-anchor: start; fill: #515c70" x="33.264" y="79.446701" transform="rotate(-0 44.352 79.446701) scale(1.33333333333333 1)" textLength="307.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Microsoft YaHei'">Raw counts summed over benchmark rows; the heatmap percentages are not used.</text>
-  </g>
-  <g id="text_32">
-   <text style="text-anchor: start; fill: #515c70" x="33.264" y="395.5248" transform="rotate(-0 44.352 395.5248) scale(1.33333333333333 1)" textLength="241.5" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Microsoft YaHei'">Blank cells are omitted; Others and non-public tasks are excluded.</text>
-  </g>
-  <g id="text_33">
-   <text style="text-anchor: start; fill: #515c70" x="33.264" y="414.6912" transform="rotate(-0 44.352 414.6912) scale(1.33333333333333 1)" textLength="226.04296875" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Microsoft YaHei'">Multi-label counts: a task may contribute to more than one bar.</text>
+   <text style="fill: #515c70; text-anchor: start" x="33.264" y="414.6912" transform="rotate(-0 44.352 414.6912) scale(1.33333333333333 1)" textLength="228.84375" lengthAdjust="spacingAndGlyphs" font-size="11px" font-family="'Arial', 'Noto Sans CJK JP'">Multi-label counts: a task may contribute to more than one bar.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pa81c996b15">
+  <clipPath id="pf7f952e9ec">
    <rect x="84.672" y="106.722" width="674.1504" height="219.978" />
   </clipPath>
  </defs>
