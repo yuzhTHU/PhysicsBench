@@ -1,0 +1,11 @@
+{
+  "title": "随机游走的回返计数与同余",
+  "source_id": "lefttosolve:oeis-a092765:861a54ce4cf7",
+  "source_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11387",
+  "source_date": "2026-11-27",
+  "visibility": "public",
+  "domain": "D6",
+  "method": "计算",
+  "stage": "pilot",
+  "scope": "复算两个强高斯同余特例，并用 p=3 检验适用边界。"
+}

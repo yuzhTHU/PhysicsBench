@@ -1,0 +1,15 @@
+{
+  "id": "lefttosolve:oeis-a092765:861a54ce4cf7",
+  "source": "lefttosolve",
+  "title": "A092765: Consider the 1-D random walk with jumps to next-nearest neighbors. Sequence gives number of paths of length n ending at origin.",
+  "date": "2026-11-27",
+  "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11387",
+  "status": "open_solved",
+  "summary": "proof",
+  "tags": [
+    "math-physics candidate"
+  ],
+  "domain": "",
+  "visibility": "public",
+  "problem_id": "oeis-a092765"
+}

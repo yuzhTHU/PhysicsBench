@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "file": "1-physicsbench-walk-editorial.md",
+      "sha256": "82ef6e501d097253a0b56bfe688f33ad67010d938cc202c4427e18c208f089a5"
+    }
+  ],
+  "harness": "chat",
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "proof_url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/proofs/oeis-a092765.lean",
+  "proof_sha256": "47cf8e3af014ab70909f8294b971d87acbd82573d6a73c478635b489715f5fef",
+  "revision": "自动草稿取 a(10) mod 625；审校时增加独立计算的另一侧、第二个素数及失效对照，统一为中文。"
+}

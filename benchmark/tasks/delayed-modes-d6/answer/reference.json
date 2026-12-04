@@ -1,0 +1,14 @@
+{
+  "sync_radius": 0.7071067811865476,
+  "coefficients": [
+    1,
+    -1,
+    -2,
+    0,
+    2.5
+  ],
+  "root": 1.18473502,
+  "delayed_radius": 1.65767372,
+  "verdict": "refuted",
+  "report": "完整推导见 answer.md。"
+}

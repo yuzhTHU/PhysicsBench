@@ -1,0 +1,16 @@
+{
+  "id": "unsolved:ARXP-30015:6e9ea740adfb",
+  "source": "unsolved",
+  "title": "Seven open problems in applied combinatorics",
+  "date": "2026-11-30",
+  "url": "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXP-30015/raidwaleed-price-of-asynchrony.json",
+  "status": "machine_checked_solution",
+  "summary": "Negative answer, formalized in Lean 4 with no sorry, to the 'Price of Asynchrony' problem (C. Ortiz Marrero, S. J. Young) in 'Seven open problems in applied combinatorics' (arXiv:2303.11464): for a real n x n matrix M with spectral radius lambda < 1, partitioned into an l x l array of blocks, and delays delta in [k]^(l x l) with zero diagonal, is rho(M^(delta)) <= lambda^(1/(k+1)); and if not, is rho(M^(delta)) <= f(lambda,k) for some f : (0,1) x N -> (0,1)? Both answers are no. Counterexample 1: M0 = [[2,-5],[1/2,-1]] has eigenvalues (1 +- i)/2, so rho(M0) = 1/sqrt(2), but with 1 x 1 blocks and delay 1 off the diagonal the delayed matrix has a real eigenvalue mu in (1, 6/5), a root of mu^2 (mu-2)(mu+1) + 5/2, so rho(M0^(delta)) > 1. Counterexample 2, for every lambda in (0,1) and every k >= 1: M = [[3,-(9+lambda^2)],[1,-3]] has eigenvalues +- i*lambda, and with delay k off the diagonal the delayed matrix has a real eigenvalue in (1,2), a root of mu^(2k) (mu^2-9) + 9 + lambda^2; so no bound f(lambda,k) < 1 exists. The Lean file defines the paper's delayed matrix M^(delta,kappa) for arbitrary blocks and delays, proves that it acts as the paper's update, and refutes the weakest reading of both questions (bound required for only one kappa >= max delta; contiguous non-empty blocks). Scope: this settles one of the paper's seven problems; the other six are untouched. Both witnesses have a diagonal entry of modulus > 1 with zero self-delay, so nothing is claimed for matrices with zero diagonal blocks (block-Jacobi type, the paper's Lemma 2). The examples agree with the classical theory of chaotic iterations (which needs rho(|M|) < 1); we found no published answer for this fixed-delay model and do not claim that none exists. Compiled with Lean 4.33.1 / Mathlib v4.33.1; only propext, Classical.choice and Quot.sound are used.",
+  "tags": [
+    "Statistical Mechanics & Thermodynamics",
+    "unreviewed"
+  ],
+  "domain": "",
+  "visibility": "public",
+  "problem_id": "ARXP-30015"
+}

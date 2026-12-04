@@ -1,0 +1,76 @@
+{
+  "objective": [
+    {
+      "id": "low",
+      "points": 20,
+      "description": "低 Re 六个波长的传播速度。",
+      "field": "low",
+      "kind": "vector",
+      "expected": [
+        10.5,
+        11.47,
+        12.85,
+        14.44,
+        16.13,
+        17.75
+      ],
+      "atol": 0.03
+    },
+    {
+      "id": "high",
+      "points": 20,
+      "description": "高 Re 八个波长的传播速度。",
+      "field": "high",
+      "kind": "vector",
+      "expected": [
+        10.49,
+        11.45,
+        12.83,
+        14.4,
+        16.06,
+        17.77,
+        19.53,
+        21.26
+      ],
+      "atol": 0.03
+    },
+    {
+      "id": "counts",
+      "points": 20,
+      "description": "依据平流高度判定的两组计数。",
+      "field": "counts",
+      "kind": "vector",
+      "expected": [
+        2,
+        5
+      ],
+      "atol": 0
+    },
+    {
+      "id": "max_difference_pct",
+      "points": 10,
+      "description": "共同波长上最大相对差的百分数。",
+      "field": "max_difference_pct",
+      "kind": "number",
+      "expected": 0.5,
+      "atol": 0.1
+    }
+  ],
+  "subjective": [
+    {
+      "id": "quadrature",
+      "points": 12,
+      "description": "半通道归一化积分、相干振幅权重、速度下限各 4 分。"
+    },
+    {
+      "id": "height",
+      "points": 8,
+      "description": "用原平均剖面反解高度 4 分，提供与计算相符的数值自检 4 分。"
+    },
+    {
+      "id": "interpretation",
+      "points": 10,
+      "description": "说明波长改变采样深度 4 分、固定内尺度近似重合 3 分、结论局限于模型预测 3 分。"
+    }
+  ]
+}

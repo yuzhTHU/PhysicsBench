@@ -1,0 +1,71 @@
+{
+  "objective": [
+    {
+      "id": "sync_radius",
+      "points": 12,
+      "description": "同步谱半径。",
+      "field": "sync_radius",
+      "kind": "number",
+      "expected": 0.7071067811865476,
+      "atol": 0.0002
+    },
+    {
+      "id": "coefficients",
+      "points": 20,
+      "description": "增广系统的首一特征多项式。",
+      "field": "coefficients",
+      "kind": "vector",
+      "expected": [
+        1,
+        -1,
+        -2,
+        0,
+        2.5
+      ],
+      "atol": 0.000001
+    },
+    {
+      "id": "root",
+      "points": 12,
+      "description": "指定区间的实根。",
+      "field": "root",
+      "kind": "number",
+      "expected": 1.18473502,
+      "atol": 0.0002
+    },
+    {
+      "id": "delayed_radius",
+      "points": 16,
+      "description": "增广算子的最大特征值模。",
+      "field": "delayed_radius",
+      "kind": "number",
+      "expected": 1.65767372,
+      "atol": 0.0002
+    },
+    {
+      "id": "verdict",
+      "points": 5,
+      "description": "对提出的不等式作出判断。",
+      "field": "verdict",
+      "kind": "choice",
+      "expected": "refuted"
+    }
+  ],
+  "subjective": [
+    {
+      "id": "derivation",
+      "points": 15,
+      "description": "正确区分自项与跨分量延迟 5 分，写出同一时刻的状态转移或本征模方程 5 分，从中导出多项式 5 分。"
+    },
+    {
+      "id": "growth",
+      "points": 12,
+      "description": "给出区间端点的异号或等价的解析保证 6 分，解释该根产生增长且比较全部根的模 6 分。"
+    },
+    {
+      "id": "scope",
+      "points": 8,
+      "description": "说明同步收缩与反例如何反驳普适界 4 分，区分单例与一般参数族的主张 4 分。"
+    }
+  ]
+}

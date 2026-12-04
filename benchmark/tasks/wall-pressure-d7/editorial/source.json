@@ -1,0 +1,15 @@
+{
+  "id": "arxiv:2612.04277",
+  "source": "arxiv",
+  "date": "2026-12-02",
+  "title": "The celerity of wall footprints: stress and pressure as multiscale signatures of wall turbulence",
+  "url": "https://arxiv.org/abs/2612.04277v1",
+  "version": "2612.04277v1",
+  "tags": [
+    "physics.flu-dyn"
+  ],
+  "domain": "D7",
+  "status": "preprint",
+  "summary": "A wall footprint is the pattern that a scalar quantity leaves on the bounding surface of a flow, as recorded by temperature- and pressure-sensitive paints. Since the no-slip condition holds there, the speed of the pattern, its celerity, is set by motions farther from the wall. We ask whether this celerity is a property of the flow or only a description of the pattern. We measure it in direct numerical simulations of a turbulent channel at $Re_τ= 1000$ and of a developing boundary layer. Over the resolved scales the pattern of the stress convects at about ten friction velocities, the mean velocity at $y^+ \\approx 13$--$15$. The pressure celerity grows with the scale, from $12$ to $17$ friction velocities. On the three coarsest bands it equals the mean velocity at about $0.6\\,\\lameff/2π$. A kinematic model, in which sources of uniform strength add coherently through the Poisson kernel and move near the wall at the measured celerity of the stress, reproduces these bands within its uncertainty of two to three per cent. On these bands the celerity's logarithmic growth follows the overlap law of Panton \\& Linebarger, with a constant $κ_p \\approx 0.43$ set by the near-wall profile. Its slope gives the friction velocity, as a Clauser fit with the wavelength in place of the distance from the wall. The celerity is thus an observable of the flow: it is independent of the estimator, a model with no constant fitted to the pressure reproduces it, and it carries a law of the flow.",
+  "visibility": "public"
+}

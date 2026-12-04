@@ -1,0 +1,98 @@
+{
+  "objective": [
+    {
+      "id": "a2",
+      "points": 4,
+      "description": "两步回返计数。",
+      "field": "a2",
+      "kind": "number",
+      "expected": 4,
+      "atol": 0
+    },
+    {
+      "id": "a3",
+      "points": 4,
+      "description": "三步回返计数。",
+      "field": "a3",
+      "kind": "number",
+      "expected": 6,
+      "atol": 0
+    },
+    {
+      "id": "a4",
+      "points": 4,
+      "description": "四步回返计数。",
+      "field": "a4",
+      "kind": "number",
+      "expected": 36,
+      "atol": 0
+    },
+    {
+      "id": "a10",
+      "points": 8,
+      "description": "十步回返计数。",
+      "field": "a10",
+      "kind": "number",
+      "expected": 82404,
+      "atol": 0
+    },
+    {
+      "id": "a14",
+      "points": 8,
+      "description": "十四步回返计数。",
+      "field": "a14",
+      "kind": "number",
+      "expected": 17846686,
+      "atol": 0
+    },
+    {
+      "id": "pair5",
+      "points": 18,
+      "description": "p=5 的两个独立余数，与提交顺序匹配。",
+      "field": "pair5",
+      "kind": "vector",
+      "expected": [
+        529,
+        529
+      ],
+      "atol": 0
+    },
+    {
+      "id": "pair7",
+      "points": 14,
+      "description": "p=7 的两个独立余数，与提交顺序匹配。",
+      "field": "pair7",
+      "kind": "vector",
+      "expected": [
+        4,
+        4
+      ],
+      "atol": 0
+    },
+    {
+      "id": "p3_exception",
+      "points": 10,
+      "description": "根据两侧余数判断 p=3 的实例。",
+      "field": "p3_exception",
+      "kind": "choice",
+      "expected": "不成立"
+    }
+  ],
+  "subjective": [
+    {
+      "id": "method",
+      "points": 12,
+      "description": "建立带初值的路径计数递推或等价生成函数 8 分，给出可核对的中间结果 4 分。"
+    },
+    {
+      "id": "checks",
+      "points": 10,
+      "description": "解释 p=5、p=7 两侧独立求余的步骤，各 3 分；对 p=3 给出余数并解释例外，共 4 分。"
+    },
+    {
+      "id": "scope",
+      "points": 8,
+      "description": "说明有限正例能验证具体参数 4 分，区分反例的否证作用和一般证明的要求 4 分。"
+    }
+  ]
+}
