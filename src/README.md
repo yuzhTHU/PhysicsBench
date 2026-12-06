@@ -6,6 +6,40 @@
 
 ## 采集与筛选
 
+独立的采集入口按来源解析参数，并把元信息输出为 UTF-8 JSONL。每行对应一篇文章。
+
+```sh
+venv/bin/python src/physicsbench/cli/fetch.py arxiv --category quant-ph --limit 10
+venv/bin/python src/physicsbench/cli/fetch.py lefttosolve --as-of 2026-12-06 --limit 10
+venv/bin/python src/physicsbench/cli/fetch.py unsolved --start 2026-11-01 --limit 10
+venv/bin/python src/physicsbench/cli/fetch.py manual /path/to/paper.pdf --date 2026-12-06
+venv/bin/python src/physicsbench/cli/fetch.py codex --prompt '找近两个月可定量复现的壁湍流结果' --limit 5
+```
+
+每种来源的 `--help` 列出可用选项。Python 调用方可通过 `physicsbench.fetchers` 引用获取器类，再用 `fetch()` 读取 `ArticleMetadata` 序列。三个固定线上来源默认取上海当天之前三个自然月（含首尾日）的最新 36 条匹配记录。人工文档支持一次传入多个文件，日期由调用方提供。
+
+Codex 获取器使用 PATH 中已登录的 Codex CLI，把用户 prompt 与研究及格式说明一起交给 `codex exec`。它使用实时搜索核对一手来源，按 JSON Schema 交付。Python 会检查搜索事件、结果数量、字段类型、日期和 URL，再按来源链接去重并返回 `ArticleMetadata`。默认最多返回 10 条，单次运行限时 180 秒，可通过 `--limit`、`--timeout` 和 `--model` 调整。
+
+`screen.py -i FILE` 从 `fetch.py` 生成的 UTF-8 JSONL 读取文章元信息，每批最多八篇交给指定模型。每篇输出一行 JSON，包含文章 ID、标题、链接、保存建议和简短理由。两个命令只有指定 `-o FILE` 时才写文件，省略时输出到标准输出。
+
+```sh
+venv/bin/python -B src/physicsbench/cli/fetch.py -o data/articles.jsonl \
+    arxiv --category physics.flu-dyn --limit 6
+venv/bin/python -B src/physicsbench/cli/screen.py -i data/articles.jsonl -o data/screened.jsonl \
+    --provider openrouter --model qwen/qwen3-30b-a3b-instruct-2507
+```
+
+可以用 `-i -` 从标准输入读取，直接连接两个命令。
+
+```sh
+venv/bin/python -B src/physicsbench/cli/fetch.py arxiv --category physics.flu-dyn --limit 6 | \
+    venv/bin/python -B src/physicsbench/cli/screen.py -i - --model qwen/qwen3-30b-a3b-instruct-2507
+```
+
+筛选的服务商可选 `openrouter` 或 `deepseek`，分别从 `OPENROUTER_API_KEY` 和 `DEEPSEEK_API_KEY` 取凭据。
+
+原有题库工作流使用以下命令更新和查看 SQLite：
+
 ```sh
 venv/bin/python src/bench.py collect --as-of 2026-12-03 --limit 36
 venv/bin/python src/bench.py list --source lefttosolve
@@ -24,6 +58,23 @@ venv/bin/python src/bench.py triage arxiv:2612.04277 --model qwen/qwen3.6-flash
 SQLite 在 `data/pipeline/catalog.sqlite`，本地文档在 `data/pipeline/documents/`，均已忽略。初筛调用用户选定的模型，输出领域、建议和依据，保存在候选记录的 triage 字段，供后续出题 Agent 使用。近期窗口仅用于降低复现时遇到旧成果的机会。
 
 ## 出题
+
+### 从 JSONL 创建已验证的题包
+
+```sh
+venv/bin/python -B src/physicsbench/cli/create_task.py \
+    -i data/articles.jsonl --article-id arxiv:2612.06000 \
+    -C benchmark/tasks -o droplet-bridge \
+    --prompt '复现早期液桥增长定律。给出可离线完成的有限尺度算例。'
+```
+
+`-i` 接收 `fetch.py` 输出的元信息。输入只有一篇时可省略 `--article-id`，也可用 `-i -` 读取标准输入。`-C` 指定 Codex 的工作目录，`-o` 是此目录下的新题包名称。本机需有已登录的 Codex CLI，以及用于离线验证的 Linux `bwrap`。相关本地材料可放在工作目录中，并在 Prompt 指明路径。
+
+Codex 按 [制题指导](physicsbench/guides/create_task.md) 写题面、公开检查器、参考答案和逐项评分标准。脚本检查 `problem/` 总大小是否在 1 GB 内，并离线测试标准和空提交。有客观评分脚本时，还用结构合格的错解验证扣分。有参考解脚本时，会从公开输入重跑。通过后才创建最终目录。原文核对和独立复算的依据，以及宿主执行的检查结果，保存在 `answer/verification.json`。
+
+此命令生成的题包可使用 CSV 等自定义提交格式。下文的旧版 `validate`、`run` 和 `grade` 使用既有的 `submission.json` 与 `rubric.json` 约定。
+
+### 既有题库制题入口
 
 ```sh
 venv/bin/python src/bench.py author arxiv:2612.04277 wall-pressure-new \

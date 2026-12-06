@@ -35,25 +35,39 @@ class Provider:
         req = Request(f"{self.base}/{endpoint}", data=json.dumps(data).encode(), headers=hdr)
         return urlopen(req, timeout=timeout)
 
+    def _completion_text(self, request, timeout) -> str:
+        try:
+            with self.request("chat/completions", request, timeout) as response:
+                answer = json.load(response)
+        except HTTPError as err:
+            err.close()
+            raise ValueError(f"Inference provider returned HTTP {err.code}") from err
+        try:
+            return _final_text(answer["choices"][0]["message"]["content"])
+        except (IndexError, KeyError, TypeError) as err:
+            raise ValueError("Inference provider returned no chat completion") from err
+
+    def chat(self, message: list[dict[str, str]], *, timeout: float = 120) -> str:
+        return self._completion_text({"messages": message}, timeout)
+
     def chat_json(self, instruction, material, timeout=120):
         request = {"messages": [{"role": "system", "content": instruction},
                                 {"role": "user", "content": json.dumps(material, ensure_ascii=False)}],
                    "response_format": {"type": "json_object"}, "max_tokens": 8192}
-        try:
-            with self.request("chat/completions", request, timeout) as response:
-                answer = json.load(response)["choices"][0]["message"]["content"]
-        except HTTPError as err:
-            raise ValueError(f"Inference provider returned HTTP {err.code}") from err
-        result = parse_answer(answer)
+        result = parse_answer(self._completion_text(request, timeout))
         if not isinstance(result, dict):
             raise ValueError("Expected a JSON object from the model")
         return result
 
 
-def parse_answer(text):
+def _final_text(text) -> str:
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Model returned no final text; check output budget or choose another model")
-    text = text.strip()
+    return text
+
+
+def parse_answer(text):
+    text = _final_text(text).strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
     return json.loads(text)

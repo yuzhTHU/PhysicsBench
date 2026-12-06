@@ -1,5 +1,4 @@
 """Paths, provenance and the local source catalogue (standard library only)."""
-import calendar
 import hashlib
 import json
 import os
@@ -7,8 +6,10 @@ import re
 import sqlite3
 import tempfile
 from contextlib import closing, contextmanager
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
+
+from .core.dates import three_months_before
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "pipeline"
@@ -24,12 +25,6 @@ DOMAINS = {
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
-def three_months_before(day):
-    month = (day.month - 4) % 12 + 1
-    year = day.year - (day.month <= 3)
-    return date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
 
 
 def slug(value):
