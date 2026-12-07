@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from physicsbench.api import BaseAPI
+from physicsbench.cli import create_task as task_cli
 from physicsbench.cli import fetch, screen
 from physicsbench.core.article import ArticleMetadata
 from physicsbench.fetchers import ArxivFetcher
@@ -53,6 +54,26 @@ class ScreeningTests(unittest.TestCase):
                          [("arxiv:1", "保存"), ("arxiv:2", "不保存")])
         self.assertEqual(results[0]["reason"], "可复算给出的标度关系")
 
+    def test_cli_defaults_connect_all_three_stages(self):
+        api = Mock(spec=BaseAPI)
+        api.chat.return_value = json.dumps({"decisions": [
+            {"id": "arxiv:1", "keep": True, "reason": "可复算标度"},
+            {"id": "arxiv:2", "keep": False, "reason": "缺少可检验结果"},
+        ]})
+        with (patch.object(ArxivFetcher, "fetch", return_value=self.articles),
+              redirect_stdout(StringIO()) as fetched):
+            self.assertEqual(fetch.main(["arxiv", "--limit", "2"]), 0)
+        with (patch("sys.stdin", StringIO(fetched.getvalue())),
+              patch.dict(screen.PROVIDERS, {"openrouter": Mock(return_value=api)}),
+              redirect_stdout(StringIO()) as screened):
+            self.assertEqual(screen.main(["--model", "test/model"]), 0)
+        with (patch("sys.stdin", StringIO(screened.getvalue())),
+              patch.object(task_cli, "create_task", return_value=Path("/tmp/work/arxiv-1")) as create,
+              redirect_stdout(StringIO()) as output):
+            self.assertEqual(task_cli.main(["-C", "/tmp/work", "--prompt", "复算标度"]), 0)
+        self.assertEqual(create.call_args.args, (self.articles[0], "复算标度", Path("/tmp/work"), "arxiv-1"))
+        self.assertEqual(output.getvalue(), "/tmp/work/arxiv-1\n")
+
     def test_cli_reads_stdin_and_writes_decisions_to_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "screened.jsonl"
@@ -69,17 +90,12 @@ class ScreeningTests(unittest.TestCase):
             result = json.loads(destination.read_text(encoding="utf-8"))
             self.assertEqual((result["id"], result["decision"]), ("arxiv:1", "保存"))
 
-    def test_cli_requires_input_and_rejects_invalid_jsonl(self):
-        with redirect_stderr(StringIO()) as stderr, self.assertRaises(SystemExit) as error:
-            screen.main(["--model", "test/model"])
-        self.assertEqual(error.exception.code, 2)
-        self.assertIn("-i/--input", stderr.getvalue())
-
+    def test_cli_rejects_invalid_jsonl_from_default_stdin(self):
         api = Mock(spec=BaseAPI)
         with (patch("sys.stdin", StringIO("\n{}\n")),
               patch.dict(screen.PROVIDERS, {"openrouter": Mock(return_value=api)}),
               redirect_stderr(StringIO()) as stderr, self.assertRaises(SystemExit) as error):
-            screen.main(["--model", "test/model", "-i", "-"])
+            screen.main(["--model", "test/model"])
         self.assertEqual(error.exception.code, 1)
         self.assertIn("input line 2", stderr.getvalue())
         api.chat.assert_not_called()

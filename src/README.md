@@ -20,7 +20,7 @@ venv/bin/python src/physicsbench/cli/fetch.py codex --prompt '找近两个月可
 
 Codex 获取器使用 PATH 中已登录的 Codex CLI，把用户 prompt 与研究及格式说明一起交给 `codex exec`。它使用实时搜索核对一手来源，按 JSON Schema 交付。Python 会检查搜索事件、结果数量、字段类型、日期和 URL，再按来源链接去重并返回 `ArticleMetadata`。默认最多返回 10 条，单次运行限时 180 秒，可通过 `--limit`、`--timeout` 和 `--model` 调整。
 
-`screen.py -i FILE` 从 `fetch.py` 生成的 UTF-8 JSONL 读取文章元信息，每批最多八篇交给指定模型。每篇输出一行 JSON，包含文章 ID、标题、链接、保存建议和简短理由。两个命令只有指定 `-o FILE` 时才写文件，省略时输出到标准输出。
+`screen.py` 读取 `fetch.py` 生成的 UTF-8 JSONL，每批最多八篇交给指定模型。输出保留每篇文章的完整元信息，并增加 `decision`（保存或不保存）与 `reason`（简短理由）。省略 `-i` 时读标准输入，省略 `-o` 时写标准输出。
 
 ```sh
 venv/bin/python -B src/physicsbench/cli/fetch.py -o data/articles.jsonl \
@@ -29,11 +29,11 @@ venv/bin/python -B src/physicsbench/cli/screen.py -i data/articles.jsonl -o data
     --provider openrouter --model qwen/qwen3-30b-a3b-instruct-2507
 ```
 
-可以用 `-i -` 从标准输入读取，直接连接两个命令。
+省略文件路径即可直接连接两个命令，也可以用 `-i -` 显式指定标准输入。
 
 ```sh
 venv/bin/python -B src/physicsbench/cli/fetch.py arxiv --category physics.flu-dyn --limit 6 | \
-    venv/bin/python -B src/physicsbench/cli/screen.py -i - --model qwen/qwen3-30b-a3b-instruct-2507
+    venv/bin/python -B src/physicsbench/cli/screen.py --model qwen/qwen3-30b-a3b-instruct-2507
 ```
 
 筛选的服务商可选 `openrouter` 或 `deepseek`，分别从 `OPENROUTER_API_KEY` 和 `DEEPSEEK_API_KEY` 取凭据。
@@ -68,7 +68,14 @@ venv/bin/python -B src/physicsbench/cli/create_task.py \
     --prompt '复现早期液桥增长定律。给出可离线完成的有限尺度算例。'
 ```
 
-`-i` 接收 `fetch.py` 输出的元信息。输入只有一篇时可省略 `--article-id`，也可用 `-i -` 读取标准输入。`-C` 指定 Codex 的工作目录，`-o` 是此目录下的新题包名称。本机需有已登录的 Codex CLI，以及用于离线验证的 Linux `bwrap`。相关本地材料可放在工作目录中，并在 Prompt 指明路径。
+`create_task.py` 接收 `fetch.py` 或 `screen.py` 输出的 JSONL。省略 `-i` 时读取标准输入，并跳过标记为“不保存”的记录。若有多篇可用文章，用 `--article-id` 指定其中一篇。`-C` 指定 Codex 的工作目录。省略 `-o` 时由文章 ID 生成题包名称，最终题包路径写到标准输出。本机需有已登录的 Codex CLI，以及用于离线验证的 Linux `bwrap`。相关本地材料可放在工作目录中，并在 Prompt 指明路径。
+
+```sh
+venv/bin/python -B src/physicsbench/cli/fetch.py arxiv --category physics.flu-dyn --limit 1 | \
+    venv/bin/python -B src/physicsbench/cli/screen.py --model qwen/qwen3-30b-a3b-instruct-2507 | \
+    venv/bin/python -B src/physicsbench/cli/create_task.py -C benchmark/tasks \
+        --prompt '设计可离线复现的有限尺度算例。'
+```
 
 Codex 按 [制题指导](physicsbench/guides/create_task.md) 写题面、公开检查器、参考答案和逐项评分标准。脚本检查 `problem/` 总大小是否在 1 GB 内，并离线测试标准和空提交。有客观评分脚本时，还用结构合格的错解验证扣分。有参考解脚本时，会从公开输入重跑。通过后才创建最终目录。原文核对和独立复算的依据，以及宿主执行的检查结果，保存在 `answer/verification.json`。
 
