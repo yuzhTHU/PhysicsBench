@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from physicsbench.api import BaseAPI
-from physicsbench.cli import create_task as task_cli
+from physicsbench.cli import construct_task as task_cli
 from physicsbench.cli import fetch, screen
 from physicsbench.core.article import ArticleMetadata
 from physicsbench.fetchers import ArxivFetcher

@@ -1,6 +1,7 @@
 """Write and verify a standalone benchmark task with Codex CLI."""
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -13,13 +14,20 @@ from .tasks import files_in, finite
 MAX_PROBLEM_BYTES = 1_000_000_000
 
 
-def _codex(workdir: Path, target: Path, article: ArticleMetadata, prompt: str, model: str | None, timeout: int):
+def _codex(workdir: Path, target: Path, article: ArticleMetadata, prompt: str, model: str | None, timeout: int,
+           *, constructor_context: str = ""):
     guide = (PKG / "guides/create_task.md").read_text(encoding="utf-8")
-    payload = (
-        f"{guide}\n\n在当前工作目录内，只向 `{target.relative_to(workdir).as_posix()}` 写入题包和制题临时材料。"
-        f"题包发布给解题者以前，清理制题临时材料。\n\n用户的制题要求\n{prompt}\n\n"
-        "文章元信息（JSON）\n" + json.dumps(article.to_dict(), ensure_ascii=False, indent=2)
-    )
+    sections = [
+        guide,
+        f"在当前工作目录内，只向 `{target.relative_to(workdir).as_posix()}` 写入题包和制题临时材料。"
+        "题包发布给解题者以前，清理制题临时材料。",
+    ]
+    if constructor_context:
+        sections.append(constructor_context)
+    if prompt.strip():
+        sections.append(f"用户的制题要求\n{prompt}")
+    sections.append("文章元信息（JSON）\n" + json.dumps(article.to_dict(), ensure_ascii=False, indent=2))
+    payload = "\n\n".join(sections)
     command = [
         str(binary("codex")), "--search", "-a", "never", "exec", "--cd", str(workdir),
         "--ignore-user-config", "--ephemeral", "--skip-git-repo-check", "--sandbox", "workspace-write",
@@ -162,8 +170,9 @@ def verify_task(task: Path, timeout: int) -> dict:
 
 
 def create_task(article: ArticleMetadata, prompt: str, workdir: Path, name: str,
-                *, model: str | None = None, timeout: int = 900, check_timeout: int = 120) -> Path:
-    if not prompt.strip():
+                *, model: str | None = None, timeout: int = 900, check_timeout: int = 120,
+                constructor_prompt: str = "", demo_task: Path | None = None) -> Path:
+    if not prompt.strip() and not constructor_prompt.strip():
         raise ValueError("--prompt must not be empty")
     if timeout < 1 or check_timeout < 1:
         raise ValueError("Timeouts must be positive")
@@ -177,7 +186,16 @@ def create_task(article: ArticleMetadata, prompt: str, workdir: Path, name: str,
     try:
         with tempfile.TemporaryDirectory(prefix=".physicsbench-", dir=workdir) as staging:
             task = Path(staging) / destination.name
-            _codex(workdir, task, article, prompt, model, timeout)
+            context = constructor_prompt.strip()
+            if demo_task is not None:
+                files_in(demo_task)
+                example = Path(staging) / ".authoring-demo"
+                shutil.copytree(demo_task, example)
+                context += (
+                    f"\n\n阅读示例题包 `{example.relative_to(workdir).as_posix()}/` 的 problem/ 和 answer/。"
+                    "参考其组织方式，当前题包的数据、结论和参考答案应来自当前研究成果。"
+                )
+            _codex(workdir, task, article, prompt, model, timeout, constructor_context=context)
             report = verify_task(task, check_timeout)
             write_json(task / "answer/verification.json", dict(report, source_id=article.id))
             if os.path.lexists(destination):

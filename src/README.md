@@ -61,21 +61,34 @@ SQLite 在 `data/pipeline/catalog.sqlite`，本地文档在 `data/pipeline/docum
 
 ### 从 JSONL 创建已验证的题包
 
+已有脚本也可以通过 `create_task.py` 调用同一入口。
+
 ```sh
-venv/bin/python -B src/physicsbench/cli/create_task.py \
+venv/bin/python -B src/physicsbench/cli/construct_task.py \
     -i data/articles.jsonl --article-id arxiv:2612.06000 \
     -C benchmark/tasks -o droplet-bridge \
     --prompt '复现早期液桥增长定律。给出可离线完成的有限尺度算例。'
 ```
 
-`create_task.py` 接收 `fetch.py` 或 `screen.py` 输出的 JSONL。省略 `-i` 时读取标准输入，并跳过标记为“不保存”的记录。若有多篇可用文章，用 `--article-id` 指定其中一篇。`-C` 指定 Codex 的工作目录。省略 `-o` 时由文章 ID 生成题包名称，最终题包路径写到标准输出。本机需有已登录的 Codex CLI，以及用于离线验证的 Linux `bwrap`。相关本地材料可放在工作目录中，并在 Prompt 指明路径。
+`construct_task.py` 接收 `fetch.py` 或 `screen.py` 输出的 JSONL。省略 `-i` 时读取标准输入，并跳过标记为“不保存”的记录。若有多篇可用文章，用 `--article-id` 指定其中一篇。`-C` 指定 Codex 的工作目录。省略 `-o` 时由文章 ID 生成题包名称，最终题包路径写到标准输出。本机需有已登录的 Codex CLI，以及用于离线验证的 Linux `bwrap`。相关本地材料可放在工作目录中，并在 Prompt 指明路径。
 
 ```sh
 venv/bin/python -B src/physicsbench/cli/fetch.py arxiv --category physics.flu-dyn --limit 1 | \
     venv/bin/python -B src/physicsbench/cli/screen.py --model qwen/qwen3-30b-a3b-instruct-2507 | \
-    venv/bin/python -B src/physicsbench/cli/create_task.py -C benchmark/tasks \
+    venv/bin/python -B src/physicsbench/cli/construct_task.py -C benchmark/tasks \
         --prompt '设计可离线复现的有限尺度算例。'
 ```
+
+`--constructor experimental` 选择实验物理构建器。它在通用出题约定之外加入实验专用 Prompt，并把完整的弹簧标定演示题放到本次 Codex 的暂存区。演示数据为合成测量。示例的公开检查器、参考重放和隐藏评分器都可以离线运行。实验物理构建器可直接使用内置 Prompt，也可用 `--prompt` 补充要求。省略 `--constructor` 时使用通用制题流程。
+
+```sh
+venv/bin/python -B src/physicsbench/cli/construct_task.py \
+    -i data/articles.jsonl --article-id arxiv:2612.06118 \
+    -C benchmark/tasks -o brownian-experiment --constructor experimental \
+    --prompt '选取一项能从给定实验数据复算的结论，写清单位和不确定度。'
+```
+
+新的学科构建器可继承 `BaseConstructor`，分别提供 `prompt_path` 和 `demo_task`。通用的 Codex 调用、离线验收与发布流程由基类复用。
 
 Codex 按 [制题指导](physicsbench/guides/create_task.md) 写题面、公开检查器、参考答案和逐项评分标准。脚本检查 `problem/` 总大小是否在 1 GB 内，并离线测试标准和空提交。有客观评分脚本时，还用结构合格的错解验证扣分。有参考解脚本时，会从公开输入重跑。通过后才创建最终目录。原文核对和独立复算的依据，以及宿主执行的检查结果，保存在 `answer/verification.json`。
 

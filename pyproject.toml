@@ -1,0 +1,13 @@
+[build-system]
+requires = ["flit_core>=3.8,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "physics-bench"
+version = "0.1.0"
+description = "Tools for a rolling physics reproduction benchmark."
+readme = "src/README.md"
+requires-python = ">=3.11"
+
+[tool.flit.module]
+name = "physicsbench"

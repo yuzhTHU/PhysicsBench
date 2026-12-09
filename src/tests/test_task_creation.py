@@ -3,10 +3,14 @@ import json
 import shutil
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
+from physicsbench.cli import construct_task as task_cli
+from physicsbench.constructors import ExperimentalPhysicsConstructor
 from physicsbench.core.article import ArticleMetadata
 from physicsbench.task_creation import MAX_PROBLEM_BYTES, create_task, verify_task
 
@@ -69,7 +73,7 @@ class TaskCreationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             workdir = Path(directory)
 
-            def author(cwd, target, received_article, prompt, model, timeout):
+            def author(cwd, target, received_article, prompt, model, timeout, *, constructor_context):
                 self.assertEqual(cwd, workdir)
                 self.assertEqual(target.name, "example")
                 self.assertEqual(received_article, article)
@@ -94,7 +98,7 @@ class TaskCreationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             workdir = Path(directory)
 
-            def author(cwd, target, received_article, prompt, model, timeout):
+            def author(cwd, target, received_article, prompt, model, timeout, *, constructor_context):
                 example(target)
                 write(target, "problem/check_submission.py", "raise SystemExit(0)\n")
 
@@ -102,6 +106,35 @@ class TaskCreationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "reject an empty submission"):
                     create_task(article, "测试", workdir, "example")
             self.assertEqual(list(workdir.iterdir()), [])
+
+    @unittest.skipUnless(shutil.which("bwrap"), "requires Linux bubblewrap")
+    def test_experimental_constructor_stages_prompt_and_valid_demo_through_cli(self):
+        article = ArticleMetadata("arxiv:experiment", "arxiv", "Calibration", date(2026, 12, 8), "preprint")
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory)
+
+            def author(cwd, target, received_article, prompt, model, timeout, *, constructor_context):
+                self.assertEqual(received_article, article)
+                self.assertEqual(prompt, "")
+                self.assertIn("实验物理制题指导", constructor_context)
+                demo = target.parent / ".authoring-demo"
+                self.assertIn(demo.relative_to(cwd).as_posix(), constructor_context)
+                self.assertEqual((demo / "problem/problem.md").read_bytes(),
+                                 (ExperimentalPhysicsConstructor().demo_task / "problem/problem.md").read_bytes())
+                shutil.copytree(demo, target)
+
+            source = StringIO(json.dumps(article.to_dict()) + "\n")
+            args = ["--constructor", "experimental", "-C", directory]
+            with (patch("physicsbench.task_creation._codex", side_effect=author),
+                  patch("sys.stdin", source), redirect_stdout(StringIO()) as stdout):
+                self.assertEqual(task_cli.main(args), 0)
+            task = Path(stdout.getvalue().strip())
+            self.assertEqual(task, workdir / "arxiv-experiment")
+            self.assertEqual(list(workdir.iterdir()), [task])
+            checks = json.loads((task / "answer/verification.json").read_text())["host_checks"]
+            self.assertEqual(checks["objective_reference_score"], 70)
+            self.assertLess(checks["objective_incorrect_score"], 70)
+            self.assertTrue(checks["reference_replayed"])
 
     def test_rejects_oversize_input_before_running_scripts(self):
         with tempfile.TemporaryDirectory() as directory:
