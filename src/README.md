@@ -14,6 +14,7 @@ physics-bench collect arxiv -N 90 -o output/
 physics-bench collect left-to-solve -N 30 --limit 5
 physics-bench collect unsolved-science -N 30 --limit 5
 physics-bench collect codex --prompt '找出最近两个月关于壁湍流的新实验结果' --limit 3
+physics-bench collect github --prompt '近一个月的凝聚态物理结果' --limit 3
 physics-bench collect local notes/ -o output/
 ```
 
@@ -32,7 +33,10 @@ physics-bench collect local notes/ -o output/
 | Left to Solve | 读取维护者确认清单和题目目录，匹配物理主题，按完整证明首次入库日期取数。关联 PR 只提供归约或修订时，取维护者公开确认日作为 `solved_on`，最早发表日期留空。[GitHub 仓库](https://github.com/lefttosolve2/open-math-agents) |
 | Unsolved Science | 检查日期窗口内变动的物理题提交，核对完整解答、证明或登记验证器材料、维护者分诊及新颖性记录。[GitHub 提交目录](https://github.com/Okidoki9903/unsolved-science/tree/main/submissions/solutions) |
 | Codex | 通过一次 `codex exec` 按给定主题检索和核对一手来源。需本机已登录的 Codex CLI。 |
+| GitHub | 通过 Codex 在 GitHub 上查找原创物理结果，以包含具体结论的提交、PR、release、issue 或 discussion 为依据，按结果首次公开的日期优先收录近期发现。可省略 `--prompt` 跨领域调研，也可指定方向、仓库或时间范围。 |
 | 本地目录 | 递归处理文本、PDF、常见 Office/OpenDocument 文档及图片。通过 `OPENROUTER_API_KEY` 调用 `qwen/qwen3-vl-30b-a3b-instruct`，可用 `--model` 替换。模型会收到文档节选或图片。PDF 文本和扫描页读取分别使用 Poppler 的 `pdftotext` 和 `pdftoppm`。 |
+
+GitHub 调研器可以用 `from physicsbench.collector import GithubCollector` 导入，同一类也提供 `GithubConstructor` 名称。它输出的记录使用 `source="github"`。
 
 arXiv 通过项目的 `OpenRouterAPI` 调用 `qwen/qwen3.6-flash`，可用 `physics-bench collect arxiv --screen-model MODEL` 更换。模型逐篇指出贡献的归属和类型。只有两项分别为“本文取得”和“具体物理结果”才收录，例如新推导的界、仿真得到的物理关系、实测的上限或零结果。只汇总前人结果的综述、只报告运行速度的软件论文应被过滤。含原创测量的巡天、含新推导的综述都可以入选。每批最多处理 8 篇。模型回复缺项或格式错误时重试一次，再次失败则报告错误。收录后才打任务类型和领域标签，`--limit` 统计收录数。[筛选效果与逐篇记录](../notes/261210arXiv原创物理成果筛选.md)
 

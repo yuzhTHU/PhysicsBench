@@ -11,7 +11,9 @@ from unittest.mock import MagicMock, Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
 from physicsbench.cli import collect as cli
-from physicsbench.collector import ArxivCollector, BaseCollector, CodexCollector, LeftToSolveCollector, ResearchMetadata
+from physicsbench.collector import (
+    ArxivCollector, BaseCollector, CodexCollector, GithubCollector, GithubConstructor, LeftToSolveCollector, ResearchMetadata,
+)
 from physicsbench.collector import arxiv_collector, codex_collector, left_to_solve_collector, unsolved_science_collector
 from physicsbench.collector.local_collector import LocalCollector
 from physicsbench.collector.utils import model_metadata
@@ -27,6 +29,17 @@ def entry(key, day, category):
 
 def decision(key, origin="this_work", kind="physical_finding", reason="新测量"):
     return {"key": key, "origin": origin, "result_type": kind, "reason": reason}
+
+
+def codex_session(*messages, searched=True):
+    events = [{"type": "item.completed", "item": {"type": "web_search"}}] if searched else []
+    events.extend({"type": "item.completed", "item": {"type": "agent_message", "text": json.dumps(message)}}
+                  for message in messages)
+    process = MagicMock()
+    process.__enter__.return_value = process
+    process.wait.return_value = 0
+    process.stdout = map(json.dumps, events)
+    return process
 
 
 class IntakeTests(unittest.TestCase):
@@ -312,22 +325,56 @@ class IntakeTests(unittest.TestCase):
 
     def test_codex_live_search_events_and_cross_source_identity(self):
         row = {"title": "Waves", "url": "https://arxiv.org/abs/2612.01234v2", "published_on": str(DAY)}
-        def message(payload):
-            return {"type": "item.completed", "item": {"type": "agent_message", "text": json.dumps(payload)}}
-        search = {"type": "item.completed", "item": {"type": "web_search"}}
-        proc = MagicMock()
-        proc.__enter__.return_value = proc
-        proc.wait.return_value = 0
-        proc.stdout = map(json.dumps, [search, message(row), message({"results": [row]})])
+        proc = codex_session(row, {"results": [row]})
         with patch.object(codex_collector.subprocess, "Popen", return_value=proc) as launch:
             record, = CodexCollector(prompt="Find waves").collect()
-        self.assertIn("exec", launch.call_args.args[0])
-        self.assertIn("--search", launch.call_args.args[0])
+        command = launch.call_args.args[0]
+        self.assertIn("exec", command)
+        self.assertIn("--search", command)
+        self.assertFalse(any("allowed_domains" in arg for arg in command))
         self.assertIn("Find waves", proc.stdin.write.call_args.args[0])
         self.assertEqual((record.id, record.version), ("arxiv:2612.01234", 2))
-        proc.stdout = map(json.dumps, [message({"results": [row]})])
+        proc = codex_session({"results": [row]}, searched=False)
         with patch.object(codex_collector.subprocess, "Popen", return_value=proc), self.assertRaisesRegex(ValueError, "search"):
             CodexCollector(prompt="Find waves").collect()
         url = "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/PHYS-1/solution.json"
         self.assertEqual(model_metadata({"title": "Test", "url": url}, source="codex").id,
                          "unsolved-science:PHYS-1/solution")
+
+    def test_github_cli_limits_search_and_emits_only_github_evidence(self):
+        url = "https://github.com/example/waves/pull/3"
+        supplement = "https://raw.githubusercontent.com/example/waves/abc/appendix.pdf"
+        data = "https://github.com/example/waves/releases/download/v1/results.csv"
+        external = "https://arxiv.org/pdf/2010.01234"
+        row = {"title": "Measured wave speed", "url": url, "published_on": "2020-11-30",
+               "pdf_url": external, "supplementary_urls": [external, supplement], "data_urls": [data, external]}
+        proc = codex_session(dict(row, url=external), dict(row, url="https://github.com.example.org/result"),
+                             dict(row, published_on=""), dict(row, published_on="9999-12-31"),
+                             row, {"results": [row]})
+        stdout = io.StringIO()
+        with patch.object(codex_collector.subprocess, "Popen", return_value=proc) as launch, redirect_stdout(stdout):
+            cli.main(["collect", "github", "--prompt", "Find wave speeds", "--limit", "1", "--model", "test-model"])
+        command = launch.call_args.args[0]
+        self.assertIn("--search", command)
+        domains = command[command.index("-c") + 1]
+        name, value = domains.split("=", 1)
+        self.assertEqual(name, "tools.web_search.allowed_domains")
+        self.assertEqual(set(json.loads(value)), set(GithubCollector.search_domains))
+        self.assertEqual(command[command.index("--model") + 1], "test-model")
+        prompt = proc.stdin.write.call_args.args[0]
+        self.assertIn("Find wave speeds", prompt)
+        self.assertIn("exclusively on GitHub", prompt)
+        self.tag_api.chat.assert_called_once()
+        result = json.loads(stdout.getvalue())
+        self.assertEqual((result["source"], result["url"], result["pdf_url"]), ("github", url, None))
+        self.assertEqual((result["supplementary_urls"], result["data_urls"]), ([supplement], [data]))
+        self.assertEqual(result["id"], model_metadata({"title": row["title"], "url": url}, source="codex").id)
+
+    def test_github_default_topic_and_hosted_pdf(self):
+        self.assertIs(GithubConstructor, GithubCollector)
+        self.assertEqual(GithubCollector.get_parser().parse_args([]).prompt, GithubCollector().prompt)
+        url = "https://github.com/example/waves/releases/tag/v1"
+        pdf = "https://raw.githubusercontent.com/example/waves/abc/fulltext.pdf"
+        row = {"title": "Waves", "url": url, "pdf_url": pdf, "published_on": str(DAY)}
+        record = GithubCollector()._read_result(row, DAY)
+        self.assertEqual((record.url, record.pdf_url, record.published_on), (url, pdf, DAY))
