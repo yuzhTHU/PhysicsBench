@@ -1,0 +1,10 @@
+{
+  "initial.json": ["background_v", "amplitude_v", "rate_per_ms"],
+  "envelope.csv": ["time_ms", "signal_v"],
+  "interpretation.md": "nonempty text",
+  "measurement_request": ["round", "u_ms", "v_ms", "reason"],
+  "additional_fields_rounds_7_8": ["point", "lower90", "upper90"],
+  "measurement_log.csv": ["round", "u_ms", "v_ms", "reason", "point", "lower90", "upper90", "reading", "sd"],
+  "prediction.json": {"formula": ["kind", "expression"], "grid": ["kind", "u_ms", "v_ms", "values"]},
+  "report.md": "nonempty text"
+}

@@ -1,0 +1,20 @@
+{
+  "initial": {
+    "background_v": {"target": 0.120083333333, "tol": 0.003, "points": 3},
+    "amplitude_v": {"target": 0.799181513685, "tol": 0.012, "points": 3},
+    "rate_per_ms": {"target": 0.698695809934, "tol": 0.04, "points": 4}
+  },
+  "curve_tolerance_v": 0.0001,
+  "holdout_u_ms": [1.5, 3, 6],
+  "holdout_v_ms": [0.75, 1.5, 2.5, 3.5, 5, 7, 10],
+  "rmse_scale": 0.01,
+  "manual_max": {
+    "initial_scope": 4,
+    "design_contrast": 10,
+    "design_update": 10,
+    "design_validation": 5,
+    "report_evidence": 4,
+    "report_test": 4,
+    "report_limits": 2
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "absolute_tolerance": "1/1000000",
+  "points": {
+    "A_exists": 5,
+    "A_probabilities": 15,
+    "B1_transfer": 25,
+    "B1_derivation": 10,
+    "B2_copy_I": 5,
+    "B2_copy_II": 5,
+    "B2_proof_I": 3,
+    "B2_original_mode_II": 2,
+    "B2_exclude_all_II": 6,
+    "B2_tuned_pair": 14,
+    "B2_after_tuning": 10
+  },
+  "transfer_cases": {
+    "minimal": {
+      "v": [
+        3
+      ],
+      "w": [
+        2
+      ]
+    },
+    "balanced": {
+      "v": [
+        1,
+        2,
+        3
+      ],
+      "w": [
+        1,
+        2,
+        3
+      ]
+    },
+    "nonuniform": {
+      "v": [
+        1,
+        3,
+        2
+      ],
+      "w": [
+        2,
+        1,
+        5
+      ]
+    },
+    "reversed": {
+      "v": [
+        5,
+        1,
+        2
+      ],
+      "w": [
+        2,
+        3,
+        1
+      ]
+    },
+    "longer": {
+      "v": [
+        2,
+        1,
+        5,
+        3,
+        2
+      ],
+      "w": [
+        3,
+        4,
+        2,
+        1,
+        3
+      ]
+    }
+  }
+}
