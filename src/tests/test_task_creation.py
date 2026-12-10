@@ -1,148 +1,303 @@
-"""Tests for publishing verified Codex-authored task directories."""
+"""Task construction interfaces, source preservation, replay and kernel checks."""
+import argparse
+import io
 import json
+import os
 import shutil
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import date
-from io import StringIO
+from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
 
-from physicsbench.cli import construct_task as task_cli
-from physicsbench.constructors import ExperimentalPhysicsConstructor
-from physicsbench.core.article import ArticleMetadata
-from physicsbench.task_creation import MAX_PROBLEM_BYTES, create_task, verify_task
+from physicsbench.cli.main import main
+from physicsbench.constructor import (BaseConstructor, ComputationalPhysicsConstructor,
+                                      ExperimentalPhysicsConstructor, TheoreticalPhysicsConstructor)
+from physicsbench.constructor.sources import materialize
+from physicsbench.constructor import lean_grade
+from physicsbench.constructor import numeric_grade
+from physicsbench.constructor.base_constructor import UnsuitableResearch
+from physicsbench.constructor.theoretical_physics_constructor import attach_interface
+from physicsbench.core import ResearchMetadata, TaskPath
+from physicsbench.core.public_materials import check_public_materials
+
+PDF = b"%PDF-1.7\npaper content used in tests\n%%EOF"
+LEAN_PROJECT = Path(os.getenv("PHYSICS_BENCH_LEAN_PROJECT", Path(sys.prefix) / "physlib"))
 
 
-def write(task, name, text):
-    path = task / name
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+class Response(io.BytesIO):
+    def __init__(self, body, content_type):
+        super().__init__(body)
+        self.headers = Message()
+        self.headers["Content-Type"] = content_type
 
 
-def example(task):
-    write(task, "problem/problem.md", "计算给定数据的平方。")
-    write(task, "problem/input_data/value.txt", "3\n")
-    write(task, "problem/check_submission.py", """
-import json
-import sys
-from pathlib import Path
-
-assert not Path("/answer").exists()
-candidate = Path(sys.argv[1]) / "submission.json"
-if not candidate.is_file():
-    raise SystemExit(1)
-if not isinstance(json.loads(candidate.read_text())["square"], int):
-    raise SystemExit(1)
-""")
-    write(task, "answer/answer.md", "输入 3 的平方为 9。")
-    write(task, "answer/rubrics.md", "客观 70 分，主观 30 分。")
-    write(task, "answer/verification.json", json.dumps({
-        "source_check": "样例参考声明 3²=9",
-        "independent_check": "直接相乘得到 9",
-        "objective_points": 70,
-        "subjective_points": 30,
-    }))
-    write(task, "answer/reference/submission.json", '{"square": 9}')
-    write(task, "answer/incorrect/submission.json", '{"square": 6}')
-    write(task, "answer/reference_solution.py", """
-import json
-import sys
-from pathlib import Path
-
-assert not Path("/answer").exists()
-value = int((Path(sys.argv[1]) / "input_data/value.txt").read_text())
-(Path(sys.argv[2]) / "submission.json").write_text(json.dumps({"square": value * value}))
-""")
-    write(task, "answer/score_objective.py", """
-import json
-import sys
-from pathlib import Path
-
-expected = json.loads((Path(__file__).parent / "reference/submission.json").read_text())
-submitted = json.loads((Path(sys.argv[1]) / "submission.json").read_text())
-Path(sys.argv[2]).write_text(json.dumps({"objective_total": 70 if expected == submitted else 0, "objective_max": 70}))
-""")
+def author_numerical(self, task, *args, **kwargs):
+    experimental = isinstance(self, ExperimentalPhysicsConstructor)
+    dest = "data/observations.txt" if experimental else "inputs/initial.txt"
+    (task / "problem" / dest).write_text("3")
+    (task / "problem/statement.md").write_text("Report the squared amplitude.")
+    (task / "problem/submission_spec.md").write_text("Submit results.json containing intensity.")
+    (task / "solution/answer.md").write_text("The amplitude is three and its square is nine.")
+    (task / "solution/reference/results.json").write_text('{"intensity":9}')
+    (task / "grading/rubric.json").write_text(json.dumps({"criteria": [
+        {"id": "intensity", "description": "Squared amplitude", "points": 100, "atol": 1e-6, "rtol": 0}
+    ]}))
+    program = "analyze.py" if experimental else "simulate.py"
+    (task / "solution" / program).write_text(
+        "import json, sys\nfrom pathlib import Path\n"
+        f"x = float((Path(sys.argv[1]) / {dest!r}).read_text())\n"
+        "Path(sys.argv[2]).write_text(json.dumps({'intensity': x*x}))\n"
+    )
 
 
-class TaskCreationTests(unittest.TestCase):
-    @unittest.skipUnless(shutil.which("bwrap"), "requires Linux bubblewrap")
-    def test_publishes_only_after_offline_checker_scorer_and_replay(self):
-        article = ArticleMetadata("arxiv:example", "arxiv", "Test result", date(2026, 12, 6), "preprint")
-        with tempfile.TemporaryDirectory() as directory:
-            workdir = Path(directory)
+class ConstructionTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.pdf = self.base / "original.pdf"
+        self.pdf.write_bytes(PDF)
+        self.record = ResearchMetadata(id="local:test", source="local", title="A physical study", pdf_path=self.pdf)
+        self.output = self.base / "tasks"
 
-            def author(cwd, target, received_article, prompt, model, timeout, *, constructor_context):
-                self.assertEqual(cwd, workdir)
-                self.assertEqual(target.name, "example")
-                self.assertEqual(received_article, article)
-                self.assertEqual(prompt, "复算一项可验证的预测")
-                self.assertFalse((workdir / "example").exists())
-                example(target)
+    def test_abstract_interface_and_model_options(self):
+        self.assertEqual(BaseConstructor.__abstractmethods__, {"get_parser", "construct"})
+        for cls in (ExperimentalPhysicsConstructor, TheoreticalPhysicsConstructor, ComputationalPhysicsConstructor):
+            p = cls.get_parser()
+            self.assertIsInstance(p, argparse.ArgumentParser)
+            opts = p.parse_args([])
+            self.assertEqual((opts.model, opts.reasoning_effort, opts.output), ("gpt-6.2-sol", "max", Path("benchmark/tasks")))
+        with patch("physicsbench.constructor.base_constructor.subprocess.Popen") as launch:
+            process = launch.return_value.__enter__.return_value
+            process.returncode = 0
+            def final_message(*args, **kwargs):
+                argv = launch.call_args.args[0]
+                Path(argv[argv.index("--output-last-message")+1]).write_text('{"status":"ready","msg":"done"}')
+            process.communicate.side_effect = final_message
+            ComputationalPhysicsConstructor(model="custom", reasoning_effort="high").author(TaskPath(self.base), "physics", "paper")
+            argv = launch.call_args.args[0]
+            self.assertIn("exec", argv)
+            self.assertIn("custom", argv)
+            self.assertIn('model_reasoning_effort="high"', argv)
+            self.assertTrue(any(arg.startswith("developer_instructions=") for arg in argv))
+            self.assertIn("--output-schema", argv)
+            process.communicate.side_effect = None
+            with self.assertRaisesRegex(RuntimeError, "no valid construction decision"):
+                ComputationalPhysicsConstructor().author(TaskPath(self.base), "physics", "paper")
 
-            with patch("physicsbench.task_creation._codex", side_effect=author):
-                task = create_task(article, "复算一项可验证的预测", workdir, "example", check_timeout=15)
-                with self.assertRaisesRegex(ValueError, "already exists"):
-                    create_task(article, "测试", workdir, "example")
-            result = json.loads((task / "answer/verification.json").read_text(encoding="utf-8"))
-            self.assertEqual(result["source_id"], article.id)
-            self.assertEqual(result["host_checks"]["objective_reference_score"], 70)
-            self.assertEqual(result["host_checks"]["objective_incorrect_score"], 0)
-            self.assertTrue(result["host_checks"]["reference_replayed"])
-            self.assertEqual(list(workdir.iterdir()), [task])
+    def test_rejection_discards_draft_and_streams_to_next_record(self):
+        reason = "原文第 3 节依赖完整观测样本。"
+        stream = "\n".join(json.dumps(dict(self.record.to_dict(), id=key)) for key in ("review", "original"))
+        def author(constructor, task, *args, **kwargs):
+            if json.loads((task / "sources/metadata.json").read_text())["id"] == "review":
+                (task / "problem/statement.md").write_text("partial draft")
+                raise UnsuitableResearch(reason)
+            author_numerical(constructor, task)
+        with (patch.object(BaseConstructor, "author", author), patch("sys.stdin", io.StringIO(stream)),
+              redirect_stdout(io.StringIO()) as out):
+            main(["construct", "computational_physics", "-o", str(self.output)])
+        first, second = out.getvalue().splitlines()
+        self.assertEqual(json.loads(first), {"ok": False, "msg": reason})
+        self.assertEqual(list(self.output.iterdir()), [Path(second)])
+        with (patch.object(BaseConstructor, "_run_agent", return_value={"status": "unsuitable", "msg": reason}),
+              patch("sys.stdin", io.StringIO(stream)), redirect_stdout(io.StringIO()) as out):
+            main(["construct", "experimental_physics", "-o", str(self.output), "--no-print-path"])
+        self.assertEqual([json.loads(line)["msg"] for line in out.getvalue().splitlines()], [reason, reason])
 
-    @unittest.skipUnless(shutil.which("bwrap"), "requires Linux bubblewrap")
-    def test_checker_that_accepts_empty_submissions_cannot_publish(self):
-        article = ArticleMetadata("arxiv:example", "arxiv", "Test result", date(2026, 12, 6), "preprint")
-        with tempfile.TemporaryDirectory() as directory:
-            workdir = Path(directory)
+    def test_construction_returns_candidate_without_reviewer_or_grader(self):
+        def write_candidate(constructor, task, *args, **kwargs):
+            author_numerical(constructor, task)
+            (task / "problem/statement.md").write_text("See the original paper.")
+            return {"status": "ready", "msg": "题包已写入"}
+        for cls in (ComputationalPhysicsConstructor, ExperimentalPhysicsConstructor):
+            with (self.subTest(cls=cls.__name__),
+                  patch.object(BaseConstructor, "_run_agent", autospec=True, side_effect=write_candidate) as agent,
+                  patch("subprocess.run", side_effect=AssertionError("construction invoked a grader or replay")),
+                  patch.object(TaskPath, "validate", side_effect=AssertionError("construction invoked content checks"))):
+                task = cls(output=self.output).construct(self.record)
+                agent.assert_called_once()
+                self.assertIsInstance(task, TaskPath)
+                self.assertFalse((task / "solution/source_review.json").exists())
+                with self.assertRaisesRegex(ValueError, "outside"):
+                    check_public_materials(task / "problem")
 
-            def author(cwd, target, received_article, prompt, model, timeout, *, constructor_context):
-                example(target)
-                write(target, "problem/check_submission.py", "raise SystemExit(0)\n")
+    def test_authoring_errors_do_not_return_unsuitable_or_start_another_agent(self):
+        with (patch.object(BaseConstructor, "_run_agent", return_value={"status": "error", "msg": "model offline"}),
+              self.assertRaisesRegex(RuntimeError, "model offline")):
+            ComputationalPhysicsConstructor(output=self.output).construct(self.record)
+        with (patch.object(BaseConstructor, "_run_agent", side_effect=TimeoutError("author timeout")) as agent,
+              self.assertRaisesRegex(TimeoutError, "author timeout")):
+            ComputationalPhysicsConstructor(output=self.output).construct(self.record)
+        agent.assert_called_once()
+        self.assertEqual(list(self.output.iterdir()), [])
 
-            with patch("physicsbench.task_creation._codex", side_effect=author):
-                with self.assertRaisesRegex(ValueError, "reject an empty submission"):
-                    create_task(article, "测试", workdir, "example")
-            self.assertEqual(list(workdir.iterdir()), [])
+    def test_theoretical_cli_writes_a_candidate_before_any_proof_is_graded(self):
+        # A toolchain pin is enough to package this fixture. There is no built Lean project.
+        (self.base / "lean-toolchain").write_text("leanprover/lean4:v4.24.0")
+        def write_candidate(constructor, task, *args, **kwargs):
+            (task / "problem/statement.md").write_text("Prove the identity.")
+            (task / "problem/submission_spec.md").write_text("Submit identity.lean.")
+            (task / "solution/answer.md").write_text("Apply reflexivity.")
+            (task / "grading/Challenge.lean").write_text("def identity : Prop := (1 : Nat) = 1")
+            (task / "grading/rubric.json").write_text('{"criteria":[{"id":"identity","points":100,"description":"identity"}]}')
+            (task / "solution/reference/identity.lean").write_text("by sorry")
+            return {"status": "ready", "msg": "题包已写入"}
+        with (patch.object(BaseConstructor, "_run_agent", autospec=True, side_effect=write_candidate) as agent,
+              patch("sys.stdin", io.StringIO(json.dumps(self.record.to_dict()))), redirect_stdout(io.StringIO()) as out):
+            main(["construct", "theoretical_physics", "--lean-project", str(self.base), "-o", str(self.output)])
+        agent.assert_called_once()
+        task = TaskPath(out.getvalue().strip())
+        self.assertEqual((task / "solution/reference/identity.lean").read_text(), "by sorry")
+        self.assertIn("def identity", (task / "problem/submission_spec.md").read_text())
+        self.assertFalse((task / "solution/source_review.json").exists())
 
-    @unittest.skipUnless(shutil.which("bwrap"), "requires Linux bubblewrap")
-    def test_experimental_constructor_stages_prompt_and_valid_demo_through_cli(self):
-        article = ArticleMetadata("arxiv:experiment", "arxiv", "Calibration", date(2026, 12, 8), "preprint")
-        with tempfile.TemporaryDirectory() as directory:
-            workdir = Path(directory)
+    def test_public_directory_must_supply_referenced_inputs(self):
+        problem = self.base / "problem"
+        folder = problem / "data"
+        folder.mkdir(parents=True)
+        (folder / "measurements.csv").write_text("x,y\n1,2")
+        doc = problem / "statement.md"
+        doc.write_text("[数据](data/measurements.csv)。提交 output/results.json。")
+        (folder / "readme.md").write_text("[题面](../statement.md)")
+        check_public_materials(problem)
+        for mention in ("solution/answer.md", "参见互联网资料", "参见原论文", "请查阅该论文。", "See the paper for the data.",
+                        "Use equation (8) in the article.", "../elsewhere.csv",
+                        "[附件](missing.csv)", "[a]: %2E%2E/outside.pdf", "读取 missing.csv",
+                        "https://example.org", "看文件 /home/author/input", "见 arXiv:2612.12520"):
+            with self.subTest(mention=mention), self.assertRaises(ValueError):
+                doc.write_text(mention)
+                check_public_materials(problem)
+        doc.write_text("Use the measurements.")
+        with patch("physicsbench.core.public_materials.INPUT_LIMIT", 4), self.assertRaisesRegex(ValueError, "100 MB"):
+            check_public_materials(problem)
 
-            def author(cwd, target, received_article, prompt, model, timeout, *, constructor_context):
-                self.assertEqual(received_article, article)
-                self.assertEqual(prompt, "")
-                self.assertIn("实验物理制题指导", constructor_context)
-                demo = target.parent / ".authoring-demo"
-                self.assertIn(demo.relative_to(cwd).as_posix(), constructor_context)
-                self.assertEqual((demo / "problem/problem.md").read_bytes(),
-                                 (ExperimentalPhysicsConstructor().demo_task / "problem/problem.md").read_bytes())
-                shutil.copytree(demo, target)
+    def test_packaged_lean_interface_is_public_and_can_be_inspected_separately(self):
+        task = TaskPath(self.base / "staged")
+        task.scaffold()
+        spec = task / "problem/submission_spec.md"
+        spec.write_text("Submit one proof term.")
+        challenge = task / "grading/Challenge.lean"
+        settings = {"toolchain": "leanprover/lean4:v4.24.0"}
+        challenge.write_text("-- read solution/answer.md\ndef law : Prop := True\n")
+        attach_interface(task, settings)
+        with self.assertRaisesRegex(ValueError, "solution"):
+            check_public_materials(task / "problem")
+        challenge.write_text("def law : Prop := True\n")
+        attach_interface(task, settings)
+        self.assertEqual(spec.read_text().count("## Lean 形式化接口"), 1)
+        check_public_materials(task / "problem")
 
-            source = StringIO(json.dumps(article.to_dict()) + "\n")
-            args = ["--constructor", "experimental", "-C", directory]
-            with (patch("physicsbench.task_creation._codex", side_effect=author),
-                  patch("sys.stdin", source), redirect_stdout(StringIO()) as stdout):
-                self.assertEqual(task_cli.main(args), 0)
-            task = Path(stdout.getvalue().strip())
-            self.assertEqual(task, workdir / "arxiv-experiment")
-            self.assertEqual(list(workdir.iterdir()), [task])
-            checks = json.loads((task / "answer/verification.json").read_text())["host_checks"]
-            self.assertEqual(checks["objective_reference_score"], 70)
-            self.assertLess(checks["objective_incorrect_score"], 70)
-            self.assertTrue(checks["reference_replayed"])
+    def test_reference_and_streaming_attachment_limit(self):
+        dest = self.base / "sources"
+        dest.mkdir()
+        r = ResearchMetadata(id="paper:1", source="online", title="PDF", pdf_url="https://example.org/paper",
+                             supplementary_urls=("https://example.org/appendix",),
+                             data_urls=("https://example.org/small.csv", "https://example.org/big.csv"))
+        def response(request, **kwargs):
+            kind = request.full_url.rsplit("/", 1)[1]
+            if kind in {"small.csv", "big.csv"}:
+                return Response(b"a" * (1500 if kind=="small.csv" else 2000), "text/csv")
+            return Response(PDF, "application/pdf")
+        with (patch("physicsbench.constructor.sources.urlopen", side_effect=response),
+              patch("physicsbench.constructor.sources.DATA_LIMIT", 2000)):
+            materialize(r, dest, supplements=True, data=True)
+        self.assertEqual((dest / "reference.pdf").read_bytes(), PDF)
+        self.assertEqual((dest / "supplements/01.pdf").read_bytes(), PDF)
+        self.assertEqual([p.name for p in (dest / "data").iterdir()], ["01.csv"])
+        self.assertEqual(json.loads((dest / "metadata.json").read_text())["id"], r.id)
+        items = json.loads((dest / "attachments.json").read_text())
+        self.assertEqual([item["status"] for item in items], ["included", "included", "over_budget"])
+        self.assertIn("500 bytes", items[-1]["detail"])
 
-    def test_rejects_oversize_input_before_running_scripts(self):
-        with tempfile.TemporaryDirectory() as directory:
-            task = Path(directory)
-            example(task)
-            with (task / "problem/input_data/oversize.dat").open("wb") as data:
-                data.truncate(MAX_PROBLEM_BYTES + 1)
-            with patch("physicsbench.task_creation._offline_python") as execute:
-                with self.assertRaisesRegex(ValueError, "1 GB"):
-                    verify_task(task, 10)
-            execute.assert_not_called()
+    def test_fallback_from_unavailable_local_and_landing_pdf(self):
+        r = ResearchMetadata(id="alt", title="Paper", source="local", pdf_path=self.base / "moved.pdf",
+                             pdf_url="https://example.org/stale", url="https://example.org/abstract")
+        folder = self.base / "source"
+        folder.mkdir()
+        with (patch("physicsbench.constructor.sources.urlopen",
+                    side_effect=[Response(b"<html/>", "text/html"), Response(PDF, "application/pdf")]) as fetch,
+              patch("physicsbench.constructor.sources.find_pdf", return_value="https://example.org/correct.pdf")):
+            materialize(r, folder, supplements=False, data=False)
+        self.assertEqual((folder / "reference.pdf").read_bytes(), PDF)
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_file_and_pipe_numeric_constructors_and_collision(self):
+        relative = dict(self.record.to_dict(), pdf_path=self.pdf.name)
+        inp = self.base / "input.json"
+        inp.write_text(json.dumps(relative, indent=2))
+        with patch.object(BaseConstructor, "author", author_numerical):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                main(["construct", "experimental_physics", "-i", str(inp), "-o", str(self.output)])
+            task = TaskPath(out.getvalue().strip())
+            self.assertEqual(task.parent, self.output)
+            self.assertEqual((task / "sources/reference.pdf").read_bytes(), PDF)
+            self.assertEqual(task.check_layout()[0]["points"], 100)
+            self.assertEqual(numeric_grade.grade(task / "solution/reference", task)["score"], 100)
+            self.assertEqual(numeric_grade.grade(self.base, task)["score"], 0)
+            stream = "\n".join(json.dumps(dict(self.record.to_dict(), id=f"local:{i}")) for i in range(2))
+            with patch("sys.stdin", io.StringIO(stream)), redirect_stdout(io.StringIO()) as quiet:
+                main(["construct", "computational_physics", "-o", str(self.output), "--no-print-path"])
+            self.assertEqual(quiet.getvalue(), "")
+            self.assertEqual(len(list(self.output.iterdir())), 3)
+            with self.assertRaises(FileExistsError):
+                ExperimentalPhysicsConstructor(output=self.output).construct(self.record)
+
+    def test_unavailable_sources_and_failed_author_leave_no_task(self):
+        with self.assertRaisesRegex(ValueError, "PDF|pdf"):
+            ComputationalPhysicsConstructor(output=self.output).construct(ResearchMetadata(id="x", source="x", title="x"))
+        with patch.object(BaseConstructor, "author", return_value=None) as author, self.assertRaisesRegex(ValueError, "empty"):
+            ComputationalPhysicsConstructor(output=self.output).construct(self.record)
+        author.assert_called_once()
+        self.assertEqual(list(self.output.iterdir()), [])
+
+    def test_successful_elaboration_without_a_certificate_earns_no_credit(self):
+        with patch.object(lean_grade, "compile_lean", return_value=(True, "")) as compile_step:
+            ok, detail = lean_grade.verify_term([], "import Lean\n", "example_goal", "by rfl", "")
+        self.assertFalse(ok)
+        self.assertIn("certificate", detail)
+        self.assertEqual(compile_step.call_count, 1)
+
+    @unittest.skipUnless((LEAN_PROJECT / "lean-toolchain").is_file() and shutil.which("bwrap"),
+                         "requires an offline Lean workspace")
+    def test_certificate_for_a_different_proposition_is_rejected(self):
+        (self.base / "environment.json").write_text(json.dumps({
+            "toolchain": (LEAN_PROJECT / "lean-toolchain").read_text().strip()}))
+        cmd = lean_grade.lean_command(LEAN_PROJECT, self.base)
+        helper = Path(lean_grade.__file__).with_name("proof_certificate.lean").read_text()
+        context = "import Lean\ndef trueGoal : Prop := True\ndef falseGoal : Prop := False\n" + helper
+        cert = self.base / "proof.json"
+        cert.touch()
+        ok, detail = lean_grade.compile_lean(cmd, context + "\n"
+            "theorem correct : trueGoal := True.intro\nrun_cmd PhysicsBenchCertificate.save `correct\n",
+            certificate=cert, writable=True)
+        self.assertTrue(ok, detail)
+        self.assertGreater(cert.stat().st_size, 0)
+        ok, detail = lean_grade.compile_lean(cmd, context + "\nrun_cmd PhysicsBenchCertificate.check `falseGoal\n",
+                                           certificate=cert, receipt=lean_grade.KERNEL_RECEIPT)
+        self.assertFalse(ok)
+        self.assertIn("does not prove", detail)
+
+    @unittest.skipUnless((LEAN_PROJECT / ".lake/build/lib/lean/PhysLean/Units/Dimension.olean").exists()
+                         and shutil.which("bwrap"), "requires the prepared PhysLean 4.24 workspace")
+    def test_theory_kernel_accepts_a_reference_and_rejects_sorry(self):
+        def author(self, task, *args, **kwargs):
+            for name in ("problem/statement.md", "problem/submission_spec.md", "solution/answer.md"):
+                (task / name).write_text("Units of a product")
+            (task / "grading/Challenge.lean").write_text(
+                "import PhysLean.Units.Dimension\n"
+                "def lengths : Prop := ∀ a b : Dimension, (a*b).length = a.length+b.length\n")
+            (task / "grading/rubric.json").write_text('{"criteria":[{"id":"lengths","points":100,"description":"dimension"}]}')
+            (task / "solution/reference/lengths.lean").write_text("by intro a b; rfl")
+        with patch.object(BaseConstructor, "author", author):
+            task = TheoreticalPhysicsConstructor(output=self.output, lean_project=LEAN_PROJECT).construct(self.record)
+        self.assertIsInstance(task, TaskPath)
+        self.assertIn("def lengths", (task / "problem/submission_spec.md").read_text())
+        self.assertIn((LEAN_PROJECT / "lean-toolchain").read_text().strip(), (task / "problem/submission_spec.md").read_text())
+        self.assertFalse((task / "solution/source_review.json").exists())
+        self.assertEqual(lean_grade.grade(task / "solution/reference", LEAN_PROJECT, task / "grading")["score"], 100)
+        (self.base / "lengths.lean").write_text("by sorry")
+        self.assertEqual(lean_grade.grade(self.base, LEAN_PROJECT, task / "grading")["score"], 0)

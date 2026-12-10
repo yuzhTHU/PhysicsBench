@@ -40,6 +40,44 @@ arXiv 通过项目的 `OpenRouterAPI` 调用 `qwen/qwen3.6-flash`，可用 `phys
 
 指定 `-o DIR` 会为每项成果写一个 UTF-8 JSON，遇到已打标签的同版本记录会直接跳过。更高的 arXiv 版本会重新打标签并替换旧版。再次遇到旧格式记录时，会为已保存的那一版补上多选标签。省略 `-o` 时逐条刷新标准输出，每行一个 JSON，诊断信息写入标准错误。全文优先使用在线 PDF 链接；本地或仅有临时下载地址的 PDF 按内容哈希缓存到当前目录的 `data/papers/`。仅有证明或网页的成果保留原始来源。补充材料和数据集只记录链接。
 
+## Step 2 · Task Construction
+
+`construct` 使用一个出题 Agent 将一条 `ResearchMetadata` 写成候选题包 `TaskPath`。从仓库根目录激活 `venv/`，使用已登录的 Codex CLI。默认制题模型为 `gpt-6.2-sol`，思考强度为 `max`。每次制题的默认时限为 40 分钟，可用 `--timeout 秒数` 调整。
+
+```sh
+physics-bench construct theoretical_physics -i output/research-example.json
+physics-bench collect arxiv -N 7 --limit 1 | physics-bench construct theoretical_physics
+physics-bench construct computational_physics -i research.json -o /tmp/tasks --model gpt-6.2-sol --reasoning-effort high
+physics-bench construct experimental_physics -i measurements.json --supplements --no-print-path
+```
+
+`-i` 接受单条 JSON（支持缩进）和 JSON Lines。省略 `-i` 或传 `-i -` 时逐条读取标准输入。文件中相对的 PDF 路径以元信息文件所在目录为基准。默认输出父目录为 `./benchmark/tasks/`，每完成一题就向标准输出写一行绝对路径。设置 `--no-print-path` 可以关闭路径输出。重跑同一篇同版本同类型的题会报告目录已存在。
+
+如果出题 Agent 判断论文没有可归属于该文的原创结果，或者只能通过抽样、缩小系统或改换研究方法来出题，`construct()` 返回 `{"ok": false, "msg": "具体理由"}`。CLI 将此对象写成一行 JSON 后继续处理下一条输入，`--no-print-path` 也会保留理由。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
+
+出题时需要保留一个独立核心发现的适用范围和证据。公开材料合计上限为 100 MB，预期复现时间上限为一天。Agent 写好题面、参考解和评分器后，构造器检查必需文件、目录和评分表格式，返回候选题包路径。按设计，核对论文、盲解、正反用例和 `ACCEPT / REVISE / DISCARD` 判决属于后续的 Step 3 Task Validation。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
+
+| 题包目录 | 内容 |
+| --- | --- |
+| `sources/` | 原始 `metadata.json` 和完整论文 `reference.pdf`。本地 PDF 会复制，在线 PDF 会下载。可用 `--supplements` 收集补充 PDF，用 `--include-data` 在总量严格小于 100 MB 的范围内收集直接链接的数据。有附件链接时，`attachments.json` 逐项记录是否取得及原因。 |
+| `problem/` | 交给解题者的 `statement.md`、`submission_spec.md` 和题目需要的公开输入。 |
+| `solution/` | `answer.md` 给出推导、依据的页码或公式，以及参考提交 `reference/`。数值题附上可运行的分析或仿真程序。 |
+| `grading/` | 独立运行的 `grade.py`、百分制 `rubric.json` 和该题的固定评分材料。 |
+
+理论题的公开提交规范给出物理量类型、适用条件、待证命题和工具链版本。每个得分点提交一个 `<id>.lean` 证明项。单独调用题包中的评分器时，它在隔离进程中将证明项转换成证书，再启动独立的 Lean 进程对固定命题检查证书和依赖公理。
+
+实验题包含真实测量数据和 `solution/analyze.py`，仿真题包含模型、初边值条件和 `solution/simulate.py`。出题 Agent 用这些材料生成参考结果。独立运行数值评分器时，标量和数组使用题目规定的绝对和相对容差，类别标签作精确比较。
+
+运行理论题需要 Linux 的 `bwrap`、Poppler 的 `pdftotext` 和已编译的 PhysLean 库。可以用 `--lean-project DIR` 或 `PHYSICS_BENCH_LEAN_PROJECT` 选择其他 Lake 工程，默认取当前 Python 环境的 `physlib/`。本次理论任务使用上游 `v4.24.0`（模块前缀为 `PhysLean`）。在装好对应 Lean/Lake 的新机器上可这样准备环境。[Physlib 源码](https://github.com/leanprover-community/physlib/tree/v4.24.0)
+
+```sh
+git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/physlib venv/physlib
+(cd venv/physlib && lake exe cache get && lake build)
+venv/bin/python "$TASK/grading/grade.py" "$TASK/solution/reference" --lean-project venv/physlib
+```
+
+其中 `TASK` 为 `construct` 输出的目录。评分器将总分、满分和逐项得分以 JSON 写到标准输出。数值题使用同一调用方式，省略 `--lean-project`。
+
 ## 既有题库的独立制题入口
 
 ```sh
