@@ -34,7 +34,7 @@ physics-bench collect local notes/ -o output/
 | Codex | 通过一次 `codex exec` 按给定主题检索和核对一手来源。需本机已登录的 Codex CLI。 |
 | 本地目录 | 递归处理文本、PDF、常见 Office/OpenDocument 文档及图片。通过 `OPENROUTER_API_KEY` 调用 `qwen/qwen3-vl-30b-a3b-instruct`，可用 `--model` 替换。模型会收到文档节选或图片。PDF 文本和扫描页读取分别使用 Poppler 的 `pdftotext` 和 `pdftoppm`。 |
 
-arXiv 通过项目的 `OpenRouterAPI` 调用 `qwen/qwen3.6-flash`，可用 `physics-bench collect arxiv --screen-model MODEL` 更换。模型逐篇指出贡献的归属和类型。只有两项分别为“本文取得”和“具体物理结果”才收录，例如新推导的界、仿真得到的物理关系、实测的上限或零结果。只汇总前人结果的综述、只报告运行速度的软件论文应被过滤。含原创测量的巡天、含新推导的综述都可以入选。每批最多处理 8 篇。模型回复缺项或格式错误时重试一次，再次失败则报告错误。收录后才打任务类型和领域标签，`--limit` 统计收录数。
+arXiv 通过项目的 `OpenRouterAPI` 调用 `qwen/qwen3.6-flash`，可用 `physics-bench collect arxiv --screen-model MODEL` 更换。模型逐篇指出贡献的归属和类型。只有两项分别为“本文取得”和“具体物理结果”才收录，例如新推导的界、仿真得到的物理关系、实测的上限或零结果。只汇总前人结果的综述、只报告运行速度的软件论文应被过滤。含原创测量的巡天、含新推导的综述都可以入选。每批最多处理 8 篇。模型回复缺项或格式错误时重试一次，再次失败则报告错误。收录后才打任务类型和领域标签，`--limit` 统计收录数。[筛选效果与逐篇记录](../notes/261210arXiv原创物理成果筛选.md)
 
 使用 GitHub 的匿名 API 配额不足时，可以设置 `GITHUB_TOKEN`。`ResearchMetadata` 记录标题、摘要、作者、关键词、来源提供的发表或解答日期、研究类型、D1–D9 领域以及材料链接。arXiv 的 `published_on` 表示首次 arXiv 投稿日期，`journal_reference` 和 `doi` 可用于核对更早的期刊发表时间。日期缺少依据时保留空值。
 
