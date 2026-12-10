@@ -1,0 +1,126 @@
+{
+  "scope": "historical_development_experiment",
+  "constructor_outputs": {
+    "task_paths": 5,
+    "unsuitable_inputs": 5
+  },
+  "formal_step3_verdicts": 0,
+  "experiment_provenance": {
+    "reviewer": "单独的只读 Codex 会话，gpt-6.2-sol，max",
+    "archive_decision": "开发聊天中的 Codex 在对照原文和定向重试后归档了 2612.13620",
+    "retained_and_declined": "下列 retained/declined 为这次实验归档后的统计"
+  },
+  "distinct_papers": 10,
+  "retained": 4,
+  "declined": 6,
+  "scientifically_declined_on_first_construction": 5,
+  "initially_published_later_archived": 1,
+  "papers_with_technical_retries": 2,
+  "retained_lean_criteria": 10,
+  "independent_solver_runs": 0,
+  "project_tests": {
+    "command": "venv/bin/python -m unittest discover -s src/tests -q",
+    "passed": 41,
+    "skipped": 0
+  },
+  "public_draft_versions_sampled": 21,
+  "sources_with_sampled_drafts": 5,
+  "public_reference_flags_in_sampled_versions": 0,
+  "injected_invalid_cases_blocked": 7,
+  "valid_injected_cases_accepted": 1,
+  "archived_baseline_tasks": 2,
+  "papers": [
+    {
+      "id": "arxiv:2612.12228",
+      "first_attempt": "rejected",
+      "final": "declined",
+      "record": "2612.12228.json",
+      "constructor_output": "unsuitable"
+    },
+    {
+      "id": "arxiv:2612.12520",
+      "first_attempt": "rejected",
+      "final": "declined",
+      "record": "2612.12520.json",
+      "constructor_output": "unsuitable"
+    },
+    {
+      "id": "arxiv:2612.12763",
+      "first_attempt": "technical_timeout",
+      "final": "retained",
+      "record": "2612.12763.json",
+      "task": "benchmark/tasks/theoretical_physics-arxiv-2612-12763-v1-8eda39d5",
+      "criteria": 3,
+      "public_bytes": 7817,
+      "generic_proofs_accepted": 0,
+      "historical_review_file": "reviews/2612.12763.json",
+      "constructor_output": "task_path"
+    },
+    {
+      "id": "arxiv:2612.13100",
+      "first_attempt": "published",
+      "final": "retained",
+      "record": "2612.13100.json",
+      "task": "benchmark/tasks/theoretical_physics-arxiv-2612-13100-v1-d9987a71",
+      "criteria": 3,
+      "public_bytes": 13304,
+      "generic_proofs_accepted": 0,
+      "historical_review_file": "reviews/2612.13100.json",
+      "constructor_output": "task_path"
+    },
+    {
+      "id": "arxiv:2612.13134",
+      "first_attempt": "rejected",
+      "final": "declined",
+      "record": "2612.13134.json",
+      "constructor_output": "unsuitable"
+    },
+    {
+      "id": "arxiv:2612.13215",
+      "first_attempt": "technical_grader_review",
+      "final": "retained",
+      "record": "2612.13215.json",
+      "task": "benchmark/tasks/theoretical_physics-arxiv-2612-13215-v1-340a5990",
+      "criteria": 2,
+      "public_bytes": 10086,
+      "generic_proofs_accepted": 0,
+      "historical_review_file": "reviews/2612.13215.json",
+      "constructor_output": "task_path"
+    },
+    {
+      "id": "arxiv:2612.13345",
+      "first_attempt": "rejected",
+      "final": "declined",
+      "record": "2612.13345.json",
+      "constructor_output": "unsuitable"
+    },
+    {
+      "id": "arxiv:2612.13620",
+      "first_attempt": "published",
+      "final": "declined",
+      "record": "2612.13620.json",
+      "archived_draft": "data/261209构造审计/off-target/theoretical_physics-arxiv-2612-13620-v1-9ec91009",
+      "final_decision_record": "recheck-2612.13620.json",
+      "constructor_output": "task_path"
+    },
+    {
+      "id": "arxiv:2612.13656",
+      "first_attempt": "rejected",
+      "final": "declined",
+      "record": "2612.13656.json",
+      "constructor_output": "unsuitable"
+    },
+    {
+      "id": "arxiv:2612.13670",
+      "first_attempt": "published",
+      "final": "retained",
+      "record": "2612.13670.json",
+      "task": "benchmark/tasks/theoretical_physics-arxiv-2612-13670-v1-82886d47",
+      "criteria": 2,
+      "public_bytes": 8324,
+      "generic_proofs_accepted": 0,
+      "historical_review_file": "reviews/2612.13670.json",
+      "constructor_output": "task_path"
+    }
+  ]
+}

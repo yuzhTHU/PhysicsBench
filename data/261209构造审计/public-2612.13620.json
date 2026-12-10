@@ -1,0 +1,17 @@
+{
+  "task": "theoretical_physics-arxiv-2612-13620-v1-9ec91009",
+  "public_bytes": 6119,
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "physlib": "d1a1415f06e6a0cb4eb6a6f657493e5ce0295899",
+  "independent_kernel_verification": true,
+  "criteria": {
+    "spectrum": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "thermal": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    }
+  }
+}

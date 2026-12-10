@@ -1,0 +1,17 @@
+{
+  "task": "theoretical_physics-arxiv-2612-13215-v1-340a5990",
+  "public_bytes": 10086,
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "physlib": "d1a1415f06e6a0cb4eb6a6f657493e5ce0295899",
+  "independent_kernel_verification": true,
+  "criteria": {
+    "affine_conversion": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "purity_ceiling": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    }
+  }
+}

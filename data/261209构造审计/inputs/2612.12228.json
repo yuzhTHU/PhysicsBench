@@ -1,0 +1,25 @@
+{
+  "id": "arxiv:2612.12228",
+  "source": "arxiv",
+  "title": "Attainable Quantum Fisher Information for the Aharonov-Bohm Phase",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "In this paper, we study the gauge decomposition of the quantum Fisher information (QFI) for the Aharonov--Bohm (AB) phase. We prove that, for an open (non-closed) probe path around a magnetic-flux-carrying solenoid, the QFI for the flux separates into a gauge-invariant source contribution, arising from the electron's backreaction on the source through virtual-photon exchange, and a gauge-redundant probe contribution that is unattainable by any gauge-invariant measurement. We show that the attainable QFI is determined entirely by the gauge-invariant bulk component of the source phase and, in the closed-loop limit, equals exactly one quarter of the full closed-loop value. While the split was known, the attainability proof is new. This information-theoretic criterion resolves the ongoing debate between the Marletto--Vedral proposal, the Gao comment, and the Saldanha treatment, and gives an experimentally testable prediction: an open-path measurement can reach at most one quarter of the closed-loop Fisher information, distinguishing the gauge-invariant source phase from the gauge-dependent probe phase without closing the interference loop.",
+  "authors": [
+    "Wangjun Lu",
+    "Qing Yu"
+  ],
+  "keywords": [
+    "quant-ph"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.12228v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.12228v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

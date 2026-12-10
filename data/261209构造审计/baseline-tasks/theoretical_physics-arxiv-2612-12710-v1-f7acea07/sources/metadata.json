@@ -1,0 +1,29 @@
+{
+  "id": "arxiv:2612.12710",
+  "source": "arxiv",
+  "title": "The fate for the interior content of a Black Hole from one-quarter entropy area-law",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "In this paper we continue investigations concerning the physical nature of the black hole entropy. In particular, in order to depict massless excitations (gravitons) leading to the one-quarter entropy area law, we use a mechanical statistical approach. As a first result, we obtain that, starting with a radiation field, we cannot exactly obtain the one-quarter factor in entropy area law. In the aforementioned framework, the correct black hole entropy is obtained only in the case where the internal temperature $T_i$, proportional to the Bekenstein-Hawking one, is such that $T_i\\rightarrow 0$. As a consequence, according to other similar proposals in the literature, only a kind of Bose Einstein condensate (BEC) can exactly support the black hole entropy.",
+  "authors": [
+    "Stefano Viaggiu"
+  ],
+  "keywords": [
+    "gr-qc",
+    "hep-th"
+  ],
+  "task_types": [
+    "理论物理"
+  ],
+  "physics_domains": [
+    "D4"
+  ],
+  "url": "https://arxiv.org/abs/2612.12710v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.12710v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

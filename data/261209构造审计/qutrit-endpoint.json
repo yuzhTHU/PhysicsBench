@@ -1,0 +1,11 @@
+{
+  "dimension": 3,
+  "bases": 4,
+  "point_effects": 9,
+  "input_purity": "1/18",
+  "off_diagonal_overlap": "5/144",
+  "universal_sufficient_bound": "1/24",
+  "output_efficiency": "1",
+  "recovered_rank_one_projectors": 12,
+  "arithmetic": "exact rational"
+}

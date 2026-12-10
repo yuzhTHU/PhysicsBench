@@ -1,0 +1,26 @@
+{
+  "id": "arxiv:2612.12520",
+  "source": "arxiv",
+  "title": "An Overview of Recent Fluctuation Studies at STAR",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "Event-by-event fluctuations in heavy-ion collisions are a useful experimental probe of the properties of strongly interacting matter under extreme conditions. The RHIC Beam Energy Scan program at STAR covers a wide range of baryon chemical potential, from about 20 MeV to about 750 MeV, in collider and fixed-target configurations, and has been completed with the final Run-25 data. The studies presented in these proceedings include the cumulants of the (net-)proton number distribution measured in collider mode and fixed-target Au+Au collisions, their dependence on the rapidity window and on the collision energy, a finite-size scaling analysis of the cumulants, and the higher-order factorial cumulants of the proton number distribution. We also discuss relative particle yield fluctuations, mean transverse momentum fluctuations, the baryon-strangeness correlation, and a measurement of the speed of sound from ultra-central collisions.",
+  "authors": [
+    "Yige Huang",
+    "for the STAR Collaboration"
+  ],
+  "keywords": [
+    "nucl-ex",
+    "hep-ex"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.12520v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.12520v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

@@ -1,0 +1,39 @@
+{
+  "id": "arxiv:2612.13134",
+  "source": "arxiv",
+  "title": "The SRG/eROSITA all-sky survey. Gas density profiles and universality in the eRASS1 galaxy cluster sample",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "This study aims to construct a unified or `universal' model representing the hot intracluster gas density profiles and following the growth history of massive halos down to $5.10^{13} M_{\\odot}$ and up to 7 Gyr in the past. We take advantage of the large range of masses and epochs spanned by the galaxy cluster catalogue established from the first eROSITA all-sky survey in X-rays (eRASS1) that benefits from extensive optical follow-up and weak-lensing mass calibration. We construct average mass growth tracks and we follow the evolution of median density profiles along them after rescaling radial coordinates by each cluster's typical radius ($r_{500}$). We design a simple parametric model that captures most of the deviations from self-similarity across epochs, radii and mass growth tracks. Once morphological selection biases are corrected for, none of the mass growth tracks complies with self-similar evolution. We provide the set of parameters that best represents our median trends. We compare our findings to custom implementations of one-dimensional mass accretion models, including a recent model featuring baryon decoupling. The gas density profiles follow different build-up scenarios whether they form part of poor or massive galaxy clusters. Most massive systems seem to maintain a quasi self-similar structure, except in their core regions that detach from the bulk of the ICM by maintaining either fixed density or growing denser. Lower-mass objects are continuously subject to processes that deplete their gas content, up to the furthest regions explored in this study (2 $r_{500}$). Except for the highest-mass systems, we are unable to reconcile simple accretion models with our observations. We interpret this finding as an unexpected complexity in non-gravitational processes shaping the gas distribution. (abridged)",
+  "authors": [
+    "N. Clerc",
+    "A. Liu",
+    "J. Sanders",
+    "E. Bulbul",
+    "E. Artis",
+    "Y. E. Bahar",
+    "J. Comparat",
+    "Z. Ding",
+    "V. Ghirardini",
+    "S. Grandis",
+    "M. Kluge",
+    "N. Malavasi",
+    "A. Merloni",
+    "F. Pacaud",
+    "M. E. Ramos-Ceja",
+    "X. Zhang"
+  ],
+  "keywords": [
+    "astro-ph.CO"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.13134v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.13134v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

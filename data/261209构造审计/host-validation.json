@@ -1,0 +1,56 @@
+[
+  {
+    "id": "arxiv:2612.13670",
+    "task": "benchmark/tasks/theoretical_physics-arxiv-2612-13670-v1-82886d47",
+    "seconds": 153.6,
+    "reference_score": 100,
+    "incorrect_score": 0,
+    "public_bytes": 8324,
+    "grading_sha256": "da9f796a481976955eea65ab2ba984cdbd993df176ebe4d8a40adbbab0d4475a",
+    "independent_kernel_verification": true,
+    "certificate_checker_sha256": "9ed5b72f3f0faf0abaf6fcad6058649a1c95e72a7792868f480e2dedbe214ae5"
+  },
+  {
+    "id": "arxiv:2612.13620",
+    "task": "data/261209构造审计/off-target/theoretical_physics-arxiv-2612-13620-v1-9ec91009",
+    "seconds": 71.1,
+    "reference_score": 100,
+    "incorrect_score": 0,
+    "public_bytes": 6119,
+    "grading_sha256": "47514a12419689b1a580443417174ed79fad312ea0cc90fc20736a1ffc7cfe33",
+    "independent_kernel_verification": false
+  },
+  {
+    "id": "arxiv:2612.13100",
+    "task": "benchmark/tasks/theoretical_physics-arxiv-2612-13100-v1-d9987a71",
+    "seconds": 193.0,
+    "reference_score": 100,
+    "incorrect_score": 0,
+    "public_bytes": 13304,
+    "grading_sha256": "da9f796a481976955eea65ab2ba984cdbd993df176ebe4d8a40adbbab0d4475a",
+    "independent_kernel_verification": true,
+    "certificate_checker_sha256": "9ed5b72f3f0faf0abaf6fcad6058649a1c95e72a7792868f480e2dedbe214ae5"
+  },
+  {
+    "id": "arxiv:2612.12763",
+    "task": "benchmark/tasks/theoretical_physics-arxiv-2612-12763-v1-8eda39d5",
+    "seconds": 192.4,
+    "reference_score": 100,
+    "incorrect_score": 0,
+    "public_bytes": 7817,
+    "grading_sha256": "da9f796a481976955eea65ab2ba984cdbd993df176ebe4d8a40adbbab0d4475a",
+    "independent_kernel_verification": true,
+    "certificate_checker_sha256": "9ed5b72f3f0faf0abaf6fcad6058649a1c95e72a7792868f480e2dedbe214ae5"
+  },
+  {
+    "id": "arxiv:2612.13215",
+    "task": "benchmark/tasks/theoretical_physics-arxiv-2612-13215-v1-340a5990",
+    "grading_sha256": "da9f796a481976955eea65ab2ba984cdbd993df176ebe4d8a40adbbab0d4475a",
+    "independent_kernel_verification": true,
+    "certificate_checker_sha256": "9ed5b72f3f0faf0abaf6fcad6058649a1c95e72a7792868f480e2dedbe214ae5",
+    "reference_score": 100,
+    "incorrect_score": 0,
+    "public_bytes": 10086,
+    "seconds": 167.2
+  }
+]

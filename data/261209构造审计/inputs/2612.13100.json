@@ -1,0 +1,25 @@
+{
+  "id": "arxiv:2612.13100",
+  "source": "arxiv",
+  "title": "Dirac generators and quantum reference frames in 1 + 1 dimensions",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "When one particle replaces another as the spatial origin, does each momentum in a sum of single-particle Dirac generators still couple only to its own particle's spinor? For the fixed-time canonical change of quantum reference frame in one spatial dimension, we derive the transformation law for constant-coefficient first-order generators and characterize the domains of their closures. A separated Dirac generator remains separated if and only if the kinetic coefficient of the particle that becomes the new frame vanishes. Otherwise, the probe momentum also couples to the frame spinor. Conversely, specifying a separated target uniquely fixes the mixed kinetic term in the source generator. For two ideal frames parametrized by rapidity, averaging over common boosts yields a physical Hilbert space with two unitary reductions. The resulting change of frame transforms the energy and momentum operators on their maximal spectral domains. For a free massive Dirac probe, restriction to the positive mass shell followed by reconstruction intertwines the change of frame on spacetime test spinors with the unitary change of frame on positive-energy solutions.",
+  "authors": [
+    "Karim El Houdaigui"
+  ],
+  "keywords": [
+    "math-ph",
+    "quant-ph"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.13100v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.13100v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

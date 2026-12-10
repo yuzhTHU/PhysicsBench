@@ -1,0 +1,17 @@
+{
+  "task": "theoretical_physics-arxiv-2612-13670-v1-82886d47",
+  "public_bytes": 8324,
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "physlib": "d1a1415f06e6a0cb4eb6a6f657493e5ce0295899",
+  "independent_kernel_verification": true,
+  "criteria": {
+    "phase": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "vacuum": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    }
+  }
+}

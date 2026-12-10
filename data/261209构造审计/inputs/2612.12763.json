@@ -1,0 +1,24 @@
+{
+  "id": "arxiv:2612.12763",
+  "source": "arxiv",
+  "title": "Invariant Subspaces and Phase Rigidity in a Superatom Ring",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "We revisit the superatom picture of cuprate superconductivity by asking when a shared Cooper-pair resonance can leave a given two-superatom partnership and what that freedom implies for collective phase rigidity. In the 1999 cuprate model virtual spin excitations establish coherence among hole-cluster resonances. We propose that $c$-axis phonons modulate hole confinement, allowing charge to move as clusters dissolve and re-form. At fixed transfer sum $t_1+t_2$, connecting dimers gives finite phase stiffness at unchanged zero-flux energy per pair. Adding an intact dimer to the 2012 ring releases $2|β|$ per added pair. Bulk phase stiffness defines the dome, within which coherence may sustain the spin and charge gaps beyond their proposed common normal-state endpoint.",
+  "authors": [
+    "Itai Panas"
+  ],
+  "keywords": [
+    "cond-mat.supr-con"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.12763v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.12763v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

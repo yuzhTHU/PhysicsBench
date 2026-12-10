@@ -1,0 +1,26 @@
+{
+  "id": "arxiv:2612.13670",
+  "source": "arxiv",
+  "title": "Time crystal based on negative moment of inertia",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "We discuss an idealized model in which the fluctuations of quantum fields produce a negative moment of inertia. We show that the thermodynamic ground state of this system corresponds to a spontaneously rotating time-crystalline phase that breaks continuous time-translation symmetry without external driving. Some no-go theorems and their evasion in this model are discussed briefly. A key enabling mechanism is that in quantum theory the energy density need not be positive locally.",
+  "authors": [
+    "Maxim Chernodub",
+    "Frank Wilczek"
+  ],
+  "keywords": [
+    "quant-ph",
+    "hep-th"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.13670v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.13670v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

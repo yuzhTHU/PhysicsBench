@@ -1,0 +1,25 @@
+{
+  "id": "arxiv:2612.13620",
+  "source": "arxiv",
+  "title": "Analytic solution for non-relativistic freezing-out gas",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "A new analytical solution to the Boltzmann transport equation for a gradually freezing-out non-relativistic gas is presented and discussed. We demonstrate analytically how the number of interacting particles decreases over time while the fraction of frozen-out gas increases, resulting in total freeze-out as $t \\rightarrow \\infty$. This simple analytical model of freeze-out may help researchers in astrophysics and heavy-ion collisions better understand this phenomenon.",
+  "authors": [
+    "V. Magas"
+  ],
+  "keywords": [
+    "nucl-th",
+    "hep-ph"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.13620v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.13620v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

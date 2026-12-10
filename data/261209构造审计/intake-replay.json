@@ -1,0 +1,56 @@
+{
+  "cached_inputs": 397,
+  "retained": 391,
+  "excluded": [
+    {
+      "id": "arxiv:2612.13693",
+      "title": "Belief Propagation for Tensor Networks: A Free Energy Perspective"
+    },
+    {
+      "id": "arxiv:2612.13656",
+      "title": "Angular Correlations from Explicit Magnetic-Substate Populations: The E1 1 -> 0 Sequence (Pedagogical Note)"
+    },
+    {
+      "id": "arxiv:2612.13107",
+      "title": "Strength at high temperatures: what we still don't know about anomalous yielding in L12 intermetallics and Ni-based superalloys"
+    },
+    {
+      "id": "arxiv:2612.12577",
+      "title": "Dipole-dipole scattering at high energies: An overview"
+    },
+    {
+      "id": "arxiv:2612.12520",
+      "title": "An Overview of Recent Fluctuation Studies at STAR"
+    },
+    {
+      "id": "arxiv:2612.12399",
+      "title": "Floquet Unconventional Magnetism: A New Frontier for Light-Controlled Spintronics"
+    }
+  ],
+  "live_atom_entries": [
+    {
+      "entry": "http://arxiv.org/abs/2612.13656v1",
+      "accepted": false,
+      "journal_reference": null,
+      "doi": null
+    },
+    {
+      "entry": "http://arxiv.org/abs/2612.12520v1",
+      "accepted": false,
+      "journal_reference": null,
+      "doi": null
+    },
+    {
+      "entry": "http://arxiv.org/abs/2612.13134v1",
+      "accepted": true,
+      "journal_reference": null,
+      "doi": null
+    },
+    {
+      "entry": "http://arxiv.org/abs/2612.13215v1",
+      "accepted": true,
+      "journal_reference": "International Journal of Theoretical Physics 64, 309 (2025)",
+      "doi": "10.1007/s10773-025-06191-3"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "revision": "d1a1415f06e6a0cb4eb6a6f657493e5ce0295899"
+}

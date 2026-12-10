@@ -1,0 +1,21 @@
+{
+  "task": "theoretical_physics-arxiv-2612-12763-v1-8eda39d5",
+  "public_bytes": 7817,
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "physlib": "d1a1415f06e6a0cb4eb6a6f657493e5ce0295899",
+  "independent_kernel_verification": true,
+  "criteria": {
+    "blochground": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "fluxgeometry": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "phaserigidity": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    }
+  }
+}

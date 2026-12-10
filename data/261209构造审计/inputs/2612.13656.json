@@ -1,0 +1,24 @@
+{
+  "id": "arxiv:2612.13656",
+  "source": "arxiv",
+  "title": "Angular Correlations from Explicit Magnetic-Substate Populations: The E1 1 -> 0 Sequence (Pedagogical Note)",
+  "published_on": "2026-12-08",
+  "solved_on": null,
+  "summary": "This brief note discusses $γ$-ray angular correlations for the simple sequence $J=1\\rightarrow J_f=0$, restricting the treatment throughout to electric-dipole ($E1$) radiation. Three mechanisms for preparing the resonance $J=1$ state are considered: $β$ decay of an unpolarized parent, capture of a spin-zero projectile by a spin-zero target through an $\\ell=1$ partial wave, and nuclear resonance fluorescence initiated by either an unpolarized or a linearly polarized photon beam. The $β$ decay, particle capture, and unpolarized-photon cases can be understood by summing the individual magnetic-substate correlations incoherently. The linearly polarized case requires amplitudes rather than probabilities, because the $m=+1$ and $m=-1$ resonance substates are populated coherently. Starting from the photon-helicity states, it is explicitly shown that a horizontally polarized beam prepares an $E1$ transition vector along the horizontal polarization axis, and the corresponding angular correlation is derived. The discussion emphasizes the physical difference between an incoherent mixture and a coherent superposition while avoiding the general angular-correlation formalism.",
+  "authors": [
+    "Christian iliadis"
+  ],
+  "keywords": [
+    "nucl-ex"
+  ],
+  "task_types": [],
+  "physics_domains": [],
+  "url": "https://arxiv.org/abs/2612.13656v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.13656v1",
+  "pdf_path": null,
+  "source_path": null,
+  "supplementary_urls": [],
+  "data_urls": [],
+  "version": 1,
+  "sha256": null
+}

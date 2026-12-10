@@ -1,0 +1,21 @@
+{
+  "task": "theoretical_physics-arxiv-2612-13100-v1-d9987a71",
+  "public_bytes": 13304,
+  "toolchain": "leanprover/lean4:v4.24.0",
+  "physlib": "d1a1415f06e6a0cb4eb6a6f657493e5ce0295899",
+  "independent_kernel_verification": true,
+  "criteria": {
+    "canonical_transport": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "dirac_separation": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    },
+    "maximal_graph": {
+      "reference": true,
+      "generic_assumption_rfl_trivial": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "arxiv:2612.12520",
+  "version": 1,
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "max",
+  "seconds": 47.3,
+  "source_sha256": "37f7c12dad63381b3a0576b7eea7150da74469d4c65ec87e01e2cf81e7010945",
+  "outcome": "rejected",
+  "decision": {
+    "ok": false,
+    "msg": "这篇 STAR 会议综述缺少正文独立建立的原创理论结果。第 2.5 节式（5）–（6）沿用既有有限尺寸标度方法，从 BES-II 净质子累积量拟合出约为（600，130）MeV 的候选临界区。第 6 节式（11）和图 13 的声速结果也来自对 27、54.4 和 200 GeV 超中心 Au+Au 碰撞数据的拟合。仅推导这些拟合所用的关系，无法重现论文报告的物理结论。"
+  }
+}

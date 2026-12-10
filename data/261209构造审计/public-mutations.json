@@ -1,0 +1,50 @@
+[
+  {
+    "case": "私有答案路径",
+    "insertion": "参见 solution/answer.md",
+    "accepted": false,
+    "diagnostic": "statement.md refers outside the solver materials: solution/"
+  },
+  {
+    "case": "论文路径",
+    "insertion": "读取 sources/reference.pdf",
+    "accepted": false,
+    "diagnostic": "statement.md refers outside the solver materials: sources/"
+  },
+  {
+    "case": "仓库代码",
+    "insertion": "见 src/helper.py",
+    "accepted": false,
+    "diagnostic": "statement.md refers outside the solver materials: src/"
+  },
+  {
+    "case": "网上材料",
+    "insertion": "参见互联网资料",
+    "accepted": false,
+    "diagnostic": "statement.md refers outside the solver materials: 参见互联网"
+  },
+  {
+    "case": "父目录链接",
+    "insertion": "[输入](../private.csv)",
+    "accepted": false,
+    "diagnostic": "statement.md has an unavailable input: ../private.csv"
+  },
+  {
+    "case": "缺失本地文件",
+    "insertion": "读取 missing.csv",
+    "accepted": false,
+    "diagnostic": "statement.md has an unavailable input: missing.csv"
+  },
+  {
+    "case": "正常本地输入",
+    "insertion": "[数据](data/energy.csv)",
+    "accepted": true,
+    "diagnostic": null
+  },
+  {
+    "case": "超过预算的真实文件长度",
+    "bytes": 100000001,
+    "accepted": false,
+    "diagnostic": "Public inputs exceed 100 MB. Preserve all scientifically essential inputs."
+  }
+]
