@@ -1,0 +1,30 @@
+"""Command-line interface for the PhysicsBench pipeline."""
+import argparse
+import os
+import subprocess
+import sys
+from collections.abc import Sequence
+from xml.etree.ElementTree import ParseError
+
+from . import collect
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="physics-bench")
+    commands = parser.add_subparsers(dest="command", required=True)
+    collect.register(commands)
+    options = vars(parser.parse_args(argv))
+    options.pop("command")
+    try:
+        source, output = options.pop("source"), options.pop("output")
+        collect.run(source, output, options)
+    except BrokenPipeError:
+        with open(os.devnull, "w") as sink:
+            os.dup2(sink.fileno(), sys.stdout.fileno())
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, ParseError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

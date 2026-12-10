@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from .runner import invoke
-from .sources import get
+from .collector.utils import get
 from .store import DATA, PKG, TASKS, read_json, sha, slug, write_json, write_file
 from .tasks import files_in, new_task, validate
 

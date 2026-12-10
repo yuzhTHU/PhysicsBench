@@ -9,5 +9,8 @@ description = "Tools for a rolling physics reproduction benchmark."
 readme = "src/README.md"
 requires-python = ">=3.11"
 
+[project.scripts]
+physics-bench = "physicsbench.cli.main:main"
+
 [tool.flit.module]
 name = "physicsbench"

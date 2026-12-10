@@ -10,17 +10,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .core.dates import three_months_before
+from .core.research import DOMAINS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "pipeline"
 TASKS = ROOT / "benchmark" / "tasks"
 RUNS = ROOT / "benchmark" / "runs"
 PKG = Path(__file__).resolve().parent
-DOMAINS = {
-    "D1": "凝聚态与量子材料", "D2": "AMO 与量子信息", "D3": "粒子与核物理",
-    "D4": "天体与宇宙学", "D5": "等离子体与聚变", "D6": "统计与非平衡物理",
-    "D7": "流体与湍流", "D8": "光学与超快物理", "D9": "软物质与生物物理",
-}
 
 
 def now():
@@ -95,5 +91,5 @@ def catalogue(db, archived=False):
 def lookup(db, key):
     row = db.execute("SELECT body FROM candidates WHERE id=?", (key,)).fetchone()
     if row is None:
-        raise ValueError(f"Unknown candidate {key!r}. Run collect or ingest first.")
+        raise ValueError(f"Unknown candidate {key!r} in the archived catalogue.")
     return json.loads(row[0])

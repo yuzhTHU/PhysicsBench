@@ -7,5 +7,5 @@ class OpenRouterAPI(BaseAPI):
     def __init__(self, model: str):
         self._provider = Provider(model, DEFAULT_BASE, "OPENROUTER_API_KEY")
 
-    def chat(self, message: list[dict[str, str]], *, timeout: float = 120) -> str:
+    def chat(self, message: list[dict[str, str | list[dict]]], *, timeout: float = 120) -> str:
         return self._provider.chat(message, timeout=timeout)

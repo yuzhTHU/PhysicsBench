@@ -1,4 +1,4 @@
-"""Date arithmetic shared by fetchers and catalogue reporting."""
+"""Date arithmetic for catalogue reporting."""
 import calendar
 from datetime import date
 
