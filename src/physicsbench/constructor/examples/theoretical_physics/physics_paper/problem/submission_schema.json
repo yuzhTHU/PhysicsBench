@@ -1,5 +1,0 @@
-{
-  "decisions.csv": {"columns": ["case", "has_zero"], "key": "case"},
-  "probabilities.csv": {"columns": ["site", "probability"], "key": "site"},
-  "answer.md": {"format": "nonempty UTF-8 Markdown or plain text"}
-}

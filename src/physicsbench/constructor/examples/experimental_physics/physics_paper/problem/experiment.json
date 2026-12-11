@@ -1,7 +1,0 @@
-{
-  "u_ms": [1, 2, 4, 8],
-  "v_ms": [0.5, 1, 2, 3, 4, 6, 8, 12],
-  "exploration_rounds": 6, "total_rounds": 8,
-  "initial_voltage_se_v": 0.004, "single_readout_sd": 0.025,
-  "prediction_interval_level": 0.90
-}

@@ -1,0 +1,7 @@
+{
+  "hbar": 1,
+  "lattice_spacing": 1,
+  "rate": "r > 0",
+  "hopping": "gamma > 0",
+  "geometry": "infinite chain"
+}

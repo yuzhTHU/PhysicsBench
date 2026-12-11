@@ -1,0 +1,86 @@
+[
+  {
+    "file": "single_497.csv",
+    "member": "zenodo_data_package/figure2_single_lattice_spectra/497/spectra_with_depths.csv",
+    "columns": [
+      "depth_erec",
+      "depth_erec_err",
+      "detuning_hz",
+      "excitation"
+    ],
+    "n": 418,
+    "source_sha256": "a93f33320e4e33821c14b8edf46976785b43103498c369a469bba1cf315e3275",
+    "sha256": "aef4ad6f8b750f6d83ac6711d9c68d8ecf18d184ac2050ebec18abe39416088b"
+  },
+  {
+    "file": "dual_497.csv",
+    "member": "zenodo_data_package/figure3_superlattice_spectra/497_host/spectra_with_depths.csv",
+    "columns": [
+      "s497",
+      "s497_err",
+      "s813",
+      "s813_err",
+      "detuning_hz",
+      "excitation"
+    ],
+    "n": 2087,
+    "source_sha256": "8713665f5a78c4cf682511b95ba178315473452c3f75236546dfcea4b2c7a697",
+    "sha256": "09d089ae8e0271d016ed4746a44806929ad8d39e5715169d45c34eab37f3c010"
+  },
+  {
+    "file": "paired_497.csv",
+    "member": "zenodo_data_package/figure4_two_ensemble_ramsey/497_host/shots.csv",
+    "columns": [
+      "raw_E497",
+      "raw_E813",
+      "raw_tau",
+      "raw_P1",
+      "raw_P2"
+    ],
+    "n": 19965,
+    "source_sha256": "7d905e788d56b4723b7e45975e24b0c8b5f7a81401154a42285f9cb7f81e4f38",
+    "sha256": "c6df17caa6e3cee6bd9469956749db4cd6a6c41f1728677433f57c7f7ecc7f26"
+  },
+  {
+    "file": "single_813.csv",
+    "member": "zenodo_data_package/figure2_single_lattice_spectra/813/spectra_with_depths.csv",
+    "columns": [
+      "depth_erec",
+      "depth_erec_err",
+      "detuning_hz",
+      "excitation"
+    ],
+    "n": 770,
+    "source_sha256": "bad82e7894cba3c87d9f61fa3f2ff847dcde48e7678973bf0c63ad65b6ecadaa",
+    "sha256": "b12a473a548f07c483771dbaed578f9e84210cbcaea051f0b20cc97e90b51b8b"
+  },
+  {
+    "file": "dual_813.csv",
+    "member": "zenodo_data_package/figure3_superlattice_spectra/813_host/spectra_with_depths.csv",
+    "columns": [
+      "s497",
+      "s497_err",
+      "s813",
+      "s813_err",
+      "detuning_hz",
+      "excitation"
+    ],
+    "n": 6973,
+    "source_sha256": "f113fba17929a31ce4d4031922bc8a2846851376e1dc52235690b996322c7aa6",
+    "sha256": "9add15e25de9cd2d1402af39432a62802aa6680df1c65d5b4d7e41275f21cbcd"
+  },
+  {
+    "file": "paired_813.csv",
+    "member": "zenodo_data_package/figure4_two_ensemble_ramsey/813_host/shots.csv",
+    "columns": [
+      "raw_U497",
+      "raw_U813",
+      "raw_tau",
+      "raw_P1",
+      "raw_P2"
+    ],
+    "n": 13328,
+    "source_sha256": "70bb9f42c7b55be65c0943beb7bc9daea0947de17ec6a4c5ad3ba4942fe0d227",
+    "sha256": "0aa1a57149d2d113bf211eba8199305accd22a610180c49d71d9c64e2bc3c5a6"
+  }
+]
