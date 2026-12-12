@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from physicsbench.cli import collect as cli
 from physicsbench.collector import (
-    ArxivCollector, BaseCollector, CodexCollector, GithubCollector, GithubConstructor, LeftToSolveCollector, ResearchMetadata,
+    ArxivCollector, BaseCollector, CodexCollector, GithubCollector, LeftToSolveCollector, ResearchMetadata,
 )
 from physicsbench.collector import arxiv_collector, codex_collector, left_to_solve_collector, unsolved_science_collector
 from physicsbench.collector.local_collector import LocalCollector
@@ -371,7 +371,6 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(result["id"], model_metadata({"title": row["title"], "url": url}, source="codex").id)
 
     def test_github_default_topic_and_hosted_pdf(self):
-        self.assertIs(GithubConstructor, GithubCollector)
         self.assertEqual(GithubCollector.get_parser().parse_args([]).prompt, GithubCollector().prompt)
         url = "https://github.com/example/waves/releases/tag/v1"
         pdf = "https://raw.githubusercontent.com/example/waves/abc/fulltext.pdf"
