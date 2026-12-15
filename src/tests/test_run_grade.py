@@ -1,12 +1,15 @@
 """Regression checks for the isolated TaskPath runner and rubric grader."""
 
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+from physicsbench.cli.main import main
 from physicsbench.core import TaskPath
 from physicsbench.grade import BaseGrader
 from physicsbench.run import BaseRunner, CodexRunner
@@ -96,6 +99,30 @@ class RunGradeTests(unittest.TestCase):
             criteria[0]["score"] = 45
             with self.assertRaisesRegex(ValueError, "differs from the grading program"):
                 BaseGrader().grade(self.task, run)
+
+    def test_cli_pipes_a_run_path_and_accepts_direct_task_and_run_paths(self):
+        run = self.root / "a run"
+        write_json(run / "run.json", {"task_path": str(self.task)})
+        expected = [{"id": "speed", "score": 55, "comment": "速度正确。"}]
+        with (patch.object(CodexRunner, "run", autospec=True, return_value=(self.task, run)) as solve,
+              patch.object(BaseGrader, "grade", autospec=True, return_value=expected) as grade):
+            stdout = io.StringIO()
+            with patch("sys.stdin", io.StringIO(str(self.task) + "\n")), redirect_stdout(stdout):
+                self.assertEqual(main(["run", "codex", "--provider", "openrouter"]), 0)
+            self.assertEqual(stdout.getvalue(), str(run) + "\n")
+            self.assertEqual(solve.call_args.args[0].provider, "openrouter")
+            self.assertEqual(solve.call_args.args[1], self.task)
+            grades = io.StringIO()
+            with patch("sys.stdin", stdout), redirect_stdout(grades):
+                stdout.seek(0)
+                self.assertEqual(main(["grade"]), 0)
+            self.assertEqual(grade.call_args.args[1:], (self.task, run))
+            self.assertEqual(json.loads(grades.getvalue()), expected)
+            path = self.root / "grades.json"
+            with redirect_stdout(io.StringIO()) as silent:
+                self.assertEqual(main(["grade", "-i", str(self.task), str(run), "-o", str(path)]), 0)
+            self.assertEqual(silent.getvalue(), "")
+            self.assertEqual(read_json(path), expected)
 
     def test_openrouter_fixed_model_cannot_select_web_search(self):
         with self.assertRaisesRegex(ValueError, "without built-in web search"):

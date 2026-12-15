@@ -57,7 +57,7 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 
 `-i` 接受单条 JSON（支持缩进）和 JSON Lines。省略 `-i` 或传 `-i -` 时逐条读取标准输入。文件中相对的 PDF 路径以元信息文件所在目录为基准。默认输出父目录为 `./benchmark/tasks/`，每完成一题就向标准输出写一行绝对路径。设置 `--no-print-path` 可以关闭路径输出。重跑同一篇同版本同类型的题会报告目录已存在。
 
-如果出题 Agent 判断论文没有可归属于该文的原创结果，或者只能通过抽样、缩小系统或改换研究方法来出题，`construct()` 返回 `{"ok": false, "msg": "具体理由"}`。CLI 将此对象写成一行 JSON 后继续处理下一条输入，`--no-print-path` 也会保留理由。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
+如果出题 Agent 判断论文没有可归属于该文的原创结果，或者只能通过抽样、缩小系统或改换研究方法来出题，`construct()` 返回 `{"ok": false, "msg": "具体理由"}`。CLI 将此对象作为一行 JSON 写到 stderr 后，继续处理下一条输入。`--no-print-path` 也会保留理由。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
 
 出题时需要保留一个独立核心发现的适用范围和证据。公开材料合计上限为 100 MB，预期复现时间上限为一天。Agent 写好题面、参考解和评分器后，构造器检查必需文件、目录和评分表格式，返回候选题包路径。按设计，核对论文、盲解、正反用例和 `ACCEPT / REVISE / DISCARD` 判决属于后续的 Step 3 Task Validation。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
 
@@ -81,6 +81,46 @@ venv/bin/python "$TASK/grading/grade.py" "$TASK/solution/reference" --lean-proje
 ```
 
 其中 `TASK` 为 `construct` 输出的目录。评分器将总分、满分和逐项得分以 JSON 写到标准输出。数值题使用同一调用方式，省略 `--lean-project`。
+
+## Step 3 · Task Validation
+
+使用已登录的 Codex CLI 验证题包。命令为每题并行收集来源忠实性、评分正确性和题面清晰度证据，再由独立的 Codex 会话综合判断。
+
+```sh
+physics-bench validate -i "$TASK"
+physics-bench collect arxiv | physics-bench construct theoretical_physics | physics-bench validate
+```
+
+省略 `-i` 时，逐行读取 stdin 中的题包路径，每题完成即向 stdout 写一行 JSON。指定 `-o` 时，stdin 批处理写入 JSON Lines，`-i TASK` 写入单个 JSON 对象。结果包含 `decision`、`reason` 和 `run_dir`。`decision` 为 `ACCEPT`（通过）、`REVISE`（修改后复审）或 `DISCARD`（抛弃）。`reason` 引用验证证据，要求修改时指出需要处理的文件或评分项。
+
+```python
+from physicsbench.core import TaskPath
+from physicsbench.validator import BaseValidator
+
+validator = BaseValidator()
+result = validator.validate(TaskPath("benchmark/tasks/example"))
+print(result["decision"], result["reason"], result["run_dir"])
+```
+
+每次运行的 `run_dir` 默认为 `benchmark/validation/<题包名>/run-*/`，包含最终的 `decision.json` 和各验证项的 `evidence_dir`。来源忠实性目录保存论文与题包的两份提取文档和逐项核对报告。评分正确性目录保存测试提交、预期分数和排序、实际评分及对照结果。`checks.json` 中的 `passed: null` 表示该项缺少可用的实际得分。
+
+题面清晰度目录保存三份独立解读 `reading_1.md` 到 `reading_3.md`。阅读会话只接收 `problem/`，任务是记录对题意的理解。复核会话对照题面、参考答案与三份解读，标记有实质影响的歧义、被漏读的要求和只在答案中体现的要求。可以用 `validator.evaluate_problem_clarity(task)` 单独运行这一项。各验证项均输出附有文件和行号的 `findings.json`。需要全部证据时可调用 `validator.collect_validation_evidence(task)`。
+
+## Step 4 · Run and Grade
+
+在 Linux 上用 Bubblewrap 运行 Codex。求解空间包含题面的副本和所需运行时，外部网络由命名空间隔离。应用、浏览器和网页搜索工具关闭，推理请求经过宿主中继，中继拒绝远程工具和远程文件输入。
+
+```sh
+physics-bench run codex -i "$TASK" --provider chatgpt
+physics-bench collect arxiv | physics-bench construct theoretical_physics | physics-bench run codex | physics-bench grade
+physics-bench grade -i "$TASK" "$RUN"
+```
+
+ChatGPT 使用本机文件型 Codex 登录，OpenRouter 使用 `OPENROUTER_API_KEY`。凭证由宿主中继持有。`run codex` 支持 `--model`、`--reasoning-effort`、`--timeout` 和 `--max-calls`。理论题可用 `--lean-project` 指定已编译的 PhysLean 工程。OpenRouter 应使用固定模型及允许关闭网页插件的账户配置。
+
+`run codex` 逐行读取 stdin 中的题包路径，每完成一题就向 stdout 写一行归档路径。默认把提交、最终答复、日志和 `run.json` 归档到 `benchmark/runs/<题包名>-<YYYYMMDDHHMMSS>/`，时间戳采用 UTC。`-o DIR` 为首题指定新目录，后续题包使用 `DIR-2`、`DIR-3` 等同级目录。`run.json` 记录原题包路径。
+
+`grade` 逐行读取 stdin 中的运行目录，通过各自的 `run.json` 找到题包。每完成一次评分就向 stdout 写一行 JSON 数组，数组中的每项包含 `id`、`score` 和 `comment`。存在可用的评分脚本结果时，逐项核对得分。`-i TASK RUN` 和 `-i RUN` 用于单次评分。指定 `-o` 时，stdin 批处理写入 JSON Lines，显式指定 `-i` 的单次评分写入一个 JSON 数组。
 
 ## 既有题库的独立制题入口
 

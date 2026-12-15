@@ -6,7 +6,7 @@ import sys
 from collections.abc import Sequence
 from xml.etree.ElementTree import ParseError
 
-from . import collect, construct
+from . import collect, construct, grade, run, validate
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -14,14 +14,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     collect.register(commands)
     construct.register(commands)
+    validate.register(commands)
+    run.register(commands)
+    grade.register(commands)
     options = vars(parser.parse_args(argv))
     command = options.pop("command")
     try:
         if command == "collect":
             source, output = options.pop("source"), options.pop("output")
             collect.run(source, output, options)
-        else:
+        elif command == "construct":
             construct.run(**options)
+        elif command == "validate":
+            validate.run(**options)
+        elif command == "run":
+            run.run(**options)
+        else:
+            grade.run(**options)
     except BrokenPipeError:
         with open(os.devnull, "w") as sink:
             os.dup2(sink.fileno(), sys.stdout.fileno())

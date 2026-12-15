@@ -7,7 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
@@ -97,15 +97,17 @@ class ConstructionTests(unittest.TestCase):
                 raise UnsuitableResearch(reason)
             author_numerical(constructor, task)
         with (patch.object(BaseConstructor, "author", author), patch("sys.stdin", io.StringIO(stream)),
-              redirect_stdout(io.StringIO()) as out):
+              redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err):
             main(["construct", "computational_physics", "-o", str(self.output)])
-        first, second = out.getvalue().splitlines()
-        self.assertEqual(json.loads(first), {"ok": False, "msg": reason})
-        self.assertEqual(list(self.output.iterdir()), [Path(second)])
+        path, = out.getvalue().splitlines()
+        self.assertEqual(json.loads(err.getvalue()), {"ok": False, "msg": reason})
+        self.assertEqual(list(self.output.iterdir()), [Path(path)])
         with (patch.object(BaseConstructor, "_run_agent", return_value={"status": "unsuitable", "msg": reason}),
-              patch("sys.stdin", io.StringIO(stream)), redirect_stdout(io.StringIO()) as out):
+              patch("sys.stdin", io.StringIO(stream)), redirect_stdout(io.StringIO()) as out,
+              redirect_stderr(io.StringIO()) as err):
             main(["construct", "experimental_physics", "-o", str(self.output), "--no-print-path"])
-        self.assertEqual([json.loads(line)["msg"] for line in out.getvalue().splitlines()], [reason, reason])
+        self.assertEqual(out.getvalue(), "")
+        self.assertEqual([json.loads(line)["msg"] for line in err.getvalue().splitlines()], [reason, reason])
 
     def test_construction_returns_candidate_without_reviewer_or_grader(self):
         def write_candidate(constructor, task, *args, **kwargs):

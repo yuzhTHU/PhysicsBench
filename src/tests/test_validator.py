@@ -1,12 +1,15 @@
 """Exercise the validation stages without making model calls."""
 
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from threading import Barrier
 from unittest.mock import patch
 
+from physicsbench.cli.main import main
 from physicsbench.core import TaskPath
 from physicsbench.validator import BaseValidator, ValidationEvidence
 from physicsbench.validator._grading import compare_scores, score_record
@@ -147,6 +150,32 @@ class ValidationTests(unittest.TestCase):
             collect.assert_called_once_with(task)
             self.assertEqual(result, {"decision": "REVISE", "reason": reason, "run_dir": run_dir})
             self.assertEqual(json.loads((run_dir / "decision.json").read_text()), {**result, "run_dir": str(run_dir)})
+
+    def test_validate_cli_reads_stdin_or_input_and_writes_stdout_or_a_file(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            task = TaskPath(root / "task with spaces")
+            validation_root = root / "validation"
+            run_dir = validation_root / task.name / "run-test"
+            result = {"decision": "ACCEPT", "reason": "证据充分。", "run_dir": run_dir}
+            payload = {**result, "run_dir": str(run_dir)}
+            with patch.object(BaseValidator, "validate", autospec=True, return_value=result) as validate:
+                stdout = io.StringIO()
+                with patch("sys.stdin", io.StringIO(f"{task}\n")), redirect_stdout(stdout):
+                    self.assertEqual(main(["validate", "--validation-root", str(validation_root)]), 0)
+                self.assertEqual(json.loads(stdout.getvalue()), payload)
+                validator, received = validate.call_args.args
+                self.assertEqual((validator.output, received), (validation_root, task))
+
+                path = root / "output/decision.json"
+                stdout = io.StringIO()
+                with redirect_stdout(stdout):
+                    self.assertEqual(main(["validate", "-i", str(task), "-o", str(path),
+                                           "--validation-root", str(validation_root)]), 0)
+                self.assertEqual(stdout.getvalue(), "")
+                self.assertEqual(json.loads(path.read_text()), payload)
+                validator, received = validate.call_args.args
+                self.assertEqual((validator.output, received), (validation_root, task))
 
     def test_grade_replay_uses_outputs_and_never_substitutes_model_estimates(self):
         with tempfile.TemporaryDirectory() as name:

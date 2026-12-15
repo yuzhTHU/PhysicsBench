@@ -1,6 +1,7 @@
 """Construct one physics task per incoming research metadata record."""
 from dataclasses import replace
 import json
+import sys
 from pathlib import Path
 
 from ..constructor import CONSTRUCTORS
@@ -26,7 +27,7 @@ def run(kind: str, input: Path | None, no_print_path: bool, **options) -> None:
             result = constructor.construct(record)
             count += 1
             if isinstance(result, dict):
-                print(json.dumps(result, ensure_ascii=False), flush=True)
+                print(json.dumps(result, ensure_ascii=False), file=sys.stderr, flush=True)
             elif not no_print_path:
                 print(result.resolve(), flush=True)
     if not count:
