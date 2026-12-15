@@ -1,0 +1,110 @@
+"""Regression checks for the isolated TaskPath runner and rubric grader."""
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from physicsbench.core import TaskPath
+from physicsbench.grade import BaseGrader
+from physicsbench.run import BaseRunner, CodexRunner
+from physicsbench.run._provider import OpenRouterSolverProvider
+from physicsbench.store import read_json, write_json
+
+
+class RunGradeTests(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.root = Path(directory)
+        self.task = TaskPath(self.root / "the task")
+        self.task.scaffold()
+        for path in self.task.required:
+            (self.task / path).write_text(path, encoding="utf-8")
+        write_json(self.task / "grading/rubric.json", {"criteria": [
+            {"id": "speed", "points": 55, "description": "Recover the speed"},
+            {"id": "direction", "points": 45, "description": "Recover the direction"},
+        ]})
+
+    def test_run_archives_only_submissions_and_records_its_task(self):
+        output = self.root / "run"
+
+        def solver(work, logs, provider, harness, prompt, timeout, calls, **options):
+            self.assertEqual(sorted(p.name for p in work.glob("*.md")), ["statement.md", "submission_spec.md"])
+            self.assertFalse((work / "grading").exists())
+            self.assertFalse((work / "solution").exists())
+            self.assertFalse((work / "sources").exists())
+            self.assertEqual((logs, harness, options["reasoning_effort"]), (output, "codex", "low"))
+            final = work / options["last_message"]
+            submission = final.parent / "submission"
+            self.assertIn(submission.relative_to(work).as_posix(), prompt)
+            write_json(submission / "results.json", {"speed": 3})
+            final.write_text("Final note.", encoding="utf-8")
+            (work / "experiment.py").write_text("scratch", encoding="utf-8")
+            (work / "statement.md").write_text("edited copy", encoding="utf-8")
+            return {"status": "finished", "exit_code": 0, "calls": 2}
+
+        with (patch("physicsbench.run.codex_runner.make_provider") as provider,
+              patch("physicsbench.run.codex_runner.invoke", side_effect=solver)):
+            task, dest = CodexRunner(provider="openrouter", model="test/model", output=output,
+                                     reasoning_effort="low").run(self.task)
+        self.assertIs(task, self.task)
+        self.assertIsInstance(CodexRunner(), BaseRunner)
+        self.assertEqual(dest, output)
+        provider.assert_called_once_with("openrouter", "test/model")
+        self.assertTrue((dest / "final.md").is_file())
+        self.assertEqual(read_json(dest / "submission/results.json"), {"speed": 3})
+        self.assertEqual(read_json(dest / "run.json")["task_path"], str(self.task))
+        self.assertFalse((dest / "experiment.py").exists())
+        self.assertFalse((dest / "grade.json").exists())
+        self.assertEqual((task / "problem/statement.md").read_text(), "problem/statement.md")
+
+    def test_default_directories_are_unique_and_custom_path_is_exclusive(self):
+        started = datetime(2026, 12, 15, 4, 35, 8, tzinfo=timezone.utc)
+        with patch("physicsbench.run.codex_runner._RUNS", self.root / "runs"):
+            runner = CodexRunner()
+            first, second, third = (runner._output_directory(self.task, started) for _ in range(3))
+        self.assertEqual([first.name, second.name, third.name],
+                         ["the task-20261215043508", "the task-20261215043508-2", "the task-20261215043508-3"])
+        with self.assertRaises(FileExistsError):
+            CodexRunner(output=first)._output_directory(self.task, started)
+        with self.assertRaisesRegex(ValueError, "outside the task"):
+            CodexRunner(output=self.task / "run")._output_directory(self.task, started)
+
+    def test_grader_preserves_rubric_order_and_checks_observed_scores(self):
+        run = self.root / "run"
+        write_json(run / "submission/results.json", {"speed": 3})
+        criteria = [
+            {"id": "direction", "score": 0, "comment": "缺少方向。"},
+            {"id": "speed", "score": 55, "comment": "速度数值正确。"},
+        ]
+
+        def judge(work, prompt, schema, log, **options):
+            self.assertEqual({p.name for p in work.iterdir()}, {"grading", "solution", "run"})
+            self.assertTrue((work / "solution/answer.md").is_file())
+            self.assertTrue((work / "run/submission/results.json").is_file())
+            self.assertIn("python3 grading/grade.py run/submission", prompt)
+            write_json(work / "grade.stdout", {"score": 55, "max_score": 100, "criteria": [
+                {"id": "speed", "score": 55}, {"id": "direction", "score": 0},
+            ]})
+            (work / "grade.exit").write_text("0", encoding="utf-8")
+            return {"criteria": criteria}
+
+        with patch("physicsbench.grade.base_grader.run_agent", side_effect=judge):
+            self.assertEqual(BaseGrader().grade(self.task, run), list(reversed(criteria)))
+            criteria[0]["score"] = 45
+            with self.assertRaisesRegex(ValueError, "differs from the grading program"):
+                BaseGrader().grade(self.task, run)
+
+    def test_openrouter_fixed_model_cannot_select_web_search(self):
+        with self.assertRaisesRegex(ValueError, "without built-in web search"):
+            OpenRouterSolverProvider("vendor/model:online")
+        with (patch.dict("os.environ", {"OPENROUTER_API_KEY": "fixture"}),
+              patch("physicsbench.run._provider.build_opener") as opener):
+            provider = OpenRouterSolverProvider("vendor/model")
+            provider.request("responses", {"model": "another/model", "input": []})
+        req = opener.return_value.open.call_args.args[0]
+        self.assertEqual(req.full_url, "https://openrouter.ai/api/v1/responses")
+        self.assertEqual(json.loads(req.data), {"model": "vendor/model", "input": [],
+                                                "plugins": [{"id": "web", "enabled": False}]})

@@ -43,7 +43,7 @@ def harness_version(harness):
         return None
 
 
-def command(harness, model, work, socket_path):
+def command(harness, model, work, socket_path, *, reasoning_effort=None, last_message=None, lean_runtime=None):
     # Bind runtime trees only. Repository, parent /tmp, host homes, model keys
     # and the hidden evaluator are absent from the mount namespace.
     cmd = [str(binary("bwrap")), "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
@@ -53,6 +53,16 @@ def command(harness, model, work, socket_path):
            "--bind", str(work), "/work", "--ro-bind", str(socket_path), "/route.sock",
            "--ro-bind", str(PKG / "worker.py"), "/worker.py", "--chdir", "/work"]
     env = dict(PATH="/runtime:/usr/bin:/bin", HOME="/home/agent", LANG="C.UTF-8", USER="agent", TMPDIR="/tmp")
+    if lean_runtime is not None:
+        toolchain, libraries = lean_runtime
+        cmd += ["--ro-bind", str(toolchain), "/lean"]
+        env["PATH"] = "/lean/bin:" + env["PATH"]
+        mounts = []
+        for index, library in enumerate(libraries):
+            mount = f"/lean-modules/{index}"
+            mounts.append(mount)
+            cmd += ["--ro-bind", str(library), mount]
+        env["LEAN_PATH"] = ":".join(mounts)
     if harness == "codex":
         exe = binary("codex")
         cmd += ["--ro-bind", str(exe), "/runtime/codex"]
@@ -65,7 +75,12 @@ def command(harness, model, work, socket_path):
                   "-c", f'model_providers.bench.base_url="{LOCAL}/v1"', "-c", 'model_providers.bench.wire_api="responses"',
                   "-c", 'model_providers.bench.env_key="BENCH_TOKEN"', "-c", 'web_search="disabled"',
                   "-c", 'approval_policy="never"', "--disable", "apps", "--disable", "browser_use",
-                  "--sandbox", "danger-full-access", "-m", model, "-"]
+                  "--sandbox", "danger-full-access", "-m", model]
+        if reasoning_effort is not None:
+            inside += ["-c", "model_reasoning_effort=" + json.dumps(reasoning_effort)]
+        if last_message is not None:
+            inside += ["--output-last-message", "/work/" + last_message]
+        inside += ["-"]
         # The outer OS namespace supplies containment, including for CLI shell tools.
     elif harness == "cc":
         exe = binary("claude")
@@ -101,19 +116,26 @@ def command(harness, model, work, socket_path):
     return cmd + ["--", "/usr/bin/python3", "/worker.py", *inside]
 
 
-def invoke(work, logs, provider, harness, prompt, timeout, calls):
+def invoke(work, logs, provider, harness, prompt, timeout, calls, *,
+           reasoning_effort=None, last_message=None, lean_runtime=None):
     """Run one CLI. Only work is mutable and visible to the agent."""
     result = {"status": "error", "timed_out": False}
     with relay(work.parent / "route.sock", provider, calls) as route:
         try:
-            cmd = command(harness, provider.model, work, work.parent / "route.sock")
+            cmd = command(harness, provider.model, work, work.parent / "route.sock",
+                          reasoning_effort=reasoning_effort, last_message=last_message, lean_runtime=lean_runtime)
             with (logs / "stdout.log").open("wb") as out, (logs / "stderr.log").open("wb") as err:
                 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=out, stderr=err, start_new_session=True)
                 try:
                     proc.communicate(prompt.encode(), timeout=timeout)
-                except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL)
+                except (subprocess.TimeoutExpired, KeyboardInterrupt) as error:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                     proc.wait()
+                    if isinstance(error, KeyboardInterrupt):
+                        raise
                     result.update(status="timeout", timed_out=True)
                 result["exit_code"] = proc.returncode
                 if proc.returncode == 0:

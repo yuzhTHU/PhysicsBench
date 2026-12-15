@@ -52,7 +52,7 @@ def _capture(work: Path, name: str) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
-def replay_bundled_lean(work: Path, env: dict[str, str], timeout: int) -> bool:
+def replay_bundled_lean(work: Path, env: dict[str, str], timeout: int, *, submission: str = "submission") -> bool:
     """Replay the known Lean grader with its existing sandbox outside the Codex sandbox."""
     grader = work / "grading/grade.py"
     bundled = PKG / "constructor/lean_grade.py"
@@ -60,7 +60,7 @@ def replay_bundled_lean(work: Path, env: dict[str, str], timeout: int) -> bool:
         return False
     with (work / "grade.stdout").open("wb") as stdout, (work / "grade.stderr").open("wb") as stderr:
         try:
-            result = subprocess.run([sys.executable, "-I", str(grader), "submission"], cwd=work,
+            result = subprocess.run([sys.executable, "-I", str(grader), submission], cwd=work,
                                     env={**os.environ, **env}, stdout=stdout, stderr=stderr, timeout=timeout)
         except subprocess.TimeoutExpired:
             stderr.write(f"Lean grader exceeded {timeout}s.\n".encode())
