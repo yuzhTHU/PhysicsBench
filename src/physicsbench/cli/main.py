@@ -6,7 +6,7 @@ import sys
 from collections.abc import Sequence
 from xml.etree.ElementTree import ParseError
 
-from . import collect, construct, grade, run, validate
+from . import analysis, collect, construct, grade, run, validate
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -17,6 +17,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     validate.register(commands)
     run.register(commands)
     grade.register(commands)
+    analysis.register(commands)
     options = vars(parser.parse_args(argv))
     command = options.pop("command")
     try:
@@ -29,8 +30,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             validate.run(**options)
         elif command == "run":
             run.run(**options)
-        else:
+        elif command == "grade":
             grade.run(**options)
+        else:
+            analysis.run(**options)
     except BrokenPipeError:
         with open(os.devnull, "w") as sink:
             os.dup2(sink.fileno(), sys.stdout.fileno())
