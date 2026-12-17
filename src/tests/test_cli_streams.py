@@ -86,18 +86,18 @@ class PipelineStreamTests(unittest.TestCase):
         def runs():
             yield f"{run_paths[0]}\n"
             first_score = json.loads(output.read_text())
-            self.assertEqual(first_score[0]["comment"], self.tasks[0].name)
+            self.assertEqual(first_score["criteria"][0]["comment"], self.tasks[0].name)
             yield f"{run_paths[1]}\n"
 
         def score(_, task, run):
             self.assertEqual(run, run_paths[self.tasks.index(task)])
-            return [{"id": "proof", "score": 100, "comment": task.name}]
+            return {"criteria": [{"id": "proof", "score": 100, "comment": task.name}]}
 
-        with (patch.object(BaseGrader, "grade", autospec=True, side_effect=score),
+        with (patch.object(BaseGrader, "grade_report", autospec=True, side_effect=score),
               patch("sys.stdin", runs()), redirect_stdout(io.StringIO()) as silent):
             self.assertEqual(main(["grade", "-o", str(output)]), 0)
         self.assertEqual(silent.getvalue(), "")
-        self.assertEqual([json.loads(line)[0]["comment"] for line in output.read_text().splitlines()],
+        self.assertEqual([json.loads(line)["criteria"][0]["comment"] for line in output.read_text().splitlines()],
                          [task.name for task in self.tasks])
 
     def test_empty_pipe_leaves_existing_outputs_intact(self):

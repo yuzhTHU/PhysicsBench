@@ -39,6 +39,7 @@ class RunGradeTests(unittest.TestCase):
             self.assertFalse((work / "solution").exists())
             self.assertFalse((work / "sources").exists())
             self.assertEqual((logs, harness, options["reasoning_effort"]), (output, "codex", "low"))
+            self.assertTrue(options["json_events"])
             final = work / options["last_message"]
             submission = final.parent / "submission"
             self.assertIn(submission.relative_to(work).as_posix(), prompt)
@@ -46,6 +47,8 @@ class RunGradeTests(unittest.TestCase):
             final.write_text("Final note.", encoding="utf-8")
             (work / "experiment.py").write_text("scratch", encoding="utf-8")
             (work / "statement.md").write_text("edited copy", encoding="utf-8")
+            usage = {"input_tokens": 12, "cached_input_tokens": 7, "output_tokens": 5, "reasoning_output_tokens": 2}
+            (logs / "stdout.log").write_text(json.dumps({"type": "turn.completed", "usage": usage}) + "\n")
             return {"status": "finished", "exit_code": 0, "calls": 2}
 
         with (patch("physicsbench.run.codex_runner.make_provider") as provider,
@@ -59,6 +62,12 @@ class RunGradeTests(unittest.TestCase):
         self.assertTrue((dest / "final.md").is_file())
         self.assertEqual(read_json(dest / "submission/results.json"), {"speed": 3})
         self.assertEqual(read_json(dest / "run.json")["task_path"], str(self.task))
+        metadata = read_json(dest / "metadata.json")
+        self.assertEqual((metadata["agent"], metadata["model"], metadata["reasoning_effort"]),
+                         ("codex", "test/model", "low"))
+        self.assertEqual(metadata["token_usage"]["total_tokens"], 17)
+        self.assertEqual(metadata["token_usage"]["cached_input_tokens"], 7)
+        self.assertGreaterEqual(metadata["seconds"], 0)
         self.assertFalse((dest / "experiment.py").exists())
         self.assertFalse((dest / "grade.json").exists())
         self.assertEqual((task / "problem/statement.md").read_text(), "problem/statement.md")
@@ -78,12 +87,15 @@ class RunGradeTests(unittest.TestCase):
     def test_grader_preserves_rubric_order_and_checks_observed_scores(self):
         run = self.root / "run"
         write_json(run / "submission/results.json", {"speed": 3})
+        write_json(run / "metadata.json", {"agent": "codex", "task_path": str(self.task),
+                                            "provider": "openrouter", "model": "solver", "reasoning_effort": "low"})
         criteria = [
             {"id": "direction", "score": 0, "comment": "缺少方向。"},
             {"id": "speed", "score": 55, "comment": "速度数值正确。"},
         ]
 
         def judge(work, prompt, schema, log, **options):
+            options["inference"].update(provider="test-gateway", model=options["model"])
             self.assertEqual({p.name for p in work.iterdir()}, {"grading", "solution", "run"})
             self.assertTrue((work / "solution/answer.md").is_file())
             self.assertTrue((work / "run/submission/results.json").is_file())
@@ -92,10 +104,20 @@ class RunGradeTests(unittest.TestCase):
                 {"id": "speed", "score": 55}, {"id": "direction", "score": 0},
             ]})
             (work / "grade.exit").write_text("0", encoding="utf-8")
+            log.write_text(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 10, "output_tokens": 3}}))
             return {"criteria": criteria}
 
         with patch("physicsbench.grade.base_grader.run_agent", side_effect=judge):
-            self.assertEqual(BaseGrader().grade(self.task, run), list(reversed(criteria)))
+            grader = BaseGrader(model="grader", reasoning_effort="medium")
+            report = grader.grade_report(self.task, run)
+            self.assertEqual(report["criteria"], list(reversed(criteria)))
+            self.assertEqual((report["score"], report["max_score"]), (55, 100))
+            self.assertEqual((report["task_path"], report["run_path"], report["run_metadata_path"]),
+                             (str(self.task), str(run), str(run / "metadata.json")))
+            self.assertEqual((report["solver"]["model"], report["metadata"]["model"]), ("solver", "grader"))
+            self.assertEqual(report["metadata"]["reasoning_effort"], "medium")
+            self.assertEqual(report["metadata"]["token_usage"]["total_tokens"], 13)
+            self.assertEqual(grader.grade(self.task, run), list(reversed(criteria)))
             criteria[0]["score"] = 45
             with self.assertRaisesRegex(ValueError, "differs from the grading program"):
                 BaseGrader().grade(self.task, run)
@@ -103,9 +125,10 @@ class RunGradeTests(unittest.TestCase):
     def test_cli_pipes_a_run_path_and_accepts_direct_task_and_run_paths(self):
         run = self.root / "a run"
         write_json(run / "run.json", {"task_path": str(self.task)})
-        expected = [{"id": "speed", "score": 55, "comment": "速度正确。"}]
+        expected = {"task_path": str(self.task), "run_path": str(run), "run_metadata_path": None,
+                    "criteria": [{"id": "speed", "score": 55, "comment": "速度正确。"}], "metadata": {}}
         with (patch.object(CodexRunner, "run", autospec=True, return_value=(self.task, run)) as solve,
-              patch.object(BaseGrader, "grade", autospec=True, return_value=expected) as grade):
+              patch.object(BaseGrader, "grade_report", autospec=True, return_value=expected) as grade):
             stdout = io.StringIO()
             with patch("sys.stdin", io.StringIO(str(self.task) + "\n")), redirect_stdout(stdout):
                 self.assertEqual(main(["run", "codex", "--provider", "openrouter"]), 0)

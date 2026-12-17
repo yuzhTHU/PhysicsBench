@@ -10,10 +10,12 @@ from shutil import copyfile, copytree, which
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from ..api.gateways import PROVIDER_HELP
 from ..collector.utils import positive_int
 from ..core import TaskPath
+from ..core.codex_usage import read_codex_usage
 from ..runner import invoke
-from ..store import now, write_json
+from ..store import now, read_json, write_json
 from ..tasks import files_in
 from ._provider import DEFAULT_MODELS, make_provider
 from .base_runner import BaseRunner
@@ -32,15 +34,13 @@ files outside it. Summarize the result and any limitations in your final message
 
 
 class CodexRunner(BaseRunner):
-    def __init__(self, *, provider: str = "chatgpt", model: str | None = None,
+    def __init__(self, *, provider: str | None = None, model: str | None = None,
                  reasoning_effort: str = _DEFAULT_EFFORT, timeout: int = _DEFAULT_TIMEOUT,
                  max_calls: int = _DEFAULT_CALLS, output: Path | None = None, lean_project: Path | None = None):
-        if provider not in DEFAULT_MODELS:
-            raise ValueError(f"Unsupported Codex provider: {provider}")
         if reasoning_effort not in _EFFORTS or timeout < 1 or max_calls < 1:
             raise ValueError("Use a supported reasoning effort and positive time and call limits")
         self.provider = provider
-        self.model = model or DEFAULT_MODELS[provider]
+        self.model = model or DEFAULT_MODELS.get(provider)
         self.reasoning_effort, self.timeout, self.max_calls = reasoning_effort, timeout, max_calls
         self.output = Path(output) if output is not None else None
         self.lean_project = Path(lean_project).resolve() if lean_project is not None else None
@@ -48,7 +48,7 @@ class CodexRunner(BaseRunner):
     @staticmethod
     def get_parser() -> argparse.ArgumentParser:
         parser = argparse.ArgumentParser(add_help=False)
-        parser.add_argument("--provider", choices=tuple(DEFAULT_MODELS), default="chatgpt")
+        parser.add_argument("--provider", help=PROVIDER_HELP + "; use chatgpt or openrouter for those adapters")
         parser.add_argument("--model", help="Override the provider's default model")
         parser.add_argument("--reasoning-effort", choices=_EFFORTS, default=_DEFAULT_EFFORT)
         parser.add_argument("--timeout", type=positive_int, default=_DEFAULT_TIMEOUT, help="Wall-clock limit in seconds")
@@ -67,11 +67,13 @@ class CodexRunner(BaseRunner):
             if not (problem / name).is_file():
                 raise ValueError(f"Missing problem/{name}")
         provider = make_provider(self.provider, self.model)
+        rubric = task / "grading/rubric.json"
+        science = rubric.is_file() and read_json(rubric).get("method") == "numeric_rediscovery"
         lean_runtime = self._lean_runtime(problem / "submission_spec.md")
         started = datetime.now(timezone.utc)
         dest = self._output_directory(task, started)
         clock = monotonic()
-        record = {"task_path": str(task.resolve()), "provider": self.provider, "model": self.model,
+        record = {"task_path": str(task.resolve()), "provider": self.provider, "model": self.model or provider.model,
                   "reasoning_effort": self.reasoning_effort, "started": started.isoformat(),
                   "timeout": self.timeout, "max_calls": self.max_calls, "status": "error"}
         try:
@@ -86,9 +88,12 @@ class CodexRunner(BaseRunner):
                     prompt = _PROMPT.format(submission=submission.relative_to(work).as_posix())
                     if lean_runtime is not None:
                         prompt += "\nThe offline Lean executable and compiled libraries are available on PATH and LEAN_PATH."
+                    if science:
+                        prompt += "\nThe offline Python on PATH includes NumPy and SciPy."
                     record.update(invoke(work, dest, provider, "codex", prompt, self.timeout, self.max_calls,
                                          reasoning_effort=self.reasoning_effort,
-                                         last_message=final.relative_to(work).as_posix(), lean_runtime=lean_runtime))
+                                         last_message=final.relative_to(work).as_posix(), lean_runtime=lean_runtime,
+                                         json_events=True, science=science))
                     if Path(scratch).is_symlink():
                         raise ValueError("Expected a plain solver output directory")
                     files_in(submission)
@@ -98,7 +103,13 @@ class CodexRunner(BaseRunner):
         except (OSError, ValueError) as error:
             record.update(status="error", error=str(error))
         finally:
+            if self.provider not in DEFAULT_MODELS:
+                record.update(provider=provider.provider, model=provider.model)
             record.update(seconds=round(monotonic() - clock, 2), finished=now())
+            metadata = {key: record[key] for key in
+                        ("task_path", "provider", "model", "reasoning_effort", "started", "finished", "seconds", "status")}
+            metadata.update(agent="codex", token_usage=read_codex_usage(dest / "stdout.log"))
+            write_json(dest / "metadata.json", metadata)
             write_json(dest / "run.json", record)
         if record["status"] == "error":
             raise RuntimeError(f"Codex run failed. See {dest / 'run.json'} and the run logs.")

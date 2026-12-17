@@ -1,4 +1,4 @@
-"""Grade an archived run and return a JSON array of rubric scores."""
+"""Grade an archived run and report rubric scores with provenance."""
 
 import sys
 from pathlib import Path
@@ -20,7 +20,7 @@ def register(commands):
 def run(input: list[Path] | None, output: Path | None, **options) -> None:
     grader = BaseGrader(**options)
     if input is None or input == [Path("-")]:
-        write_rows((grader.grade(_task_for_run(path), path) for path in read_paths(sys.stdin)), output)
+        write_rows((grader.grade_report(_task_for_run(path), path) for path in read_paths(sys.stdin)), output)
         return
     if len(input) == 1:
         run_path, = input
@@ -29,7 +29,7 @@ def run(input: list[Path] | None, output: Path | None, **options) -> None:
         task_path, run_path = input
     else:
         raise ValueError("Expected TASK RUN, or a recorded RUN containing run.json")
-    result = grader.grade(TaskPath(task_path), run_path)
+    result = grader.grade_report(TaskPath(task_path), run_path)
     if output is None or output == Path("-"):
         write_rows([result])
     else:
@@ -37,4 +37,5 @@ def run(input: list[Path] | None, output: Path | None, **options) -> None:
 
 
 def _task_for_run(run: Path) -> TaskPath:
-    return TaskPath(read_json(run / "run.json")["task_path"])
+    metadata = run / "metadata.json"
+    return TaskPath(read_json(metadata if metadata.is_file() else run / "run.json")["task_path"])

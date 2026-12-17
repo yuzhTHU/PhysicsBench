@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from ..api.gateways import GatewayRoute
 from ..model import DEFAULT_BASE, Provider
 from ..store import read_json
 
@@ -64,9 +65,9 @@ class OpenRouterSolverProvider(Provider):
         return build_opener(_NoRedirect()).open(request, timeout=timeout)
 
 
-def make_provider(name: str, model: str):
+def make_provider(name: str | None, model: str | None):
     if name == "chatgpt":
         return ChatGPTProvider(model)
     if name == "openrouter":
         return OpenRouterSolverProvider(model)
-    raise ValueError(f"Unsupported Codex provider: {name}")
+    return GatewayRoute(name, model)
