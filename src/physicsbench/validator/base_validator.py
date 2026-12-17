@@ -12,9 +12,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, TypedDict, get_args
 
+from ..api.gateways import PROVIDER_HELP
 from ..collector.utils import positive_int
 from ..core import TaskPath
-from ..store import write_file, write_json
+from ..store import read_json, write_file, write_json
 from . import _prompts as prompts
 from ._agent import copy_material, run_agent
 from ._grading import check_cases, compare_scores, replay_bundled_lean, score_record
@@ -25,7 +26,6 @@ _DECISION_SCHEMA = prompts.object_schema(
     decision={"type": "string", "enum": list(get_args(ValidationDecision))}, reason=prompts.TEXT,
 )
 _DEFAULT_OUTPUT = Path("benchmark/validation")
-_DEFAULT_MODEL = "gpt-6.2-sol"
 _DEFAULT_EFFORT = "high"
 _DEFAULT_TIMEOUT = 1200
 _DEFAULT_GRADING_WORKERS = 3
@@ -74,13 +74,14 @@ def _evidence_location(citation: dict, inputs: dict[str, Path]) -> str:
 class BaseValidator:
     """Run the independent validation scopes and synthesize a task decision."""
 
-    def __init__(self, *, output: Path = _DEFAULT_OUTPUT, model: str = _DEFAULT_MODEL,
+    def __init__(self, *, output: Path = _DEFAULT_OUTPUT, model: str | None = None, provider: str | None = None,
                  reasoning_effort: str = _DEFAULT_EFFORT, timeout: int = _DEFAULT_TIMEOUT,
                  grading_workers: int = _DEFAULT_GRADING_WORKERS, lean_project: Path | None = None):
         if timeout < 1 or grading_workers < 1:
             raise ValueError("Validation timeout and grading worker count must be positive")
         self.output = Path(output).resolve()
-        self.model, self.reasoning_effort, self.timeout = model, reasoning_effort, timeout
+        self.provider, self.model = provider, model
+        self.reasoning_effort, self.timeout = reasoning_effort, timeout
         self.grading_workers = grading_workers
         self.lean_project = Path(lean_project).resolve() if lean_project is not None else None
 
@@ -89,7 +90,8 @@ class BaseValidator:
         parser = argparse.ArgumentParser(add_help=False)
         parser.add_argument(*output_flags, dest="output", type=Path, metavar="DIR", default=_DEFAULT_OUTPUT,
                             help="Parent directory for task validation artifacts")
-        parser.add_argument("--model", default=_DEFAULT_MODEL)
+        parser.add_argument("--provider", help=PROVIDER_HELP)
+        parser.add_argument("--model", help="Override the gateway's default model")
         parser.add_argument("--reasoning-effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"),
                             default=_DEFAULT_EFFORT)
         parser.add_argument("--timeout", type=positive_int, default=_DEFAULT_TIMEOUT,
@@ -195,7 +197,7 @@ class BaseValidator:
 
     def _call(self, work: Path, prompt: str, schema: dict, log: Path,
               *, env: dict[str, str] | None = None, read_only: bool = False) -> dict:
-        return run_agent(work, prompt, schema, log, model=self.model, reasoning_effort=self.reasoning_effort,
+        return run_agent(work, prompt, schema, log, model=self.model, provider=self.provider, reasoning_effort=self.reasoning_effort,
                          timeout=self.timeout, env=env, read_only=read_only)
 
     def _extract(self, inputs: dict[str, Path], output: Path, prompt: str) -> None:
@@ -220,6 +222,15 @@ class BaseValidator:
         write_file(output, "\n\n".join(sections) + "\n")
 
     def _score(self, task: TaskPath, directory: Path, key: str) -> dict:
+        if read_json(task / "grading/rubric.json").get("method") in {"scientific_rediscovery", "numeric_rediscovery"}:
+            from ..grade import BaseGrader
+
+            report = BaseGrader(model=self.model, provider=self.provider, reasoning_effort=self.reasoning_effort,
+                                timeout=self.timeout).grade_report(task, directory / "submissions" / key)
+            record = {"status": "scored", "score_on_100": report["score"], "grade": report,
+                      "analysis": "\n".join(item["comment"] for item in report["criteria"])}
+            write_json(directory / "scores" / (key + ".json"), record)
+            return record
         project = self.lean_project or os.environ.get("PHYSICS_BENCH_LEAN_PROJECT") or Path(sys.prefix) / "physlib"
         env = {"PHYSICS_BENCH_LEAN_PROJECT": str(Path(project).resolve()),
                "PATH": str(Path(sys.prefix) / "bin") + os.pathsep + os.environ.get("PATH", "")}

@@ -1,17 +1,20 @@
 """Blind, offline agent workspaces with a host-side inference-only transport."""
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
 import signal
 import subprocess
+import sys
+import sysconfig
 import tempfile
 import time
 import uuid
 from pathlib import Path
 
 from .model import parse_answer
-from .relay import relay
+from .relay import codex_route_args, relay
 from .store import PKG, ROOT, RUNS, now, read_json, sha, write_json
 from .tasks import files_in, grade, validate
 
@@ -43,16 +46,54 @@ def harness_version(harness):
         return None
 
 
-def command(harness, model, work, socket_path, *, reasoning_effort=None, last_message=None, lean_runtime=None):
-    # Bind runtime trees only. Repository, parent /tmp, host homes, model keys
-    # and the hidden evaluator are absent from the mount namespace.
-    cmd = [str(binary("bwrap")), "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
+def offline_workspace(work):
+    """Mount one work directory and the system runtime, with no host network or home."""
+    return [str(binary("bwrap")), "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
            "--ro-bind", "/usr", "/usr", "--tmpfs", "/usr/local", "--symlink", "usr/bin", "/bin",
            "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
            "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp", "--tmpfs", "/home",
-           "--bind", str(work), "/work", "--ro-bind", str(socket_path), "/route.sock",
-           "--ro-bind", str(PKG / "worker.py"), "/worker.py", "--chdir", "/work"]
+           "--bind", str(work), "/work", "--chdir", "/work"]
+
+
+def science_bindings():
+    """Expose the pinned Python and numerical libraries without mounting the project or venv."""
+    stdlib = Path(sysconfig.get_path("stdlib")).resolve()
+    target = "/runtime/lib/" + stdlib.name
+    packages = target + "/site-packages"
+    flags = ["--ro-bind", str(Path(sys.executable).resolve()), "/runtime/bin/python3",
+             "--symlink", "python3", "/runtime/bin/python",
+             "--ro-bind", str(stdlib), target, "--tmpfs", packages]
+    libpython = Path(sysconfig.get_config_var("LIBDIR") or "/usr/lib") / (sysconfig.get_config_var("LDLIBRARY") or "")
+    if libpython.is_file():
+        library = libpython.resolve()
+        flags += ["--ro-bind", str(library), "/runtime/lib/" + library.name]
+        if library.name != libpython.name:
+            flags += ["--symlink", library.name, "/runtime/lib/" + libpython.name]
+    for name in ("numpy", "scipy"):
+        spec = importlib.util.find_spec(name)
+        if spec is None or spec.origin is None:
+            raise ValueError(f"Install {name} in the PhysicsBench Python environment")
+        source = Path(spec.origin).resolve().parent
+        flags += ["--ro-bind", str(source), packages + "/" + name]
+        libraries = source.with_name(name + ".libs")
+        if libraries.is_dir():
+            flags += ["--ro-bind", str(libraries), packages + "/" + libraries.name]
+    return flags
+
+
+def command(harness, model, work, socket_path, *,
+            reasoning_effort=None, last_message=None, lean_runtime=None, json_events=False, science=False,
+            author_check=None, readonly=()):
+    cmd = offline_workspace(work) + ["--ro-bind", str(socket_path), "/route.sock",
+                                    "--ro-bind", str(PKG / "worker.py"), "/worker.py"]
+    for source in readonly:
+        cmd += ["--ro-bind", str(work / source), f"/work/{source}"]
+    if author_check is not None:
+        cmd += ["--ro-bind", str(author_check), "/runtime/check-artifact.pyz"]
     env = dict(PATH="/runtime:/usr/bin:/bin", HOME="/home/agent", LANG="C.UTF-8", USER="agent", TMPDIR="/tmp")
+    if science:
+        cmd += science_bindings()
+        env.update(PATH="/runtime/bin:" + env["PATH"], OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
     if lean_runtime is not None:
         toolchain, libraries = lean_runtime
         cmd += ["--ro-bind", str(toolchain), "/lean"]
@@ -71,15 +112,15 @@ def command(harness, model, work, socket_path, *, reasoning_effort=None, last_me
                 cmd += ["--ro-bind", str(exe.parent / helper), "/runtime/" + helper]
         env["BENCH_TOKEN"] = "local"
         inside = ["codex", "exec", "--ignore-user-config", "--skip-git-repo-check", "--ephemeral",
-                  "-c", 'model_provider="bench"', "-c", 'model_providers.bench.name="PhysicsBench"',
-                  "-c", f'model_providers.bench.base_url="{LOCAL}/v1"', "-c", 'model_providers.bench.wire_api="responses"',
-                  "-c", 'model_providers.bench.env_key="BENCH_TOKEN"', "-c", 'web_search="disabled"',
+                  *codex_route_args(LOCAL + "/v1"), "-c", 'web_search="disabled"',
                   "-c", 'approval_policy="never"', "--disable", "apps", "--disable", "browser_use",
                   "--sandbox", "danger-full-access", "-m", model]
         if reasoning_effort is not None:
             inside += ["-c", "model_reasoning_effort=" + json.dumps(reasoning_effort)]
         if last_message is not None:
             inside += ["--output-last-message", "/work/" + last_message]
+        if json_events:
+            inside += ["--json"]
         inside += ["-"]
         # The outer OS namespace supplies containment, including for CLI shell tools.
     elif harness == "cc":
@@ -117,13 +158,16 @@ def command(harness, model, work, socket_path, *, reasoning_effort=None, last_me
 
 
 def invoke(work, logs, provider, harness, prompt, timeout, calls, *,
-           reasoning_effort=None, last_message=None, lean_runtime=None):
+           reasoning_effort=None, last_message=None, lean_runtime=None, json_events=False, science=False,
+           author_check=None, readonly=()):
     """Run one CLI. Only work is mutable and visible to the agent."""
     result = {"status": "error", "timed_out": False}
     with relay(work.parent / "route.sock", provider, calls) as route:
         try:
             cmd = command(harness, provider.model, work, work.parent / "route.sock",
-                          reasoning_effort=reasoning_effort, last_message=last_message, lean_runtime=lean_runtime)
+                          reasoning_effort=reasoning_effort, last_message=last_message,
+                          lean_runtime=lean_runtime, json_events=json_events, science=science,
+                          author_check=author_check, readonly=readonly)
             with (logs / "stdout.log").open("wb") as out, (logs / "stderr.log").open("wb") as err:
                 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=out, stderr=err, start_new_session=True)
                 try:

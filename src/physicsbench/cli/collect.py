@@ -76,7 +76,8 @@ def has_stored_tags(row: dict) -> bool:
     return bool(row.get("task_types") and row.get("physics_domains"))
 
 
-def save_record(record: ResearchMetadata, output: Path, papers: Path, collector: type[BaseCollector] = BaseCollector) -> None:
+def save_record(record: ResearchMetadata, output: Path, papers: Path, collector: BaseCollector | None = None) -> None:
+    tag = collector.tag_candidate if collector is not None else BaseCollector.tag
     key = hashlib.sha256(record.id.encode()).hexdigest()
     path = output / f"research-{key}.json"
     with locked_directory(output):
@@ -86,11 +87,11 @@ def save_record(record: ResearchMetadata, output: Path, papers: Path, collector:
             if not newer:
                 if not has_stored_tags(old):
                     # Tag the saved version, which may be newer than the incoming one.
-                    tagged = collector.tag(ResearchMetadata.from_dict(old))
+                    tagged = tag(ResearchMetadata.from_dict(old))
                     write_json(path, tagged.to_dict())
                 return
         if not (record.task_types and record.physics_domains):
-            record = collector.tag(record)
+            record = tag(record)
         write_json(path, resolve_pdf(record, papers).to_dict())
 
 
@@ -118,7 +119,7 @@ def run(source: str, output: Path | None, options: dict) -> None:
     collector = cls(**options)
     if output is not None:
         for record in collector.iter_candidates():
-            save_record(record, output, papers, cls)
+            save_record(record, output, papers, collector)
     else:
         for record in collector.iter_collect():
             result = resolve_pdf(record, papers)

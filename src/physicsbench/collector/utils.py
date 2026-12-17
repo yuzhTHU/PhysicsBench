@@ -16,6 +16,7 @@ from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 from ..core import ResearchMetadata
+from ..api.gateways import PROVIDER_HELP
 from .base_collector import StreamingCollector
 
 
@@ -27,7 +28,9 @@ def positive_int(value: str) -> int:
 
 
 class RecentCollector(StreamingCollector):
-    def __init__(self, *, days: int = 90, as_of: date | None = None, limit: int | None = None):
+    def __init__(self, *, days: int = 90, as_of: date | None = None, limit: int | None = None,
+                 provider: str | None = None):
+        self.provider = provider
         if days < 1 or (limit is not None and limit < 1):
             raise ValueError("days and limit must be positive")
         self.end = as_of or datetime.now(timezone.utc).date()
@@ -40,6 +43,7 @@ class RecentCollector(StreamingCollector):
         parser.add_argument("-N", "--days", type=positive_int, default=90, help="Number of UTC calendar days, including today (default: 90)")
         parser.add_argument("--as-of", type=date.fromisoformat, help="Last day of the window (YYYY-MM-DD)")
         parser.add_argument("--limit", type=positive_int, help="Stop after this many matching results")
+        parser.add_argument("--provider", help=PROVIDER_HELP)
         return parser
 
     def iter_candidates(self) -> Iterator[ResearchMetadata]:

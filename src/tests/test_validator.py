@@ -12,10 +12,18 @@ from unittest.mock import patch
 from physicsbench.cli.main import main
 from physicsbench.core import TaskPath
 from physicsbench.validator import BaseValidator, ValidationEvidence
+from physicsbench.validator._agent import _structured_result
 from physicsbench.validator._grading import compare_scores, score_record
+from physicsbench.validator._prompts import EXTRACT_SCHEMA
 
 
 class ValidationTests(unittest.TestCase):
+    def test_recovers_one_structured_gateway_response_with_surrounding_text(self):
+        message = 'Extraction complete.\n\n{"markdown":"Evidence"}\nThanks.'
+        self.assertEqual(_structured_result(message, EXTRACT_SCHEMA), {"markdown": "Evidence"})
+        with self.assertRaisesRegex(ValueError, "one complete JSON object"):
+            _structured_result(message + '\n{"markdown":"Different evidence"}', EXTRACT_SCHEMA)
+
     def test_collects_parallel_scopes_and_preserves_grading_failures(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -23,6 +31,7 @@ class ValidationTests(unittest.TestCase):
             task.scaffold()
             for path in task.required:
                 (task / path).write_text("fixture\n", encoding="utf-8")
+            (task / "grading/rubric.json").write_text('{"criteria": []}', encoding="utf-8")
             output = root / "evidence"
             validator = BaseValidator(**vars(BaseValidator.get_parser().parse_args(["-o", str(output)])))
             parallel = Barrier(2)

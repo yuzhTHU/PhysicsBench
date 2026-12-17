@@ -9,7 +9,7 @@ DEFAULT_BASE = "https://openrouter.ai/api/v1"
 
 
 class Provider:
-    def __init__(self, model, base, key_env):
+    def __init__(self, model, base, key_env, *, opener=None):
         self.model = model
         self.base = base.rstrip("/")
         url = urlsplit(base)
@@ -22,6 +22,7 @@ class Provider:
         self.key = os.environ.get(key_env, "") if key_env else ""
         if key_env and not self.key:
             raise ValueError(f"Missing credential in {key_env}; for local keyless inference pass --key-env ''")
+        self._opener = opener
 
     def request(self, endpoint, data, timeout=120):
         data = dict(data, model=self.model)
@@ -33,7 +34,7 @@ class Provider:
             if self.key:
                 hdr["x-api-key"] = self.key
         req = Request(f"{self.base}/{endpoint}", data=json.dumps(data).encode(), headers=hdr)
-        return urlopen(req, timeout=timeout)
+        return (self._opener or urlopen)(req, timeout=timeout)
 
     def _completion_text(self, request, timeout) -> str:
         try:
