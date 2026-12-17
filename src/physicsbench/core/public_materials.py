@@ -4,6 +4,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 INPUT_LIMIT = 100_000_000
+PUBLIC_ASSET_TYPES = {".csv", ".tsv", ".txt", ".dat", ".json", ".zip", ".gz", ".fits", ".fit", ".xlsx",
+                      ".h5", ".hdf5", ".npy", ".npz", ".tif", ".tiff", ".png", ".jpg", ".jpeg", ".parquet",
+                      ".mp4"}
 PRIVATE = re.compile(r"(?<![A-Za-z0-9_.-])(?:sources?|solutions?|grading|src)[/\\]", re.I)
 EXTERNAL = re.compile(r"(?:https?|ftp|file)://|(?:^|\s)www\.", re.I)
 PAPER_ID = re.compile(r"\barxiv\s*:\s*(?:\d{4}\.\d{4,5}|[a-z.-]+/\d{7})|\bdoi\s*:\s*10\.\d{4,9}/", re.I)
@@ -22,10 +25,14 @@ LINKS = re.compile(
     r"""|(?:href|src)\s*=\s*["']([^"']+)["']""", re.M | re.I)
 BARE_INPUT = re.compile(
     r"""(?<![A-Za-z0-9_.-])((?:[A-Za-z0-9_.-]*/)+[A-Za-z0-9_.-]+\."""
-    r"""(?:csv|tsv|npy|npz|h5|hdf5|fits|pdf|png|svg|md|txt|json|yaml|toml|py|lean))\b""", re.I)
+    r"""(?:csv|tsv|npy|npz|h5|hdf5|fits|pdf|png|svg|md|txt|json|yaml|toml|py|lean)(?:\.gz)?)\b""", re.I)
 NAMED_INPUT = re.compile(
     r"""(?:读取|读入|载入|参见|见文件|使用文件|\b(?:read|load|open|consult)\s+(?:the\s+)?(?:file\s+)?)"""
-    r"""\s*[‘“"'`]?([\w./-]+\.(?:csv|tsv|npy|npz|h5|hdf5|fits|pdf|png|svg|md|txt|json|yaml|toml|py|lean))""", re.I)
+    r"""\s*[‘“"'`]?([\w./-]+\.(?:csv|tsv|npy|npz|h5|hdf5|fits|pdf|png|svg|md|txt|json|yaml|toml|py|lean)(?:\.gz)?)""", re.I)
+MATH = re.compile(
+    r"(?<!\\)(?:\$\$(?:\\.|(?!\$\$)[\s\S])+\$\$|(?<!\$)\$(?!\$)(?:\\.|[^$\n\\])+\$(?!\$)"
+    r"|\\\((?:\\(?!\)).|[^\\\n])+\\\)|\\\[(?:\\(?!\]).|[^\\]|\n)+\\\])"
+)
 
 
 def check_input_size(files) -> None:
@@ -45,7 +52,10 @@ def check_public_materials(problem: Path) -> None:
         for pattern in (PRIVATE, EXTERNAL, PAPER_ID, HOST_PATH, LOOKUP):
             if match := pattern.search(text):
                 raise ValueError(f"{path.relative_to(root)} refers outside the solver materials: {match.group()}")
-        targets = [next(group for group in m.groups() if group is not None) for m in LINKS.finditer(text)]
+        # Markdown's link syntax overlaps with bracketed factors followed by parentheses.
+        math = [m.span() for m in MATH.finditer(text)]
+        targets = [next(group for group in m.groups() if group is not None) for m in LINKS.finditer(text)
+                   if m.group(5) is not None or not any(start <= m.start() < end for start, end in math)]
         for m in BARE_INPUT.finditer(text):
             name = m.group(1)
             before = text[text.rfind("\n", 0, m.start()) + 1:m.start()]

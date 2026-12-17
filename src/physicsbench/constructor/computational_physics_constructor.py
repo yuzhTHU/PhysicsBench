@@ -1,30 +1,32 @@
-"""Build an independently replayable physics simulation task."""
-import argparse
+"""Build computational rediscovery tasks with independent simulation replay."""
 
-from ..core.research import ResearchMetadata
-from ..core.task_path import TaskPath
-from .base_constructor import BaseConstructor, Rejection, install_grader, report_rejection
-from .numeric import FORMAT
-
-GUIDE = """
-Choose a primary simulation result whose complete physical regime and supporting evidence fit the offline budget.
-Specify equations, initial/boundary conditions, units, parameter grid and random seeds when applicable. Require
-simulation observables with a convergence or limiting-case check. Preserve the grid, sample size and resolution
-necessary to support the claim. Put any public model inputs under problem/inputs. Write a deterministic implementation
-as solution/simulate.py. It must generate the frozen observables by simulation, not hardcode them or load a private
-reference. In the answer document resolution, convergence, numerical tolerances and connection to the original result.
-"""
+from .numeric import NumericRediscoveryConstructor
+from .research_graph import ComputationalResearchGraph
 
 
-class ComputationalPhysicsConstructor(BaseConstructor):
-    @classmethod
-    def get_parser(cls) -> argparse.ArgumentParser:
-        return super().get_parser()
-
-    @report_rejection
-    def construct(self, research: ResearchMetadata) -> TaskPath | Rejection:
-        with self.draft(research, "computational_physics", "problem/inputs", "solution/reference",
-                        required_files=("solution/simulate.py", "solution/reference/results.json")) as (task, destination):
-            install_grader(task, "numeric_grade.py")
-            self.author(task, GUIDE + FORMAT, "Construct the simulation and run it to generate the reference result.")
-        return destination
+class ComputationalPhysicsConstructor(NumericRediscoveryConstructor):
+    discipline = "computational_physics"
+    graph_type = ComputationalResearchGraph
+    judgment_kind = "numerical_judgment"
+    reference_program = "simulate.py"
+    material_dir = "problem/inputs"
+    research_guide = """
+    Identify the full simulated physical regime and the original computational finding. Record as numerical_judgment
+    a discretization, estimator, simulation algorithm, instability test or closure the investigator must choose.
+    Take microscopic dynamics, physical geometry, forcing and initial/boundary conditions from the source, with units.
+    Do not treat the resulting fitted equations, trajectories or phase boundaries as pre-research conditions.
+    """
+    public_guide = """
+    Release the physical model inputs that actually defined the research conditions, including units, initial/boundary
+    conditions, forcing and needed parameter ranges. Specify the quantitative observables, reproducible units and array
+    ordering. Keep the mechanism, numerical approach, optimal parameter and predicted curve open. Require appropriate
+    resolution or convergence evidence without imposing the paper's algorithm if another method supports the result.
+    Keep the full required physical regime and problem size. If essential original simulation inputs are unavailable
+    or a faithful replay is impractical offline, identify the concrete obstacle during derivation.
+    """
+    derivation_guide = """
+    Specify equations and discretization, stability/convergence checks, seeds when applicable, tolerance rationale,
+    limiting behavior and the full regime. Provide a complete replayable numerical method and estimates of resource
+    use. If offline reproduction needs unavailable data or an unaffordable domain/resolution, report the exact issue.
+    Do not synthesize a simpler case or approximate published values by copying figures.
+    """

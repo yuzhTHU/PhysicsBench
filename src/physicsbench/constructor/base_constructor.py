@@ -16,11 +16,13 @@ from functools import wraps
 from pathlib import Path
 from typing import Literal, TypedDict
 
+from ..api.gateways import PROVIDER_HELP, GatewayRoute, agent_environment
 from ..collector.utils import positive_int
 from ..core.research import ResearchMetadata
 from ..core.task_path import TaskPath
+from ..relay import codex_gateway
 from ..store import sha
-from .sources import materialize
+from .sources import materialize, stage_local_materials
 
 
 class Rejection(TypedDict):
@@ -43,14 +45,17 @@ def report_rejection(construct):
 
 
 class BaseConstructor(ABC):
-    def __init__(self, *, output: Path = Path("benchmark/tasks"), model: str = "gpt-6.2-sol",
+    def __init__(self, *, output: Path = Path("benchmark/tasks"), model: str | None = None,
+                 provider: str | None = None,
                  reasoning_effort: str = "max", timeout: int = 2400, prompt: str = "",
-                 include_data: bool = False, supplements: bool = False):
+                 include_data: bool = False, supplements: bool = False, local_materials: Path | None = None):
         if timeout <= 0:
-            raise ValueError("Codex timeout must be positive")
+            raise ValueError("Authoring timeout must be positive")
         self.output = Path(output).resolve()
-        self.model, self.reasoning_effort, self.timeout = model, reasoning_effort, timeout
+        self.provider, self.model = provider, model
+        self.reasoning_effort, self.timeout = reasoning_effort, timeout
         self.prompt, self.include_data, self.supplements = prompt, include_data, supplements
+        self.local_materials = Path(local_materials).resolve() if local_materials is not None else None
 
     @classmethod
     @abstractmethod
@@ -59,12 +64,14 @@ class BaseConstructor(ABC):
         parser.add_argument("-i", "--input", type=Path, help="Metadata JSON file (default: JSON Lines from stdin)")
         parser.add_argument("-o", "--output", type=Path, default=Path("benchmark/tasks"), help="Parent for the resulting task directories")
         parser.add_argument("--no-print-path", action="store_true", help="Suppress task paths on stdout")
-        parser.add_argument("--model", default="gpt-6.2-sol")
+        parser.add_argument("--provider", help=PROVIDER_HELP)
+        parser.add_argument("--model", help="Override the gateway's default model")
         parser.add_argument("--reasoning-effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"), default="max")
-        parser.add_argument("--timeout", type=positive_int, default=2400, help="Seconds for the Codex authoring call (default: 2400)")
+        parser.add_argument("--timeout", type=positive_int, default=2400, help="Seconds per authoring call (default: 2400)")
         parser.add_argument("--prompt", default="", help="Additional authoring directions")
         parser.add_argument("--include-data", action=argparse.BooleanOptionalAction, default=False, help="Download linked source data within a total budget of 100 MB")
         parser.add_argument("--supplements", action="store_true", help="Include linked supplementary PDFs")
+        parser.add_argument("--local-materials", type=Path, help="Directory containing the paper's local supplements or datasets")
         return parser
 
     @abstractmethod
@@ -73,7 +80,8 @@ class BaseConstructor(ABC):
 
     @contextmanager
     def draft(self, research: ResearchMetadata, discipline: str, *extra_dirs: str,
-              required_files: tuple[str, ...] = ()) -> Iterator[tuple[TaskPath, TaskPath]]:
+              required_files: tuple[str, ...] = (),
+              source_artifacts: tuple[str, ...] = ()) -> Iterator[tuple[TaskPath, TaskPath]]:
         self.output.mkdir(parents=True, exist_ok=True)
         slug = re.sub(r"[^a-z0-9]+", "-", research.id.lower()).strip("-")[:64] or "research"
         identity = hashlib.sha256(research.id.encode()).hexdigest()[:8]
@@ -85,6 +93,8 @@ class BaseConstructor(ABC):
             task = TaskPath(tmp) / "task"
             task.scaffold(*extra_dirs)
             materialize(research, task / "sources", supplements=self.supplements, data=self.include_data)
+            if self.local_materials is not None:
+                stage_local_materials(self.local_materials, task / "sources")
 
             def source_hashes():
                 return {p.relative_to(task): sha(p) for p in (task / "sources").rglob("*") if p.is_file()}
@@ -92,7 +102,9 @@ class BaseConstructor(ABC):
             originals = source_hashes()
             yield task, dest
             task.check_layout(*required_files)
-            if originals != source_hashes():
+            additions = {Path("sources") / name for name in source_artifacts}
+            if originals != {path: digest for path, digest in source_hashes().items()
+                             if path in originals or path not in additions}:
                 raise ValueError("Author modified the source materials")
             fd = os.open(self.output, os.O_DIRECTORY)
             try:
@@ -105,20 +117,23 @@ class BaseConstructor(ABC):
 
     def _run_agent(self, task, instructions, message, *, env=None):
         statuses = ["ready", "unsuitable", "error"]
+        route = GatewayRoute(self.provider, self.model)
         command = ["codex", "-a", "never", "exec", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
                    "--sandbox", "workspace-write",
                    "--disable", "apps", "--disable", "browser_use", "--color", "never",
-                   "-C", str(task), "-m", self.model, "-c", "model_reasoning_effort=" + json.dumps(self.reasoning_effort),
+                   "-C", str(task), "-m", route.model, "-c", "model_reasoning_effort=" + json.dumps(self.reasoning_effort),
+                   "-c", 'web_search="disabled"',
                    "-c", "developer_instructions=" + json.dumps(instructions, ensure_ascii=False)]
-        with tempfile.TemporaryDirectory(prefix="physicsbench-codex-") as runtime, tempfile.TemporaryFile() as log:
+        with (tempfile.TemporaryDirectory(prefix="physicsbench-codex-") as runtime,
+              tempfile.TemporaryFile() as log, codex_gateway(route) as (gateway_args, gateway_env)):
             schema, decision = Path(runtime) / "schema.json", Path(runtime) / "decision.json"
             schema.write_text(json.dumps({
                 "type": "object", "additionalProperties": False, "required": ["status", "msg"],
                 "properties": {"status": {"type": "string", "enum": statuses}, "msg": {"type": "string"}}
             }))
-            command.extend(["--output-schema", str(schema), "--output-last-message", str(decision), "-"])
+            command.extend([*gateway_args, "--output-schema", str(schema), "--output-last-message", str(decision), "-"])
             with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT, cwd=task,
-                                  env={**os.environ, **(env or {}), "TMPDIR": runtime},
+                                  env={**agent_environment(env), **gateway_env, "TMPDIR": runtime},
                                   start_new_session=True) as process:
                 try:
                     process.communicate(message.encode(), timeout=self.timeout)
