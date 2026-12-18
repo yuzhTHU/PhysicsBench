@@ -1,31 +1,34 @@
-"""Orchestrate isolated construction stages around an immutable public contract."""
+"""Shared isolated authoring stages and review-revision helpers for task constructors."""
 
 import json
 import subprocess
 from pathlib import Path
-from shutil import copyfile, copytree
+from shutil import copyfile, copytree, rmtree
 from tempfile import TemporaryDirectory
 from time import monotonic
 
 from ..api.gateways import GatewayRoute
 from ..core.codex_usage import read_codex_usage
-from ..core.research import ResearchMetadata
 from ..core.task_path import TaskPath
 from ..runner import invoke
 from ..store import read_json, sha, write_file, write_json
 from ..tasks import files_in
 from . import _rediscovery_prompts as prompts
+from ._review import (CHECKS_FILE, ValidationEvidence, read_rebuttals, read_stage_checks,
+                      record_stage_checks)
 from .author_checks import CHECK_COMMAND, CHECKED_ARTIFACTS, package_author_check
-from .base_constructor import BaseConstructor, Rejection, UnsuitableResearch, install_grader, report_rejection
-from .construction_plan import (CASES, DERIVATION, PUBLIC, RESEARCH, REQUIREMENTS, RUBRIC,
-                                check_answer, check_cases, check_rubric, read_derivation, read_public, read_research,
-                                render_public)
+from .base_constructor import BaseConstructor, TaskRejection, UnsuitableResearch, install_grader
+from .construction_plan import (CASES, DERIVATION, PUBLIC, REQUIREMENTS, RESEARCH, RUBRIC,
+                                check_answer, check_cases, check_rubric, read_derivation,
+                                read_public, read_research, render_public)
 from .research_graph import ResearchGraph
 
 
-def _copy(source: Path, target: Path) -> None:
+def _copy(source: Path, target: Path, *, clean_dir: bool = False) -> None:
     if source.is_dir():
         files_in(source)
+        if clean_dir and target.exists():
+            rmtree(target)
         copytree(source, target, dirs_exist_ok=True)
     else:
         if not source.is_file() or source.is_symlink():
@@ -35,7 +38,10 @@ def _copy(source: Path, target: Path) -> None:
 
 
 def _index_pdf_pages(sources: Path) -> None:
-    for pdf in (sources / "reference.pdf", *sorted((sources / "supplements").rglob("*.pdf"))):
+    supplements = sorted((sources / "supplements").rglob("*.pdf")) if (sources / "supplements").is_dir() else []
+    for pdf in (sources / "reference.pdf", *supplements):
+        if not pdf.is_file():
+            continue
         try:
             result = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True, capture_output=True,
                                     encoding="utf-8", errors="replace", timeout=30)
@@ -62,8 +68,30 @@ def _failure(logs: Path) -> str:
     return (logs / "stderr.log").read_text(encoding="utf-8", errors="replace")[-800:].strip()
 
 
+def _existing_drafts(task: TaskPath, paths: tuple[str, ...]) -> dict[str, str]:
+    drafts: dict[str, str] = {}
+    for relative in paths:
+        artifact = task / relative
+        if artifact.is_file() and not artifact.is_symlink() and 0 < artifact.stat().st_size <= 1_000_000:
+            drafts[relative] = artifact.read_text(encoding="utf-8", errors="replace")
+    return drafts
+
+
+def _revision_feedback(stage_label: str, evidence: list[ValidationEvidence],
+                       reason: str, rebuttal: str = "") -> str:
+    findings = [finding for item in evidence for finding in item.findings]
+    payload = {"decision_reason": reason, "findings": findings}
+    if rebuttal:
+        payload["overruled_rejection_note"] = rebuttal
+    return (
+        f"\nRevise the {stage_label} artifacts to resolve all issues identified during verification. "
+        "Inspect previous_attempt/ when present and write the updated artifacts to the requested output paths:\n"
+        + json.dumps(payload, ensure_ascii=False, indent=2)
+    )
+
+
 class StagedConstructor(BaseConstructor):
-    """Share isolation and public-contract handling across discipline-specific constructors."""
+    """Share isolated stage execution and contract validation across constructors."""
 
     discipline: str
     graph_type: type[ResearchGraph]
@@ -80,9 +108,28 @@ class StagedConstructor(BaseConstructor):
     rubric_guide = 'Set method to "scientific_rediscovery".'
     extra_files: tuple[str, ...] = ()
 
-    @classmethod
-    def get_parser(cls):
-        return super().get_parser()
+    @property
+    def required_files(self) -> tuple[str, ...]:
+        return (RESEARCH, PUBLIC, REQUIREMENTS, DERIVATION, CASES,
+                "construct/activity.json", CHECKS_FILE, *self.extra_files)
+
+    def _route(self) -> GatewayRoute:
+        return GatewayRoute(self.provider, self.model)
+
+    def _append_activity(self, task: TaskPath, route: GatewayRoute, entry: dict) -> None:
+        path = task / "construct/activity.json"
+        if path.is_file() and path.stat().st_size > 0:
+            existing = read_json(path)
+            stages = list(existing.get("stages", []))
+        else:
+            stages = []
+        stages.append(entry)
+        write_json(path, {
+            "provider": route.provider,
+            "model": route.model,
+            "reasoning_effort": self.reasoning_effort,
+            "stages": stages,
+        })
 
     def _read_research(self, work: Path) -> ResearchGraph:
         graph = read_research(work, self.graph_type)
@@ -90,9 +137,15 @@ class StagedConstructor(BaseConstructor):
             raise UnsuitableResearch(f"{graph['reason']} ({graph['source_locator']})")
         return graph
 
-    def _stage(self, task, route, activity, name, prompt, *, inputs, outputs, check,
-               directions=""):
-        """Run a new Codex agent with precisely the inputs needed for this stage."""
+    def _load_graph(self, task: TaskPath) -> ResearchGraph:
+        return self._read_research(task)
+
+    def _stage(self, task: TaskPath, route: GatewayRoute | None, activity: list | None,
+               name: str, prompt: str, *, inputs: tuple[str, ...], outputs: tuple[str, ...],
+               check, directions: str = "", seed_drafts: dict[str, str] | None = None):
+        """Run a fresh Codex agent with strictly the staged inputs needed for this stage."""
+        if route is None:
+            route = self._route()
         prompt = prompts.COMMON + "\n" + prompt + directions
         prompt += (f"\nAfter writing {CHECKED_ARTIFACTS[name]}, run `cd /work && {CHECK_COMMAND}`. "
                    "It reports artifact-contract errors as JSON. Fix any it reports and recheck before finishing. "
@@ -103,7 +156,7 @@ class StagedConstructor(BaseConstructor):
         if self.prompt:
             prompt += "\nAdditional authoring directions, where compatible with this stage:\n" + self.prompt
         feedback = ""
-        prior_drafts = {}
+        prior_drafts = dict(seed_drafts or {})
         for attempt in (1, 2):
             with TemporaryDirectory(prefix="pb-author-") as directory:
                 logs = Path(directory)
@@ -134,11 +187,14 @@ class StagedConstructor(BaseConstructor):
                                 author_check=checker, readonly=inputs)
                 entry = dict(stage=name, attempt=attempt, seconds=round(monotonic() - started, 2), **result,
                              token_usage=read_codex_usage(logs / "stdout.log"))
-                activity.append(entry)
+                if activity is not None:
+                    activity.append(entry)
                 if result["status"] != "finished":
                     detail = result.get("error") or _failure(logs)
                     summary = f"Codex authoring {name} failed ({result['status']}, {entry['seconds']} s)"
                     raise RuntimeError(f"{summary}: {detail}" if detail else summary)
+                if (task / "construct").is_dir():
+                    self._append_activity(task, route, entry)
                 try:
                     actual = set(files_in(work))
                     if any(not p.is_file() or sha(p) != digest for p, digest in provided.items()):
@@ -147,10 +203,15 @@ class StagedConstructor(BaseConstructor):
                         raise ValueError("Files were added to a staged input directory; inputs are read-only")
                     value = check(work)
                     for item in outputs:
-                        _copy(work / item, task / item)
+                        _copy(work / item, task / item, clean_dir=True)
                     return value
                 except (OSError, ValueError) as error:
                     entry["format_feedback"] = str(error)
+                    if (task / "construct").is_dir():
+                        # Update stored activity entry with format_feedback
+                        doc = read_json(task / "construct/activity.json")
+                        doc["stages"][-1] = entry
+                        write_json(task / "construct/activity.json", doc)
                     if attempt == 2:
                         raise ValueError(f"Construction stage {name}: {error}") from error
                     feedback = "\nPrevious attempt did not match the artifact contract. Fix this: " + str(error)
@@ -173,55 +234,175 @@ class StagedConstructor(BaseConstructor):
     def _rubric(self, work: Path, plan: dict) -> None:
         check_rubric(work, plan, self.method)
 
-    @report_rejection
-    def construct(self, research: ResearchMetadata) -> TaskPath | Rejection:
-        route = GatewayRoute(self.provider, self.model)
-        activity = []
-        required = (RESEARCH, PUBLIC, REQUIREMENTS, DERIVATION, CASES, "construct/activity.json", *self.extra_files)
-        with self.draft(research, self.discipline, "construct", required_files=required) as (task, destination):
-            graph = self._stage(task, route, activity, "research", prompts.RESEARCH + self.research_guide,
-                                inputs=("sources",), outputs=(RESEARCH,), check=self._read_research)
-            write_json(task / RESEARCH, graph.to_dict())
-            issues = []
-            for _ in range(2):
-                feedback = ""
-                if issues:
-                    feedback = ("\nThe previous derivation found specific public-contract defects. Recheck the cited "
-                                "source and correct all defects in the affected public fields:\n"
-                                + json.dumps(issues, ensure_ascii=False))
-                public_prompt = prompts.PUBLIC + (prompts.MEASURED_PUBLIC if self.measured else "") + self.public_guide
-                plan = self._stage(
-                    task, route, activity, "public", public_prompt,
-                    inputs=(RESEARCH, "sources"), outputs=(PUBLIC,), directions=feedback,
-                    check=lambda work: self._public(work, graph, task / "sources"),
-                )
-                write_json(task / PUBLIC, plan)
-                render_public(task, plan, self.material_dir, self.numeric)
-                issues = self._stage(
-                    task, route, activity, "derivation", prompts.DERIVATION + self.derivation_guide,
-                    inputs=("problem", PUBLIC, RESEARCH, "sources"), outputs=(DERIVATION,),
-                    check=lambda work: read_derivation(work, graph, plan, self.judgment_kind),
-                )
-                if not issues:
-                    break
-                activity[-1]["public_issues"] = issues
-            if issues:
-                details = "；".join(f"{item['public_id']} {item['source_locator']} {item['problem']}" for item in issues)
-                raise ValueError(f"Unresolved public-contract defects: {details}")
+    def _author_dag(self, task: TaskPath) -> ResearchGraph:
+        rebuttals = read_rebuttals(task, "build_dag")
+        directions = ""
+        if rebuttals:
+            latest = rebuttals[-1]
+            directions = (
+                "\nA previous rejection of this paper was overruled by the audit reviewer. "
+                f"Previous rejection: {latest['rejection']}\n"
+                f"Audit reviewer rebuttal: {latest['rebuttal']}\n"
+                "Construct the complete in-scope research dependency DAG in construct/research.json."
+            )
+        route = self._route()
+        graph = self._stage(task, route, None, "research", prompts.RESEARCH + self.research_guide,
+                            inputs=("sources",), outputs=(RESEARCH,), directions=directions,
+                            check=self._read_research)
+        write_json(task / RESEARCH, graph.to_dict())
+        return graph
 
-            self._stage(task, route, activity, "answer", prompts.ANSWER + self.answer_guide,
-                        inputs=("problem", DERIVATION), outputs=("solution",), check=lambda work: self._answer(work, plan))
-            self._stage(task, route, activity, "cases", prompts.CASES, inputs=("problem", "solution"),
-                        outputs=(CASES,), check=lambda work: check_cases(work, plan))
-            self._stage(task, route, activity, "rubric", prompts.RUBRIC + self.rubric_guide,
-                        inputs=("problem", "solution", CASES), outputs=(RUBRIC,),
-                        check=lambda work: self._rubric(work, plan))
-            requirements = {row["id"]: row for row in read_json(task / REQUIREMENTS)}
-            rubric = read_json(task / RUBRIC)
-            for criterion in rubric["criteria"]:
-                criterion["deliverable"] = requirements[criterion["id"]]
-            write_json(task / RUBRIC, rubric)
-            install_grader(task, self.grader)
-            write_json(task / "construct/activity.json", {"provider": route.provider, "model": route.model,
-                                                          "reasoning_effort": self.reasoning_effort, "stages": activity})
-        return destination
+    def _author_problem(self, task: TaskPath, *, directions: str = "",
+                        seed_drafts: dict[str, str] | None = None) -> dict:
+        route = self._route()
+        graph = self._load_graph(task)
+        public_prompt = prompts.PUBLIC + (prompts.MEASURED_PUBLIC if self.measured else "") + self.public_guide
+        plan = self._stage(
+            task, route, None, "public", public_prompt,
+            inputs=(RESEARCH, "sources"), outputs=(PUBLIC,),
+            directions=directions, seed_drafts=seed_drafts,
+            check=lambda work: self._public(work, graph, task / "sources"),
+        )
+        write_json(task / PUBLIC, plan)
+        render_public(task, plan, self.material_dir, self.numeric)
+        return plan
+
+    def _author_solution(self, task: TaskPath, *, directions: str = "",
+                         seed_drafts: dict[str, str] | None = None) -> None:
+        route = self._route()
+        graph = self._load_graph(task)
+        plan = read_json(task / PUBLIC)
+        outcome = self._stage(
+            task, route, None, "derivation", prompts.DERIVATION + self.derivation_guide,
+            inputs=("problem", PUBLIC, RESEARCH, "sources"), outputs=(DERIVATION,),
+            directions=directions,
+            seed_drafts={k: v for k, v in (seed_drafts or {}).items() if k == DERIVATION},
+            check=lambda work: read_derivation(work, graph, plan, self.judgment_kind),
+        )
+        if isinstance(outcome, dict) and "unsuitable" in outcome:
+            raise TaskRejection(f"{outcome['reason']} ({outcome['source_locator']})")
+        if isinstance(outcome, list) and outcome:
+            details = "；".join(
+                f"{item['public_id']} ({item['source_locator']}): {item['problem']}" for item in outcome
+            )
+            raise TaskRejection(f"求解路径缺少必要证据或公开输入存在阻碍性缺陷：{details}")
+
+        self._stage(
+            task, route, None, "answer", prompts.ANSWER + self.answer_guide,
+            inputs=("problem", DERIVATION), outputs=("solution",),
+            directions=directions,
+            seed_drafts={k: v for k, v in (seed_drafts or {}).items() if k != DERIVATION},
+            check=lambda work: self._answer(work, plan),
+        )
+
+    def _author_grading(self, task: TaskPath, *, directions: str = "",
+                        seed_drafts: dict[str, str] | None = None) -> None:
+        route = self._route()
+        plan = read_json(task / PUBLIC)
+        self._stage(
+            task, route, None, "cases", prompts.CASES,
+            inputs=("problem", "solution"), outputs=(CASES,),
+            directions=directions,
+            seed_drafts={k: v for k, v in (seed_drafts or {}).items() if k == CASES},
+            check=lambda work: check_cases(work, plan),
+        )
+        self._stage(
+            task, route, None, "rubric", prompts.RUBRIC + self.rubric_guide,
+            inputs=("problem", "solution", CASES), outputs=(RUBRIC,),
+            directions=directions,
+            seed_drafts={k: v for k, v in (seed_drafts or {}).items() if k == RUBRIC},
+            check=lambda work: self._rubric(work, plan),
+        )
+        requirements = {row["id"]: row for row in read_json(task / REQUIREMENTS)}
+        rubric = read_json(task / RUBRIC)
+        for criterion in rubric["criteria"]:
+            criterion["deliverable"] = requirements[criterion["id"]]
+        write_json(task / RUBRIC, rubric)
+        install_grader(task, self.grader)
+
+    def _load_saved_evidence(self, task: TaskPath, stage_key: str) -> list[ValidationEvidence]:
+        saved = read_stage_checks(task).get(stage_key, {})
+        items = []
+        for row in saved.get("initial_checks", ()):
+            rel = row["evidence_dir"]
+            items.append(ValidationEvidence(row["scope"], list(row["findings"]), task / rel))
+        return items
+
+    def _verify_and_optionally_revise(
+        self,
+        task: TaskPath,
+        *,
+        stage_key: str,
+        step_name: str,
+        val_root: Path,
+        task_artifacts: tuple[str, ...],
+        draft_paths: tuple[str, ...],
+        author_fn,
+        check_fn,
+    ) -> TaskPath:
+        prior = read_stage_checks(task).get(stage_key)
+        rebuttals = read_rebuttals(task, step_name)
+        if isinstance(prior, dict) and prior.get("decision") == "DISCARD" and rebuttals:
+            initial_evidence = self._load_saved_evidence(task, stage_key)
+            latest_rebuttal = rebuttals[-1]["rebuttal"]
+            reason = prior.get("decision_reason", "")
+            feedback = _revision_feedback(stage_key, initial_evidence, reason, latest_rebuttal)
+            author_fn(directions=feedback, seed_drafts=_existing_drafts(task, draft_paths))
+            post_evidence = check_fn(val_root / "attempt_2")
+            record_stage_checks(
+                task, stage_key,
+                initial_evidence=initial_evidence,
+                decision="OVERRULED_DISCARD",
+                decision_reason=f"{reason}（审核驳回放弃决定：{latest_rebuttal}）",
+                revised=True,
+                post_revision_evidence=post_evidence,
+            )
+            return task
+
+        extra_directions = ""
+        if rebuttals:
+            latest = rebuttals[-1]
+            extra_directions = (
+                "\nA previous rejection in this stage was overruled by the audit reviewer. "
+                f"Previous rejection: {latest['rejection']}\n"
+                f"Audit reviewer rebuttal: {latest['rebuttal']}\n"
+                "Proceed to complete the stage artifacts accurately from the available materials."
+            )
+        author_fn(directions=extra_directions)
+        attempt_1 = val_root / "attempt_1"
+        initial_evidence = check_fn(attempt_1)
+        verdict = self.reviewer.decide_stage(
+            task, step_name, initial_evidence, attempt_1, task_artifacts=task_artifacts,
+        )
+        decision, reason = verdict["decision"], verdict["reason"]
+        if decision == "DISCARD":
+            record_stage_checks(
+                task, stage_key,
+                initial_evidence=initial_evidence,
+                decision="DISCARD",
+                decision_reason=reason,
+                revised=False,
+            )
+            raise TaskRejection(reason)
+        if decision == "REVISE":
+            feedback = _revision_feedback(stage_key, initial_evidence, reason)
+            author_fn(directions=feedback, seed_drafts=_existing_drafts(task, draft_paths))
+            post_evidence = check_fn(val_root / "attempt_2")
+            record_stage_checks(
+                task, stage_key,
+                initial_evidence=initial_evidence,
+                decision="REVISE",
+                decision_reason=reason,
+                revised=True,
+                post_revision_evidence=post_evidence,
+            )
+            return task
+
+        record_stage_checks(
+            task, stage_key,
+            initial_evidence=initial_evidence,
+            decision="ACCEPT",
+            decision_reason=reason,
+            revised=False,
+        )
+        return task

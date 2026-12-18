@@ -9,12 +9,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 from physicsbench.cli.main import main
-from physicsbench.constructor import TheoreticalPhysicsConstructor
+from physicsbench.constructor import TaskRejection, TheoreticalPhysicsConstructor
 from physicsbench.core import ResearchMetadata, TaskPath
 from physicsbench.grade import BaseGrader
 from physicsbench.run import CodexRunner
 from physicsbench.store import write_json
-from physicsbench.validator import BaseValidator
 
 
 class PipelineStreamTests(unittest.TestCase):
@@ -27,7 +26,7 @@ class PipelineStreamTests(unittest.TestCase):
             for number in range(3)
         ]
         self.metadata_lines = io.StringIO("\n".join(map(json.dumps, metadata)))
-        self.rejection = {"ok": False, "msg": "无法转成理论题"}
+        self.rejection = TaskRejection("无法转成理论题")
 
     def construct_paths(self):
         with (
@@ -38,28 +37,14 @@ class PipelineStreamTests(unittest.TestCase):
             redirect_stderr(io.StringIO()) as stderr,
         ):
             self.assertEqual(main(["construct", "theoretical_physics"]), 0)
-        self.assertEqual(json.loads(stderr.getvalue()), self.rejection)
+        self.assertEqual(json.loads(stderr.getvalue()), {"ok": False, "msg": "无法转成理论题"})
         self.assertEqual(stdout.getvalue().splitlines(), list(map(str, self.tasks)))
         return stdout.getvalue().splitlines(keepends=True)
 
-    def test_construct_to_validate_writes_each_decision_before_reading_the_next_path(self):
-        lines = self.construct_paths()
-        stdout = io.StringIO()
-
-        def paths():
-            yield lines[0]
-            self.assertEqual(json.loads(stdout.getvalue())["reason"], self.tasks[0].name)
-            yield "\n"
-            yield lines[1]
-
-        def validate(_, task):
-            return {"decision": "ACCEPT", "reason": task.name, "run_dir": self.root / task.name}
-
-        with (patch.object(BaseValidator, "validate", autospec=True, side_effect=validate),
-              patch("sys.stdin", paths()), redirect_stdout(stdout)):
-            self.assertEqual(main(["validate"]), 0)
-        self.assertEqual([json.loads(line)["reason"] for line in stdout.getvalue().splitlines()],
-                         [task.name for task in self.tasks])
+    def test_validate_subcommand_is_removed(self):
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as ctx:
+            main(["validate"])
+        self.assertNotEqual(ctx.exception.code, 0)
 
     def test_construct_to_run_to_grade_emits_one_run_and_score_array_per_task(self):
         lines = self.construct_paths()
@@ -103,7 +88,7 @@ class PipelineStreamTests(unittest.TestCase):
     def test_empty_pipe_leaves_existing_outputs_intact(self):
         output = self.root / "existing.jsonl"
         output.write_text("previous output", encoding="utf-8")
-        for command in (["validate", "-o", str(output)], ["run", "codex"], ["grade", "-o", str(output)]):
+        for command in (["run", "codex"], ["grade", "-o", str(output)]):
             with (patch("sys.stdin", io.StringIO("\n")),
                   redirect_stdout(io.StringIO()) as stdout, redirect_stderr(io.StringIO()) as stderr):
                 self.assertEqual(main(command), 0)

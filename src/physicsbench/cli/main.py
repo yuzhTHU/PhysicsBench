@@ -6,7 +6,7 @@ import sys
 from collections.abc import Sequence
 from xml.etree.ElementTree import ParseError
 
-from . import analysis, collect, construct, grade, run, validate
+from . import analysis, collect, construct, grade, run
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -14,7 +14,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     collect.register(commands)
     construct.register(commands)
-    validate.register(commands)
     run.register(commands)
     grade.register(commands)
     analysis.register(commands)
@@ -26,8 +25,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             collect.run(source, output, options)
         elif command == "construct":
             construct.run(**options)
-        elif command == "validate":
-            validate.run(**options)
         elif command == "run":
             run.run(**options)
         elif command == "grade":

@@ -247,4 +247,5 @@ def model_metadata(row: dict, *, source: str, fallback_id: str | None = None) ->
         url=url, pdf_url=pdf, version=version,
         supplementary_urls=tuple(web_url(v) for v in row.get("supplementary_urls", []) if v),
         data_urls=tuple(web_url(v) for v in row.get("data_urls", []) if v),
+        code_urls=tuple(web_url(v) for v in row.get("code_urls", []) if v),
     )

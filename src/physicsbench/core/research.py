@@ -47,6 +47,7 @@ class ResearchMetadata:
     source_path: Path | None = None
     supplementary_urls: tuple[str, ...] = ()
     data_urls: tuple[str, ...] = ()
+    code_urls: tuple[str, ...] = ()
     version: int | None = None
     sha256: str | None = None
 
@@ -83,7 +84,7 @@ class ResearchMetadata:
         for key in ("pdf_path", "source_path"):
             if values.get(key) is not None:
                 values[key] = Path(values[key])
-        for key in ("authors", "keywords", "supplementary_urls", "data_urls"):
+        for key in ("authors", "keywords", "supplementary_urls", "data_urls", "code_urls"):
             if key in values:
                 if not isinstance(values[key], (tuple, list)) or not all(isinstance(v, str) for v in values[key]):
                     raise ValueError(f"{key} must be an array of strings")

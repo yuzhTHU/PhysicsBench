@@ -56,9 +56,11 @@ def check(work: Path, config: dict) -> dict:
                     plan.render_public(Path(tmp), public, config["material_dir"], config["numeric"], sources=sources)
                     write_json(Path(tmp) / plan.PUBLIC, public)
             else:
-                issues = plan.read_derivation(work, graph, read_json(work / plan.PUBLIC), config["judgment_kind"])
-                if issues:
-                    reply["reported_issues"] = len(issues)
+                outcome = plan.read_derivation(work, graph, read_json(work / plan.PUBLIC), config["judgment_kind"])
+                if isinstance(outcome, dict):
+                    reply["unsuitable"] = outcome["unsuitable"]
+                elif outcome:
+                    reply["reported_issues"] = len(outcome)
         else:
             public = {"objectives": read_json(work / plan.REQUIREMENTS)}
             if stage == "answer":

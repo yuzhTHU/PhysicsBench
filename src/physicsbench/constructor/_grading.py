@@ -9,7 +9,7 @@ from pathlib import Path
 
 from ..store import PKG, slug
 from ..tasks import files_in
-from ._prompts import CASE_KINDS
+from ._review_prompts import CASE_KINDS
 
 
 def _number(value) -> bool:

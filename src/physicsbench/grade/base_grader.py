@@ -15,9 +15,9 @@ from ..core import TaskPath
 from ..core.codex_usage import read_codex_usage
 from ..store import now, read_json
 from ..tasks import finite
-from ..validator._agent import copy_material, run_agent
-from ..validator._grading import replay_bundled_lean, score_record
-from ..validator._prompts import NUMBER, TEXT, array, object_schema
+from ..constructor._agent import copy_material, run_agent
+from ..constructor._grading import replay_bundled_lean, score_record
+from ..constructor._review_prompts import NUMBER, TEXT, array, object_schema
 
 _DEFAULT_EFFORT = "high"
 _DEFAULT_TIMEOUT = 1200

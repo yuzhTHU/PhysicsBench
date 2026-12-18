@@ -1,4 +1,4 @@
-"""Source staging, Codex execution and publication shared by task constructors."""
+"""Source staging, Codex execution, rejection auditing, and publication shared by task constructors."""
 import argparse
 import fcntl
 import hashlib
@@ -12,9 +12,7 @@ import tempfile
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from contextlib import contextmanager
-from functools import wraps
 from pathlib import Path
-from typing import Literal, TypedDict
 
 from ..api.gateways import PROVIDER_HELP, GatewayRoute, agent_environment
 from ..collector.utils import positive_int
@@ -22,43 +20,44 @@ from ..core.research import ResearchMetadata
 from ..core.task_path import TaskPath
 from ..relay import codex_gateway
 from ..store import sha
+from ._review import TaskReviewer, read_stage_checks, record_rebuttal
 from .sources import materialize, stage_local_materials
 
 
-class Rejection(TypedDict):
-    ok: Literal[False]
-    msg: str
-
-
 class UnsuitableResearch(Exception):
-    """The author could not construct a faithful task from this research."""
+    """Raised when a research source or constructed candidate task is rejected."""
+
+    def to_dict(self) -> dict[str, object]:
+        return {"ok": False, "msg": str(self)}
 
 
-def report_rejection(construct):
-    @wraps(construct)
-    def wrapped(self, research):
-        try:
-            return construct(self, research)
-        except UnsuitableResearch as exc:
-            return {"ok": False, "msg": str(exc)}
-    return wrapped
+TaskRejection = UnsuitableResearch
+Rejection = UnsuitableResearch
 
 
 class BaseConstructor(ABC):
+    discipline: str = "physics"
+    required_files: tuple[str, ...] = ()
+    source_artifacts: tuple[str, ...] = ()
+
     def __init__(self, *, output: Path = Path("benchmark/tasks"), model: str | None = None,
                  provider: str | None = None,
                  reasoning_effort: str = "max", timeout: int = 2400, prompt: str = "",
-                 include_data: bool = False, supplements: bool = False, local_materials: Path | None = None):
-        if timeout <= 0:
-            raise ValueError("Authoring timeout must be positive")
+                 include_data: bool = True, supplements: bool = True, include_code: bool = True,
+                 local_materials: Path | None = None,
+                 grading_workers: int = 3, lean_project: Path | None = None):
+        if timeout <= 0 or grading_workers < 1:
+            raise ValueError("Authoring timeout and grading worker count must be positive")
         self.output = Path(output).resolve()
         self.provider, self.model = provider, model
         self.reasoning_effort, self.timeout = reasoning_effort, timeout
-        self.prompt, self.include_data, self.supplements = prompt, include_data, supplements
+        self.prompt = prompt
+        self.include_data, self.supplements, self.include_code = include_data, supplements, include_code
         self.local_materials = Path(local_materials).resolve() if local_materials is not None else None
+        self.grading_workers = grading_workers
+        self.lean_project = Path(lean_project).resolve() if lean_project is not None else None
 
     @classmethod
-    @abstractmethod
     def get_parser(cls) -> argparse.ArgumentParser:
         parser = argparse.ArgumentParser(add_help=False)
         parser.add_argument("-i", "--input", type=Path, help="Metadata JSON file (default: JSON Lines from stdin)")
@@ -69,14 +68,88 @@ class BaseConstructor(ABC):
         parser.add_argument("--reasoning-effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"), default="max")
         parser.add_argument("--timeout", type=positive_int, default=2400, help="Seconds per authoring call (default: 2400)")
         parser.add_argument("--prompt", default="", help="Additional authoring directions")
-        parser.add_argument("--include-data", action=argparse.BooleanOptionalAction, default=False, help="Download linked source data within a total budget of 100 MB")
-        parser.add_argument("--supplements", action="store_true", help="Include linked supplementary PDFs")
-        parser.add_argument("--local-materials", type=Path, help="Directory containing the paper's local supplements or datasets")
+        parser.add_argument("--include-data", action=argparse.BooleanOptionalAction, default=True,
+                            help="Download linked source data within a total budget of 100 MB")
+        parser.add_argument("--supplements", action=argparse.BooleanOptionalAction, default=True,
+                            help="Include linked supplementary PDFs")
+        parser.add_argument("--include-code", action=argparse.BooleanOptionalAction, default=True,
+                            help="Download linked public code within the source budget")
+        parser.add_argument("--local-materials", type=Path, help="Directory containing the paper's local supplements, code or datasets")
+        parser.add_argument("--grading-workers", type=positive_int, default=3,
+                            help="Maximum number of independent scoring sessions in parallel")
+        parser.add_argument("--lean-project", type=Path, help="Built PhysLean/Physlib Lake workspace")
         return parser
 
+    @property
+    def reviewer(self) -> TaskReviewer:
+        return TaskReviewer(
+            model=self.model,
+            provider=self.provider,
+            reasoning_effort=self.reasoning_effort,
+            timeout=self.timeout,
+            grading_workers=self.grading_workers,
+            lean_project=self.lean_project,
+        )
+
     @abstractmethod
-    def construct(self, research: ResearchMetadata) -> TaskPath | Rejection:
-        """Create a candidate task, or return the author's reason for declining the paper."""
+    def build_dag(self, task: TaskPath) -> TaskPath:
+        """Organize the paper into a research DAG inside the task directory."""
+
+    @abstractmethod
+    def build_problem(self, task: TaskPath) -> TaskPath:
+        """Construct and validate problem/ from the research DAG and sources."""
+
+    @abstractmethod
+    def build_solution(self, task: TaskPath) -> TaskPath:
+        """Construct and validate solution/ for the public problem."""
+
+    @abstractmethod
+    def build_grading(self, task: TaskPath) -> TaskPath:
+        """Construct and validate grading/ for distinguishing positive and negative submissions."""
+
+    def _final_review(self, task: TaskPath) -> TaskPath:
+        verdict = self.reviewer.decide_final_task(task)
+        if verdict["decision"] == "DISCARD":
+            raise TaskRejection(verdict["reason"])
+        return task
+
+    def _run_step(self, step_name: str, fn, task: TaskPath) -> TaskPath:
+        derivation_rebutted = False
+        decision_rebutted = False
+        while True:
+            try:
+                result = fn(task)
+                return task if result is None else result
+            except UnsuitableResearch as exc:
+                audit = self.reviewer.audit_rejection(task, step_name, str(exc))
+                if audit["decision"] != "OVERRULE":
+                    raise
+                if step_name == "final_review":
+                    return task
+                stage_key = step_name.removeprefix("build_")
+                at_decision = read_stage_checks(task).get(stage_key, {}).get("decision") == "DISCARD"
+                if at_decision:
+                    if decision_rebutted:
+                        raise
+                    decision_rebutted = True
+                else:
+                    if derivation_rebutted:
+                        raise
+                    derivation_rebutted = True
+                record_rebuttal(task, step_name, str(exc), audit["reason"])
+
+    def construct(self, research: ResearchMetadata) -> TaskPath:
+        """Materialize sources/, run the four build stages, perform final review, and audit rejections."""
+        with self.draft(research, self.discipline, "construct",
+                        required_files=self.required_files,
+                        source_artifacts=self.source_artifacts) as (task, destination):
+            task = self._run_step("build_dag", self.build_dag, task)
+            task = self._run_step("build_problem", self.build_problem, task)
+            task = self._run_step("build_solution", self.build_solution, task)
+            task = self._run_step("build_grading", self.build_grading, task)
+            task.check_layout(*self.required_files)
+            self._run_step("final_review", self._final_review, task)
+        return destination
 
     @contextmanager
     def draft(self, research: ResearchMetadata, discipline: str, *extra_dirs: str,
@@ -92,7 +165,8 @@ class BaseConstructor(ABC):
         with tempfile.TemporaryDirectory(dir=self.output, prefix=".construct-") as tmp:
             task = TaskPath(tmp) / "task"
             task.scaffold(*extra_dirs)
-            materialize(research, task / "sources", supplements=self.supplements, data=self.include_data)
+            materialize(research, task / "sources",
+                        supplements=self.supplements, data=self.include_data, code=self.include_code)
             if self.local_materials is not None:
                 stage_local_materials(self.local_materials, task / "sources")
 
@@ -202,8 +276,7 @@ tool/host failure that prevents a scientific decision. For a suitable paper crea
 directory. Cite the paper and explain how the scored deliverables recover the original result in solution/answer.md.
 Write the public documents and answer in Chinese unless requested otherwise. Each rubric criterion has a unique
 lowercase id, positive integer points and a description, totaling 100. Preserve sources and supplied graders.
-Return status ready when the candidate and its reference artifacts are written. Independent solving, test-case replay
-and decisions about the finished task belong to subsequent task validation.\n"""
+Return status ready when the candidate and its reference artifacts are written.\n"""
 
 
 def install_grader(task: TaskPath, source: str) -> None:

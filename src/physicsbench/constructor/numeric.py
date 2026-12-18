@@ -6,8 +6,10 @@ from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from ..core.task_path import TaskPath
 from ..runner import offline_workspace, science_bindings
 from ..store import read_json, sha, write_json
+from .construction_plan import CASES, DERIVATION, PUBLIC, RESEARCH, RUBRIC
 from .numeric_grade import finite_number
 from .staged_constructor import StagedConstructor
 
@@ -89,3 +91,56 @@ class NumericRediscoveryConstructor(StagedConstructor):
         out = work / "solution/reference"
         write_json(out / "results.json", values)
         write_json(out / "replay.json", report)
+
+    def build_dag(self, task: TaskPath) -> TaskPath:
+        self._author_dag(task)
+        return task
+
+    def build_problem(self, task: TaskPath) -> TaskPath:
+        val_root = task / "construct/validation/problem"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="problem",
+            step_name="build_problem",
+            val_root=val_root,
+            task_artifacts=("problem", PUBLIC, RESEARCH),
+            draft_paths=(PUBLIC,),
+            author_fn=lambda directions="", seed_drafts=None: self._author_problem(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: self.reviewer.check_problem(task, Path(attempt_dir)),
+        )
+
+    def build_solution(self, task: TaskPath) -> TaskPath:
+        val_root = task / "construct/validation/solution"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="solution",
+            step_name="build_solution",
+            val_root=val_root,
+            task_artifacts=("problem", "solution", DERIVATION),
+            draft_paths=(DERIVATION, "solution/answer.md", f"solution/{self.reference_program}"),
+            author_fn=lambda directions="", seed_drafts=None: self._author_solution(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: [
+                self.reviewer.check_solution_consistency(task, Path(attempt_dir) / "solution_consistency")
+            ],
+        )
+
+    def build_grading(self, task: TaskPath) -> TaskPath:
+        val_root = task / "construct/validation/grading"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="grading",
+            step_name="build_grading",
+            val_root=val_root,
+            task_artifacts=("problem", "solution", "grading", CASES),
+            draft_paths=(CASES, RUBRIC),
+            author_fn=lambda directions="", seed_drafts=None: self._author_grading(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: [
+                self.reviewer.check_grading_correctness(task, Path(attempt_dir) / "grading_correctness")
+            ],
+        )

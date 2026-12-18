@@ -1,40 +1,40 @@
-"""Exercise the validation stages without making model calls."""
+"""Exercise in-constructor review, consistency, clarity, grading, final decision, and rejection audit stages."""
 
-import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
 from pathlib import Path
 from threading import Barrier
 from unittest.mock import patch
 
-from physicsbench.cli.main import main
+from physicsbench.constructor._agent import _structured_result
+from physicsbench.constructor._grading import compare_scores, score_record
+from physicsbench.constructor._review import (
+    TaskReviewer, ValidationEvidence, collect_post_revision_issues, record_stage_checks,
+)
+from physicsbench.constructor._review_prompts import EXTRACT_SCHEMA
 from physicsbench.core import TaskPath
-from physicsbench.validator import BaseValidator, ValidationEvidence
-from physicsbench.validator._agent import _structured_result
-from physicsbench.validator._grading import compare_scores, score_record
-from physicsbench.validator._prompts import EXTRACT_SCHEMA
 
 
-class ValidationTests(unittest.TestCase):
+class ConstructorReviewTests(unittest.TestCase):
     def test_recovers_one_structured_gateway_response_with_surrounding_text(self):
         message = 'Extraction complete.\n\n{"markdown":"Evidence"}\nThanks.'
         self.assertEqual(_structured_result(message, EXTRACT_SCHEMA), {"markdown": "Evidence"})
         with self.assertRaisesRegex(ValueError, "one complete JSON object"):
             _structured_result(message + '\n{"markdown":"Different evidence"}', EXTRACT_SCHEMA)
 
-    def test_collects_parallel_scopes_and_preserves_grading_failures(self):
+    def test_problem_solution_and_grading_checks_run_with_citations_and_preserve_grading_failures(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             task = TaskPath(root / "task")
-            task.scaffold()
+            task.scaffold("construct")
             for path in task.required:
                 (task / path).write_text("fixture\n", encoding="utf-8")
+            (task / "construct/research.json").write_text('{"main_question":"Q"}\n', encoding="utf-8")
+            (task / "construct/public.json").write_text('{"question":"Q"}\n', encoding="utf-8")
             (task / "grading/rubric.json").write_text('{"criteria": []}', encoding="utf-8")
-            output = root / "evidence"
-            validator = BaseValidator(**vars(BaseValidator.get_parser().parse_args(["-o", str(output)])))
-            parallel = Barrier(2)
+
+            reviewer = TaskReviewer()
             independent_readings = Barrier(3)
             expectations = {
                 "cases": [
@@ -55,29 +55,45 @@ class ValidationTests(unittest.TestCase):
                     return {key: f"Independent reading {log.stem}" for key in
                             ("known", "target", "constraints", "deliverables", "ambiguities", "alternatives")}
                 if log.parent.parent.name == "problem_clarity":
-                    self.assertEqual(inputs, {"problem", "solution", "reading_1.md", "reading_2.md", "reading_3.md"})
-                    self.assertEqual([path.name for path in (work / "solution").iterdir()], ["answer.md"])
+                    self.assertEqual(inputs, {"problem", "construct", "solution", "reading_1.md", "reading_2.md", "reading_3.md"})
                     for index in range(1, 4):
                         reading = (work / f"reading_{index}.md").read_text()
                         self.assertIn(f"Independent reading reading_{index}", reading)
                         self.assertEqual(sum(line.startswith("## ") for line in reading.splitlines()), 6)
-                    return {"review": "The answer requires an unstated condition.", "findings": [{
-                        "area": "problem", "risk": "条件未公开", "details": "三份解读均未识别参考答案要求的条件。",
+                    return {"review": "The public task leaves a boundary condition implicit.", "findings": [{
+                        "area": "problem", "risk": "条件未公开", "details": "三份解读均未识别预期边界条件。",
                         "evidence": [{"file": "reading_1.md", "start_line": 3, "end_line": 3},
                                      {"file": "problem/submission_spec.md", "start_line": 1, "end_line": 1},
-                                     {"file": "solution/answer.md", "start_line": 1, "end_line": 1}],
+                                     {"file": "construct/public.json", "start_line": 1, "end_line": 1}],
                     }]}
-                if log.name == "source.jsonl":
+                if log.parent.parent.name == "problem_consistency" and log.name == "source.jsonl":
                     self.assertEqual(inputs, {"sources"})
-                    parallel.wait(timeout=10)
                     return {"markdown": "Paper question\nPaper regime"}
-                if log.name == "task.jsonl":
-                    self.assertEqual(inputs, {"problem", "solution"})
-                    self.assertEqual([p.name for p in (work / "solution").iterdir()], ["answer.md"])
+                if log.parent.parent.name == "problem_consistency" and log.name == "problem.jsonl":
+                    self.assertEqual(inputs, {"problem"})
                     return {"markdown": "Task question\nDifferent regime"}
+                if log.parent.parent.name == "problem_consistency" and log.name == "review.jsonl":
+                    self.assertEqual(inputs, {"source.md", "problem.md"})
+                    return {"review": "Compared problem regime.", "findings": [{
+                        "area": "problem", "risk": "适用条件不一致", "details": "题面改变了原文的参数范围。",
+                        "evidence": [{"file": "source.md", "start_line": 2, "end_line": 2},
+                                     {"file": "problem.md", "start_line": 2, "end_line": 2}],
+                    }]}
+                if log.parent.parent.name == "solution_consistency" and log.name == "source.jsonl":
+                    self.assertEqual(inputs, {"sources"})
+                    return {"markdown": "Main conclusion: coefficient is +2\nValid for weak coupling"}
+                if log.parent.parent.name == "solution_consistency" and log.name == "solution.jsonl":
+                    self.assertEqual(inputs, {"problem", "solution"})
+                    return {"markdown": "Derived conclusion: coefficient is -2\nValid for weak coupling"}
+                if log.parent.parent.name == "solution_consistency" and log.name == "review.jsonl":
+                    self.assertEqual(inputs, {"source.md", "solution.md"})
+                    return {"review": "Sign differs from paper conclusion.", "findings": [{
+                        "area": "answer", "risk": "主结论符号不一致", "details": "参考答案的系数符号与原文相反。",
+                        "evidence": [{"file": "source.md", "start_line": 1, "end_line": 1},
+                                     {"file": "solution.md", "start_line": 1, "end_line": 1}],
+                    }]}
                 if log.name == "generate_cases.jsonl":
                     self.assertEqual(inputs, {"sources", "problem", "submissions"})
-                    parallel.wait(timeout=10)
                     for case in expectations["cases"]:
                         dest = work / "submissions" / case["id"]
                         dest.mkdir()
@@ -89,13 +105,6 @@ class ValidationTests(unittest.TestCase):
                     (work / "grade.exit").write_text("2" if case_id == "partial" else "0", encoding="utf-8")
                     (work / "grade.stdout").write_text(json.dumps({"score": 100, "max_score": 100}), encoding="utf-8")
                     return {"analysis": f"Scorer observed {case_id}"}
-                if log.parent.parent.name == "source_faithfulness":
-                    self.assertEqual(inputs, {"source.md", "task.md"})
-                    return {"review": "Compared regime.", "findings": [{
-                        "area": "problem", "risk": "适用条件不一致", "details": "题面改变了原文的参数范围。",
-                        "evidence": [{"file": "source.md", "start_line": 2, "end_line": 2},
-                                     {"file": "task.md", "start_line": 2, "end_line": 2}],
-                    }]}
                 self.assertEqual(inputs, {"checks.json", "expectations.json", "grading", "scores", "solution", "submissions"})
                 checks = json.loads((work / "checks.json").read_text())
                 self.assertEqual([row["passed"] for row in checks["ranges"]], [True, None, False])
@@ -105,86 +114,86 @@ class ValidationTests(unittest.TestCase):
                     "evidence": [{"file": "scores/wrong.json", "start_line": 2, "end_line": 5}],
                 }]}
 
-            with patch("physicsbench.validator.base_validator.run_agent", side_effect=agent):
-                source, grading, clarity = validator.collect_validation_evidence(task)
-            self.assertEqual((source.scope, grading.scope, clarity.scope),
-                             ("Source Faithfulness", "Grading Correctness", "Problem Clarity"))
-            self.assertEqual(source.evidence_dir.parent, grading.evidence_dir.parent)
-            self.assertEqual(clarity.evidence_dir.parent, source.evidence_dir.parent)
-            self.assertEqual(source.evidence_dir.parent.parent, output / "task")
-            self.assertIn("source.md:L2", source.findings[0])
-            self.assertIn("scores/wrong.json:L2-L5", grading.findings[0])
-            self.assertIn("solution/answer.md:L1", clarity.findings[0])
-            self.assertEqual(json.loads((grading.evidence_dir / "findings.json").read_text()), grading.findings)
-            self.assertTrue((grading.evidence_dir / "submissions/wrong/results.json").is_file())
-            self.assertEqual(json.loads((clarity.evidence_dir / "findings.json").read_text()), clarity.findings)
+            val_dir = task / "construct/validation"
+            with patch("physicsbench.constructor._review.run_agent", side_effect=agent):
+                clarity, prob_consistency = reviewer.check_problem(task, val_dir / "problem/attempt_1")
+                sol_consistency = reviewer.check_solution_consistency(task, val_dir / "solution/attempt_1/solution_consistency")
+                grading = reviewer.check_grading_correctness(task, val_dir / "grading/attempt_1/grading_correctness")
 
-    def test_validate_hands_the_decision_agent_all_evidence_directories(self):
+            self.assertEqual((clarity.scope, prob_consistency.scope, sol_consistency.scope, grading.scope),
+                             ("Problem Clarity", "Problem Consistency", "Solution Consistency", "Grading Correctness"))
+            self.assertIn("construct/public.json:L1", clarity.findings[0])
+            self.assertIn("problem.md:L2", prob_consistency.findings[0])
+            self.assertIn("solution.md:L1", sol_consistency.findings[0])
+            self.assertIn("scores/wrong.json:L2-L5", grading.findings[0])
+
+    def test_stage_decision_final_decision_and_rejection_audit_receive_task_and_evidence(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             task = TaskPath(root / "task")
-            run_dir = root / "validation/task/run-test"
-            source = run_dir / "source_faithfulness"
-            grading = run_dir / "grading_correctness"
-            clarity = run_dir / "problem_clarity"
-            evidence = [
-                ValidationEvidence("Source Faithfulness", ["problem存在范围质量风险：条件不完整。"], source),
-                ValidationEvidence("Grading Correctness", [], grading),
-                ValidationEvidence("Problem Clarity", ["problem存在条件未公开质量风险：要求仅见于答案。"], clarity),
-            ]
-            source.mkdir(parents=True)
-            grading.mkdir()
-            clarity.mkdir()
-            (source / "review.md").write_text("Missing applicability condition.\n", encoding="utf-8")
-            (grading / "checks.json").write_text('{"ranges": []}\n', encoding="utf-8")
-            (clarity / "reading_1.md").write_text("I could not identify the condition.\n", encoding="utf-8")
-            reason = "按 source_faithfulness/review.md 补齐题面的适用条件。"
+            task.scaffold("construct")
+            (task / "sources/metadata.json").write_text('{"id":"p1"}\n', encoding="utf-8")
+            (task / "sources/reference.pdf").write_bytes(b"%PDF-1.4\nbody")
+            (task / "problem/statement.md").write_text("# 研究问题\n求响应。\n", encoding="utf-8")
 
-            def judge(work, prompt, schema, log, **kwargs):
-                self.assertEqual(json.loads(prompt.split("Validation evidence JSON\n", 1)[1]), [
-                    {"scope": evidence[0].scope, "findings": evidence[0].findings, "evidence_dir": source.name},
-                    {"scope": evidence[1].scope, "findings": [], "evidence_dir": grading.name},
-                    {"scope": evidence[2].scope, "findings": evidence[2].findings, "evidence_dir": clarity.name},
-                ])
+            attempt_dir = task / "construct/validation/problem/attempt_1"
+            clarity_dir = attempt_dir / "problem_clarity"
+            clarity_dir.mkdir(parents=True)
+            (clarity_dir / "review.md").write_text("Boundary condition ambiguous.\n", encoding="utf-8")
+            initial = [ValidationEvidence("Problem Clarity", ["problem存在歧义质量风险：边界未说明。"], clarity_dir)]
+
+            attempt_2 = task / "construct/validation/problem/attempt_2/problem_clarity"
+            attempt_2.mkdir(parents=True)
+            post = [ValidationEvidence("Problem Clarity", ["problem存在轻微表述质量风险：符号记号冗长。"], attempt_2)]
+
+            def stage_judge(work, prompt, schema, log, **kwargs):
+                self.assertTrue(kwargs["read_only"])
                 self.assertEqual(set(schema["properties"]["decision"]["enum"]), {"ACCEPT", "REVISE", "DISCARD"})
-                self.assertEqual(log, run_dir / "logs/decision.jsonl")
-                self.assertEqual((work / source.name / "review.md").read_text(), "Missing applicability condition.\n")
-                self.assertEqual(json.loads((work / grading.name / "checks.json").read_text()), {"ranges": []})
-                self.assertTrue((work / clarity.name / "reading_1.md").is_file())
-                return {"decision": "REVISE", "reason": reason}
+                self.assertTrue((work / "problem_clarity/review.md").is_file())
+                self.assertTrue((work / "problem/statement.md").is_file())
+                return {"decision": "REVISE", "reason": "补充说明边界条件。"}
 
-            with (patch.object(BaseValidator, "collect_validation_evidence", return_value=evidence) as collect,
-                  patch("physicsbench.validator.base_validator.run_agent", side_effect=judge)):
-                result = BaseValidator().validate(task)
-            collect.assert_called_once_with(task)
-            self.assertEqual(result, {"decision": "REVISE", "reason": reason, "run_dir": run_dir})
-            self.assertEqual(json.loads((run_dir / "decision.json").read_text()), {**result, "run_dir": str(run_dir)})
+            with patch("physicsbench.constructor._review.run_agent", side_effect=stage_judge):
+                verdict = TaskReviewer().decide_stage(
+                    task, "build_problem", initial, attempt_dir, task_artifacts=("problem",),
+                )
+            self.assertEqual(verdict, {"decision": "REVISE", "reason": "补充说明边界条件。"})
 
-    def test_validate_cli_reads_stdin_or_input_and_writes_stdout_or_a_file(self):
-        with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
-            task = TaskPath(root / "task with spaces")
-            validation_root = root / "validation"
-            run_dir = validation_root / task.name / "run-test"
-            result = {"decision": "ACCEPT", "reason": "证据充分。", "run_dir": run_dir}
-            payload = {**result, "run_dir": str(run_dir)}
-            with patch.object(BaseValidator, "validate", autospec=True, return_value=result) as validate:
-                stdout = io.StringIO()
-                with patch("sys.stdin", io.StringIO(f"{task}\n")), redirect_stdout(stdout):
-                    self.assertEqual(main(["validate", "--validation-root", str(validation_root)]), 0)
-                self.assertEqual(json.loads(stdout.getvalue()), payload)
-                validator, received = validate.call_args.args
-                self.assertEqual((validator.output, received), (validation_root, task))
+            record_stage_checks(
+                task, "problem",
+                initial_evidence=initial,
+                decision="REVISE",
+                decision_reason=verdict["reason"],
+                revised=True,
+                post_revision_evidence=post,
+            )
+            remaining = collect_post_revision_issues(task)
+            self.assertEqual(len(remaining), 1)
+            self.assertIn("符号记号冗长", remaining[0]["finding"])
 
-                path = root / "output/decision.json"
-                stdout = io.StringIO()
-                with redirect_stdout(stdout):
-                    self.assertEqual(main(["validate", "-i", str(task), "-o", str(path),
-                                           "--validation-root", str(validation_root)]), 0)
-                self.assertEqual(stdout.getvalue(), "")
-                self.assertEqual(json.loads(path.read_text()), payload)
-                validator, received = validate.call_args.args
-                self.assertEqual((validator.output, received), (validation_root, task))
+            def final_judge(work, prompt, schema, log, **kwargs):
+                self.assertTrue(kwargs["read_only"])
+                self.assertEqual(set(schema["properties"]["decision"]["enum"]), {"ACCEPT", "DISCARD"})
+                self.assertTrue((work / "problem/statement.md").is_file())
+                self.assertFalse((work / "solution/answer.md").exists())  # 0-byte scaffold omitted
+                payload = json.loads(prompt.split("Post-reconstruction remaining issues and check summary JSON\n", 1)[1])
+                self.assertEqual(payload["post_revision_remaining_issues"], remaining)
+                return {"decision": "ACCEPT", "reason": "遗留问题仅涉及符号记号，不影响独立求解与评分。"}
+
+            with patch("physicsbench.constructor._review.run_agent", side_effect=final_judge):
+                final_verdict = TaskReviewer().decide_final_task(task)
+            self.assertEqual(final_verdict["decision"], "ACCEPT")
+
+            def auditor(work, prompt, schema, log, **kwargs):
+                self.assertTrue(kwargs["read_only"])
+                self.assertEqual(set(schema["properties"]["decision"]["enum"]), {"UPHOLD", "OVERRULE"})
+                self.assertIn("缺乏关键数据", prompt)
+                self.assertTrue((work / "sources/reference.pdf").is_file())
+                return {"decision": "OVERRULE", "reason": "原文正文已完整给出所需参数，驳回该放弃理由。"}
+
+            with patch("physicsbench.constructor._review.run_agent", side_effect=auditor):
+                audit = TaskReviewer().audit_rejection(task, "build_solution", "缺乏关键数据")
+            self.assertEqual(audit["decision"], "OVERRULE")
 
     def test_grade_replay_uses_outputs_and_never_substitutes_model_estimates(self):
         with tempfile.TemporaryDirectory() as name:

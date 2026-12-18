@@ -68,6 +68,17 @@ def copy_material(source: Path, target: Path) -> None:
         copyfile(path, dest)
 
 
+def copy_nonempty_task(task: Path, target: Path) -> None:
+    """Copy all populated regular files in a TaskPath without empty scaffold placeholders."""
+    target.mkdir(parents=True, exist_ok=True)
+    for path in files_in(task):
+        if path.stat().st_size == 0:
+            continue
+        dest = target / path.relative_to(task)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(path, dest)
+
+
 def run_agent(work: Path, prompt: str, schema: dict, log: Path, *, model: str | None,
               reasoning_effort: str, timeout: int, env: dict[str, str] | None = None,
               read_only: bool = False, provider: str | None = None,
@@ -115,4 +126,4 @@ def run_agent(work: Path, prompt: str, schema: dict, log: Path, *, model: str | 
                 inference.update(provider=route.provider, model=route.model)
             return result
         except (OSError, ValueError) as error:
-            raise RuntimeError(f"Codex returned an invalid validation result. See {log}") from error
+            raise RuntimeError(f"Codex returned an invalid structured result. See {log}") from error

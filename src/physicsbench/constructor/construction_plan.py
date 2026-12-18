@@ -31,12 +31,16 @@ def _ids(value):
     return ids
 
 
+OUT_OF_SCOPE_KINDS = ("review", "editorial", "no_original_physics", "unsuitable_type", "discipline_mismatch")
+UNSUITABLE_DERIVATION_KINDS = ("insufficient_evidence", "missing_open_data", "unsolvable")
+
+
 def read_research(work: Path, graph_type):
     data = read_json(work / RESEARCH)
     if isinstance(data, dict) and "out_of_scope" in data:
         reason = record(data, "out_of_scope", "reason", "source_locator")
-        if reason["out_of_scope"] not in ("review", "editorial", "no_original_physics"):
-            raise ValueError("Only reviews, editorials and papers without original physics qualify")
+        if reason["out_of_scope"] not in OUT_OF_SCOPE_KINDS:
+            raise ValueError(f"out_of_scope must be one of {OUT_OF_SCOPE_KINDS}")
         return {key: text(value) for key, value in reason.items()}
     graph = graph_type.from_dict(data)
     if not graph.target_result_ids:
@@ -165,8 +169,13 @@ def render_public(task: Path, plan: dict, material_dir: str, numeric: bool, *, s
     check_public_materials(task / "problem")
 
 
-def read_derivation(work: Path, graph, plan: dict, judgment_kind: str) -> list[dict]:
+def read_derivation(work: Path, graph, plan: dict, judgment_kind: str) -> list[dict] | dict:
     draft = read_json(work / DERIVATION)
+    if isinstance(draft, dict) and "unsuitable" in draft:
+        reason = record(draft, "unsuitable", "reason", "source_locator")
+        if reason["unsuitable"] not in UNSUITABLE_DERIVATION_KINDS:
+            raise ValueError(f"unsuitable must be one of {UNSUITABLE_DERIVATION_KINDS}")
+        return {key: text(value) for key, value in reason.items()}
     if isinstance(draft, dict):
         draft.setdefault("errata", [])
     value = record(draft, "overview", "premise_checks", "judgments", "steps",
@@ -234,8 +243,9 @@ def check_cases(work: Path, plan: dict) -> None:
         kinds.add(row["kind"])
         if row["requirement_id"] not in expected:
             raise ValueError("Scoring cases must refer to a locked public deliverable")
-    if not {"partial", "error"} <= kinds <= {"valid_alternative", "partial", "error"}:
-        raise ValueError("Expected partial and error cases, and valid alternatives when warranted")
+    allowed = {"correct", "valid_alternative", "partial", "error"}
+    if not (kinds <= allowed and (kinds & {"correct", "valid_alternative"}) and {"partial", "error"} <= kinds):
+        raise ValueError("Expected positive cases (correct or valid_alternative) and negative cases (partial and error)")
 
 
 def check_rubric(work: Path, plan: dict, method: str) -> dict:

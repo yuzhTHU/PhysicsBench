@@ -46,9 +46,9 @@ arXiv 可用 `physics-bench collect arxiv --screen-model MODEL` 更换筛选模�
 
 指定 `-o DIR` 会为每项成果写一个 UTF-8 JSON，遇到已打标签的同版本记录会直接跳过。更高的 arXiv 版本会重新打标签并替换旧版。再次遇到旧格式记录时，会为已保存的那一版补上多选标签。省略 `-o` 时逐条刷新标准输出，每行一个 JSON，诊断信息写入标准错误。全文优先使用在线 PDF 链接；本地或仅有临时下载地址的 PDF 按内容哈希缓存到当前目录的 `data/papers/`。仅有证明或网页的成果保留原始来源。补充材料和数据集只记录链接。
 
-## Step 2 · Task Construction
+## Step 2 · Task Construction & Validation
 
-`construct` 把一条 `ResearchMetadata` 写成候选题包 `TaskPath`。理论、仿真和实验题均通过离线隔离的 Codex CLI 分阶段构造。每次会话的默认时限为 40 分钟，可用 `--timeout` 调整。
+`construct` 先从 `ResearchMetadata` 获取论文 PDF、补充材料、公开数据与公开代码并放入 `TaskPath` 的 `sources/`，再依次执行 `build_dag`、`build_problem`、`build_solution`、`build_grading` 四个构造与内联检验阶段，最后经过整题终审与拒绝复核后发布题包 `TaskPath`。每次会话的默认时限为 40 分钟，可用 `--timeout` 调整。
 
 ```sh
 physics-bench construct theoretical_physics -i output/research-example.json
@@ -59,18 +59,25 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 
 `-i` 接受单条 JSON（支持缩进）和 JSON Lines。省略 `-i` 或传 `-i -` 时逐条读取标准输入。文件中相对的 PDF 路径以元信息文件所在目录为基准。默认输出父目录为 `./benchmark/tasks/`，每完成一题就向标准输出写一行绝对路径。设置 `--no-print-path` 可以关闭路径输出。重跑同一篇同版本同类型的题会报告目录已存在。
 
-如果构造器判定输入属于误传的纯综述等不适用来源，`construct()` 可返回 `{"ok": false, "msg": "具体理由"}`。CLI 将此对象作为一行 JSON 写到 stderr 后，继续处理下一条输入。`--no-print-path` 也会保留理由。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
+如果构造过程或终审判定论文或候选题应放弃且经审核 Agent 确认，Python 接口抛出 `UnsuitableResearch`（别名 `TaskRejection`），CLI 将 `{"ok": false, "msg": "具体理由"}` 作为一行 JSON 写到 stderr 后继续处理下一条输入；若审核 Agent 认为该 rejection 理由不足则予以驳回并继续构造。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
 
-公开材料合计上限为 100 MB，预期作答时间上限为一天。构造器检查必需文件、目录和评分表格式，返回候选题包路径。独立盲解、验证评分用例和 `ACCEPT / REVISE / DISCARD` 判决属于后续的 Step 3 Task Validation。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
+公开材料合计上限为 100 MB，预期作答时间上限为一天。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
 
 | 题包目录 | 内容 |
 | --- | --- |
-| `sources/` | 原始 `metadata.json` 和完整论文 `reference.pdf`。本地 PDF 会复制，在线 PDF 会下载。`--supplements` 收集补充 PDF。`--include-data` 收集 `data_urls` 指向的数据，并可从 Nature 文章页查找官方 Source Data。`--local-materials DIR` 导入本地附件。`attachments.json` 记录来源、入包状态和路径。 |
-| `problem/` | 交给解题者的 `statement.md`、`submission_spec.md` 和题目需要的公开输入。 |
+| `sources/` | 原始 `metadata.json`、完整论文 `reference.pdf`，以及默认下载的补充 PDF（`supplements/`）、公开数据（`data/`）和公开代码（`code/`）。可用 `--no-supplements`、`--no-include-data`、`--no-include-code` 关闭，或用 `--local-materials DIR` 导入本地附件。`attachments.json` 记录来源、入包状态和路径。 |
+| `problem/` | 交给解题者的 `statement.md`、`submission_spec.md`、`requirements.json` 和题目需要的公开输入。 |
 | `solution/` | `answer.md` 给出推导、依据的页码或公式，以及参考提交 `reference/`。数值题附上可运行的分析或仿真程序。 |
 | `grading/` | 独立运行的 `grade.py`、百分制 `rubric.json` 和该题的固定评分材料。 |
+| `construct/` | 私有的研究依赖图 `research.json`、公开规划 `public.json`、求解路径 `derivation.json`、正反评分样例 `scoring_cases.json`、阶段检查记录 `checks.json` 及验证证据 `validation/`。 |
 
-各构造器使用各自的研究节点类型，在 `construct/research.json` 记录完整研究成果及要重发现的目标节点。公开前提与交付范围写入 `construct/public.json`，程序据此生成 `problem/statement.md`、`problem/submission_spec.md` 和公共交付清单 `problem/requirements.json`。推导阶段对照原文复核材料和要求，发现公式、输入、范围或泄露问题时将具体问题退回公开材料阶段。参考解、评分样例和评分规则均使用锁定的交付 ID。误传的综述、社论和没有原创物理发现的论文可以被拒绝。
+四个阶段依次完成构造与质量检验：
+1. `build_dag`：建立研究依赖图 `construct/research.json`；若文章类型不适合可抛出 rejection。
+2. `build_problem`：确定 `construct/public.json` 并生成 `problem/`，并行检查题面清晰度（三份独立盲读对比）与同原论文主问题的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE`（重做一次并重新检查记录）或 `DISCARD`。
+3. `build_solution`：确定求解路径 `construct/derivation.json`（证据不足或关键数据未开源时可抛出 rejection）并构造 `solution/`，检查参考答案与原论文主结论的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
+4. `build_grading`：确定常见正例与反例 `construct/scoring_cases.json` 并构造 `grading/`，生成独立测试提交并检验评分标准区分正反例的能力，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
+
+最后整题终审 Agent 审阅整个 `TaskPath` 及重构后仍遗留的检查问题，决定接受或放弃；任何阶段抛出的 rejection 均由审核 Agent 对照 `TaskPath` 复核。
 
 理论题提交 `submission.md`，科学证据由 `physics-bench grade` 按私有 rubric 评分。实验题提供真实观测和所需的独立标定，使用 `solution/analyze.py`；仿真题提供物理模型及初边值条件，使用 `solution/simulate.py`。数值参考程序在只含公开题目和参考程序的离线沙箱内重算参考值，求解环境提供 Python、NumPy 和 SciPy。作答者提交 `results.json`，数值评分按绝对与相对容差比较，标签采用精确比较。题目要求恢复函数关系时，评分器在私有取点上比较参考表达式和提交表达式的数值。
 
@@ -84,31 +91,7 @@ venv/bin/python "$TASK/grading/grade.py" "$TASK/solution/reference" --lean-proje
 
 其中 `TASK` 为 `construct` 输出的目录。评分器将总分、满分和逐项得分以 JSON 写到标准输出。数值题使用同一调用方式，省略 `--lean-project`。
 
-## Step 3 · Task Validation
-
-使用连接推理网关的 Codex CLI 验证题包。命令为每题并行收集来源忠实性、评分正确性和题面清晰度证据，再由独立的 Codex 会话综合判断。
-
-```sh
-physics-bench validate -i "$TASK"
-physics-bench collect arxiv | physics-bench construct theoretical_physics | physics-bench validate
-```
-
-省略 `-i` 时，逐行读取 stdin 中的题包路径，每题完成即向 stdout 写一行 JSON。指定 `-o` 时，stdin 批处理写入 JSON Lines，`-i TASK` 写入单个 JSON 对象。结果包含 `decision`、`reason` 和 `run_dir`。`decision` 为 `ACCEPT`（通过）、`REVISE`（修改后复审）或 `DISCARD`（抛弃）。`reason` 引用验证证据，要求修改时指出需要处理的文件或评分项。
-
-```python
-from physicsbench.core import TaskPath
-from physicsbench.validator import BaseValidator
-
-validator = BaseValidator()
-result = validator.validate(TaskPath("benchmark/tasks/example"))
-print(result["decision"], result["reason"], result["run_dir"])
-```
-
-每次运行的 `run_dir` 默认为 `benchmark/validation/<题包名>/run-*/`，包含最终的 `decision.json` 和各验证项的 `evidence_dir`。来源忠实性目录保存论文与题包的两份提取文档和逐项核对报告。评分正确性目录保存测试提交、预期分数和排序、实际评分及对照结果。`checks.json` 中的 `passed: null` 表示该项缺少可用的实际得分。
-
-题面清晰度目录保存三份独立解读 `reading_1.md` 到 `reading_3.md`。阅读会话只接收 `problem/`，任务是记录对题意的理解。复核会话对照题面、参考答案与三份解读，标记有实质影响的歧义、被漏读的要求和只在答案中体现的要求。可以用 `validator.evaluate_problem_clarity(task)` 单独运行这一项。各验证项均输出附有文件和行号的 `findings.json`。需要全部证据时可调用 `validator.collect_validation_evidence(task)`。
-
-## Step 4 · Run and Grade
+## Step 3 · Run and Grade
 
 在 Linux 上用 Bubblewrap 运行 Codex。求解空间包含题面的副本和所需运行时，外部网络由命名空间隔离。应用、浏览器和网页搜索工具关闭，推理请求经过宿主中继，中继拒绝远程工具和远程文件输入。
 
@@ -124,7 +107,7 @@ physics-bench grade -i "$TASK" "$RUN"
 
 `grade` 逐行读取 stdin 中的运行目录，从 `metadata.json` 或旧版 `run.json` 找到对应题包。每次评分输出一个 JSON 对象，含 `task_path`、`run_path`、`run_metadata_path`、`solver`（求解配置快照）、`score`、`max_score`、`criteria` 和 `metadata`（评测模型、思考强度、起止时间、用时和 token 用量）。`criteria` 中的每项包含 `id`、`score` 和 `comment`，存在可用的评分脚本结果时逐项核对。较早的运行如果只有 `run.json`，`run_metadata_path` 为 `null`。`-i TASK RUN` 和 `-i RUN` 用于单次评分。指定 `-o` 时，stdin 批处理写入 JSON Lines，显式指定 `-i` 时写入一个 JSON 对象。Python 的 `BaseGrader.grade_report(task, run)` 返回完整报告，`grade(task, run)` 返回逐项得分。
 
-## Step 5 · Analysis
+## Step 4 · Analysis
 
 汇总和 IRT 拟合在本地计算，无需推理网关。`irt-fixed` 可用 `--eci-file` 读取离线榜单快照。
 

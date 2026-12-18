@@ -28,8 +28,8 @@ The discipline instructions specify the kind for the choices left to the investi
 A standard model can be known while choosing it in this problem remains an investigator decision.
 An equation with variables known before the study can still encode a new relation. Separate the two.
 For equations compare statement and source_evidence term by term, including brackets, factors and normalization.
-If the source is a review, editorial or has no original physics result, write
-{"out_of_scope":"review|editorial|no_original_physics","reason":"...","source_locator":"..."} instead.
+If the source is a review, editorial, has no original physics result, or its article type is unsuitable for this task kind, write
+{"out_of_scope":"review|editorial|no_original_physics|unsuitable_type|discipline_mismatch","reason":"...","source_locator":"..."} instead.
 """
 
 PUBLIC = """
@@ -96,6 +96,9 @@ Keep discrepancies without independent support as issues if they affect the task
 research result, leave it private and derive it. A legitimate pre-research input that is publicly misstated still
 requires an issue and a corrected public plan. Do not use an erratum to supply missing measurements or new conditions.
 
+If the available evidence in the paper and supplements is insufficient to establish the target conclusions, or if essential data/code needed to solve the problem are not open-source or missing from sources/, write
+{"unsuitable":"insufficient_evidence|missing_open_data","reason":"...","source_locator":"..."} instead.
+
 Write construct/derivation.json:
 {"overview":"...",
  "premise_checks":[{"id":"<each public input ID>","source_locator":"...","verified":"exact fact or expression checked"}],
@@ -120,10 +123,11 @@ regime. Do not invent inputs or change the requirements.
 
 CASES = """
 Read problem/ and solution/. Write construct/scoring_cases.json:
-{"cases":[{"kind":"valid_alternative|partial|error","description":"...","observable_evidence":"...",
+{"cases":[{"kind":"correct|valid_alternative|partial|error","description":"...","observable_evidence":"...",
  "why":"...","requirement_id":"<public deliverable ID>"}]}
-Provide at least a partial and an error example, plus valid alternatives where supported. Base each case on a
-distinguishable scientific result or reasoning error. Do not reward repeating a given equation, value, or known trend.
+Determine common positive examples (at least correct, plus valid_alternative where another valid route exists) and
+common negative examples (both partial and error). Base each case on a distinguishable scientific result or reasoning
+error. Do not reward repeating a given equation, value, or known trend.
 """
 
 RUBRIC = """
