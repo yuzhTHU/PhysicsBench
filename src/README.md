@@ -2,7 +2,7 @@
 
 从近期物理研究成果构造独立再发现任务，按题包运行不同 Harness 与基模，导出可离线浏览的中文看板。
 
-从仓库根目录执行下面的命令。采集、校验、数值评分和页面生成使用 Python 3.11+ 标准库。首次可用 `python3 -m venv venv` 建立环境。当前仓库的 [看板快照](../data/pipeline/dashboard.html) 可直接用浏览器打开。
+从仓库根目录执行下面的命令。采集、校验、数值评分和页面生成使用 Python 3.11+ 标准库。IRT 分析使用 NumPy 和 SciPy。首次可用 `python3 -m venv venv` 建立环境。当前仓库的 [看板快照](../data/pipeline/dashboard.html) 可直接用浏览器打开。
 
 ## Step 1 · Research Intake
 
@@ -20,7 +20,9 @@ physics-bench collect local notes/ -o output/
 
 每个来源自行筛选。三个固定在线来源的 `-N` 默认取截至今天（UTC）的 90 个自然日，含首尾。用 `--as-of YYYY-MM-DD` 指定截止日，或用 `--limit` 限制条数。Python 调用方可以从 `physicsbench.collector` 导入相应类，调用 `collect()` 得到 `list[ResearchMetadata]`，或用 `iter_collect()` 边采集边处理。
 
-所有来源共用类方法 `BaseCollector.tag(record)`。它通过 `OPENROUTER_API_KEY` 调用轻量文本模型 `qwen/qwen3-30b-a3b-instruct-2507`，读取标题、摘要和关键词，返回带标签的 `ResearchMetadata` 副本。`collect()`、`iter_collect()` 和 CLI 都会自动执行这一步。
+所有来源共用类方法 `BaseCollector.tag(record)`。模型读取标题、摘要和关键词，返回带标签的 `ResearchMetadata` 副本。`collect()`、`iter_collect()` 和 CLI 都会自动执行这一步。
+
+需要推理时，通过 `PHYSICS_BENCH_API_BASE` 指定 OpenAI 兼容的 API 地址（含服务要求的版本路径），通过 `PHYSICS_BENCH_MODEL` 指定模型。默认从 `PHYSICS_BENCH_API_KEY` 取密钥，也可用 `PHYSICS_BENCH_KEY_ENV` 指定另一个环境变量名。无鉴权的服务可将 `PHYSICS_BENCH_KEY_ENV` 设为空值。`PHYSICS_BENCH_PROVIDER` 或 `--provider` 设置运行记录中的服务标签，`--model` 覆盖默认模型。使用 Codex CLI 的命令需要网关支持 Responses API。在线调研还需要网关支持原生网页搜索。
 
 | JSON 字段 | 可选标签 |
 | --- | --- |
@@ -32,47 +34,54 @@ physics-bench collect local notes/ -o output/
 | arXiv | 按首次提交日期和物理分类取候选，再由轻量模型根据每篇的标题、完整摘要、分类和期刊引用判断能否指出本文取得的原创物理结果。保留版本化摘要页、PDF 链接，以及源端提供的期刊引用和 DOI。[arXiv API](https://info.arxiv.org/help/api/user-manual.html) |
 | Left to Solve | 读取维护者确认清单和题目目录，匹配物理主题，按完整证明首次入库日期取数。关联 PR 只提供归约或修订时，取维护者公开确认日作为 `solved_on`，最早发表日期留空。[GitHub 仓库](https://github.com/lefttosolve2/open-math-agents) |
 | Unsolved Science | 检查日期窗口内变动的物理题提交，核对完整解答、证明或登记验证器材料、维护者分诊及新颖性记录。[GitHub 提交目录](https://github.com/Okidoki9903/unsolved-science/tree/main/submissions/solutions) |
-| Codex | 通过一次 `codex exec` 按给定主题检索和核对一手来源。需本机已登录的 Codex CLI。 |
+| Codex | 通过一次 `codex exec` 按给定主题检索和核对一手来源。网关需支持 Responses 的网页搜索工具。 |
 | GitHub | 通过 Codex 在 GitHub 上查找原创物理结果，以包含具体结论的提交、PR、release、issue 或 discussion 为依据，按结果首次公开的日期优先收录近期发现。可省略 `--prompt` 跨领域调研，也可指定方向、仓库或时间范围。 |
-| 本地目录 | 递归处理文本、PDF、常见 Office/OpenDocument 文档及图片。通过 `OPENROUTER_API_KEY` 调用 `qwen/qwen3-vl-30b-a3b-instruct`，可用 `--model` 替换。模型会收到文档节选或图片。PDF 文本和扫描页读取分别使用 Poppler 的 `pdftotext` 和 `pdftoppm`。 |
+| 本地目录 | 递归处理文本、PDF、常见 Office/OpenDocument 文档及图片。处理图片时可用 `PHYSICS_BENCH_VISION_MODEL` 指定视觉模型，默认使用同一模型。模型会收到文档节选或图片。PDF 文本和扫描页读取分别使用 Poppler 的 `pdftotext` 和 `pdftoppm`。 |
 
-GitHub 调研器可以用 `from physicsbench.collector import GithubCollector` 导入，同一类也提供 `GithubConstructor` 名称。它输出的记录使用 `source="github"`。
+GitHub 调研器可以用 `from physicsbench.collector import GithubCollector` 导入。它输出的记录使用 `source="github"`。
 
-arXiv 通过项目的 `OpenRouterAPI` 调用 `qwen/qwen3.6-flash`，可用 `physics-bench collect arxiv --screen-model MODEL` 更换。模型逐篇指出贡献的归属和类型。只有两项分别为“本文取得”和“具体物理结果”才收录，例如新推导的界、仿真得到的物理关系、实测的上限或零结果。只汇总前人结果的综述、只报告运行速度的软件论文应被过滤。含原创测量的巡天、含新推导的综述都可以入选。每批最多处理 8 篇。模型回复缺项或格式错误时重试一次，再次失败则报告错误。收录后才打任务类型和领域标签，`--limit` 统计收录数。[筛选效果与逐篇记录](../notes/261210arXiv原创物理成果筛选.md)
+arXiv 可用 `physics-bench collect arxiv --screen-model MODEL` 更换筛选模型。模型逐篇指出贡献的归属和类型。只有两项分别为“本文取得”和“具体物理结果”才收录，例如新推导的界、仿真得到的物理关系、实测的上限或零结果。只汇总前人结果的综述、只报告运行速度的软件论文应被过滤。含原创测量的巡天、含新推导的综述都可以入选。每批最多处理 8 篇。模型回复缺项或格式错误时重试一次，再次失败则报告错误。收录后才打任务类型和领域标签，`--limit` 统计收录数。[筛选效果与逐篇记录](../notes/261210arXiv原创物理成果筛选.md)
 
 使用 GitHub 的匿名 API 配额不足时，可以设置 `GITHUB_TOKEN`。`ResearchMetadata` 记录标题、摘要、作者、关键词、来源提供的发表或解答日期、研究类型、D1–D9 领域以及材料链接。arXiv 的 `published_on` 表示首次 arXiv 投稿日期，`journal_reference` 和 `doi` 可用于核对更早的期刊发表时间。日期缺少依据时保留空值。
 
 指定 `-o DIR` 会为每项成果写一个 UTF-8 JSON，遇到已打标签的同版本记录会直接跳过。更高的 arXiv 版本会重新打标签并替换旧版。再次遇到旧格式记录时，会为已保存的那一版补上多选标签。省略 `-o` 时逐条刷新标准输出，每行一个 JSON，诊断信息写入标准错误。全文优先使用在线 PDF 链接；本地或仅有临时下载地址的 PDF 按内容哈希缓存到当前目录的 `data/papers/`。仅有证明或网页的成果保留原始来源。补充材料和数据集只记录链接。
 
-## Step 2 · Task Construction
+## Step 2 · Task Construction & Validation
 
-`construct` 使用一个出题 Agent 将一条 `ResearchMetadata` 写成候选题包 `TaskPath`。从仓库根目录激活 `venv/`，使用已登录的 Codex CLI。默认制题模型为 `gpt-6.2-sol`，思考强度为 `max`。每次制题的默认时限为 40 分钟，可用 `--timeout 秒数` 调整。
+`construct` 先从 `ResearchMetadata` 获取论文 PDF、补充材料、公开数据与公开代码并放入 `TaskPath` 的 `sources/`，再依次执行 `build_dag`、`build_problem`、`build_solution`、`build_grading` 四个构造与内联检验阶段，最后经过整题终审与拒绝复核后发布题包 `TaskPath`。每次会话的默认时限为 40 分钟，可用 `--timeout` 调整。
 
 ```sh
 physics-bench construct theoretical_physics -i output/research-example.json
 physics-bench collect arxiv -N 7 --limit 1 | physics-bench construct theoretical_physics
-physics-bench construct computational_physics -i research.json -o /tmp/tasks --model gpt-6.2-sol --reasoning-effort high
+physics-bench construct computational_physics -i research.json -o /tmp/tasks
 physics-bench construct experimental_physics -i measurements.json --supplements --no-print-path
 ```
 
 `-i` 接受单条 JSON（支持缩进）和 JSON Lines。省略 `-i` 或传 `-i -` 时逐条读取标准输入。文件中相对的 PDF 路径以元信息文件所在目录为基准。默认输出父目录为 `./benchmark/tasks/`，每完成一题就向标准输出写一行绝对路径。设置 `--no-print-path` 可以关闭路径输出。重跑同一篇同版本同类型的题会报告目录已存在。
 
-如果出题 Agent 判断论文没有可归属于该文的原创结果，或者只能通过抽样、缩小系统或改换研究方法来出题，`construct()` 返回 `{"ok": false, "msg": "具体理由"}`。CLI 将此对象写成一行 JSON 后继续处理下一条输入，`--no-print-path` 也会保留理由。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
+如果构造过程或终审判定论文或候选题应放弃且经审核 Agent 确认，Python 接口抛出 `UnsuitableResearch`（别名 `TaskRejection`），CLI 将 `{"ok": false, "msg": "具体理由"}` 作为一行 JSON 写到 stderr 后继续处理下一条输入；若审核 Agent 认为该 rejection 理由不足则予以驳回并继续构造。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
 
-出题时需要保留一个独立核心发现的适用范围和证据。公开材料合计上限为 100 MB，预期复现时间上限为一天。Agent 写好题面、参考解和评分器后，构造器检查必需文件、目录和评分表格式，返回候选题包路径。按设计，核对论文、盲解、正反用例和 `ACCEPT / REVISE / DISCARD` 判决属于后续的 Step 3 Task Validation。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
+公开材料合计上限为 100 MB，预期作答时间上限为一天。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
 
 | 题包目录 | 内容 |
 | --- | --- |
-| `sources/` | 原始 `metadata.json` 和完整论文 `reference.pdf`。本地 PDF 会复制，在线 PDF 会下载。可用 `--supplements` 收集补充 PDF，用 `--include-data` 在总量严格小于 100 MB 的范围内收集直接链接的数据。有附件链接时，`attachments.json` 逐项记录是否取得及原因。 |
-| `problem/` | 交给解题者的 `statement.md`、`submission_spec.md` 和题目需要的公开输入。 |
+| `sources/` | 原始 `metadata.json`、完整论文 `reference.pdf`，以及默认下载的补充 PDF（`supplements/`）、公开数据（`data/`）和公开代码（`code/`）。可用 `--no-supplements`、`--no-include-data`、`--no-include-code` 关闭，或用 `--local-materials DIR` 导入本地附件。`attachments.json` 记录来源、入包状态和路径。 |
+| `problem/` | 交给解题者的 `statement.md`、`submission_spec.md`、`requirements.json` 和题目需要的公开输入。 |
 | `solution/` | `answer.md` 给出推导、依据的页码或公式，以及参考提交 `reference/`。数值题附上可运行的分析或仿真程序。 |
 | `grading/` | 独立运行的 `grade.py`、百分制 `rubric.json` 和该题的固定评分材料。 |
+| `construct/` | 私有的研究依赖图 `research.json`、公开规划 `public.json`、求解路径 `derivation.json`、正反评分样例 `scoring_cases.json`、阶段检查记录 `checks.json` 及验证证据 `validation/`。 |
 
-理论题的公开提交规范给出物理量类型、适用条件、待证命题和工具链版本。每个得分点提交一个 `<id>.lean` 证明项。单独调用题包中的评分器时，它在隔离进程中将证明项转换成证书，再启动独立的 Lean 进程对固定命题检查证书和依赖公理。
+四个阶段依次完成构造与质量检验：
+1. `build_dag`：建立研究依赖图 `construct/research.json`；若文章类型不适合可抛出 rejection。
+2. `build_problem`：确定 `construct/public.json` 并生成 `problem/`，并行检查题面清晰度（三份独立盲读对比）与同原论文主问题的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE`（重做一次并重新检查记录）或 `DISCARD`。
+3. `build_solution`：确定求解路径 `construct/derivation.json`（证据不足或关键数据未开源时可抛出 rejection）并构造 `solution/`，检查参考答案与原论文主结论的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
+4. `build_grading`：确定常见正例与反例 `construct/scoring_cases.json` 并构造 `grading/`，生成独立测试提交并检验评分标准区分正反例的能力，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
 
-实验题包含真实测量数据和 `solution/analyze.py`，仿真题包含模型、初边值条件和 `solution/simulate.py`。出题 Agent 用这些材料生成参考结果。独立运行数值评分器时，标量和数组使用题目规定的绝对和相对容差，类别标签作精确比较。
+最后整题终审 Agent 审阅整个 `TaskPath` 及重构后仍遗留的检查问题，决定接受或放弃；任何阶段抛出的 rejection 均由审核 Agent 对照 `TaskPath` 复核。
 
-运行理论题需要 Linux 的 `bwrap`、Poppler 的 `pdftotext` 和已编译的 PhysLean 库。可以用 `--lean-project DIR` 或 `PHYSICS_BENCH_LEAN_PROJECT` 选择其他 Lake 工程，默认取当前 Python 环境的 `physlib/`。本次理论任务使用上游 `v4.24.0`（模块前缀为 `PhysLean`）。在装好对应 Lean/Lake 的新机器上可这样准备环境。[Physlib 源码](https://github.com/leanprover-community/physlib/tree/v4.24.0)
+理论题提交 `submission.md`，科学证据由 `physics-bench grade` 按私有 rubric 评分。实验题提供真实观测和所需的独立标定，使用 `solution/analyze.py`；仿真题提供物理模型及初边值条件，使用 `solution/simulate.py`。数值参考程序在只含公开题目和参考程序的离线沙箱内重算参考值，求解环境提供 Python、NumPy 和 SciPy。作答者提交 `results.json`，数值评分按绝对与相对容差比较，标签采用精确比较。题目要求恢复函数关系时，评分器在私有取点上比较参考表达式和提交表达式的数值。
+
+构造新理论题需要 Poppler 的 `pdftotext`。如需重评分既有 Lean 题包，请根据题包锁定的版本准备已编译的 PhysLean 库，可以用 `--lean-project DIR` 或 `PHYSICS_BENCH_LEAN_PROJECT` 指定 Lake 工程。下面以旧版题包使用的 `v4.24.0` 为例。[Physlib 源码](https://github.com/leanprover-community/physlib/tree/v4.24.0)
 
 ```sh
 git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/physlib venv/physlib
@@ -81,6 +90,42 @@ venv/bin/python "$TASK/grading/grade.py" "$TASK/solution/reference" --lean-proje
 ```
 
 其中 `TASK` 为 `construct` 输出的目录。评分器将总分、满分和逐项得分以 JSON 写到标准输出。数值题使用同一调用方式，省略 `--lean-project`。
+
+## Step 3 · Run and Grade
+
+在 Linux 上用 Bubblewrap 运行 Codex。求解空间包含题面的副本和所需运行时，外部网络由命名空间隔离。应用、浏览器和网页搜索工具关闭，推理请求经过宿主中继，中继拒绝远程工具和远程文件输入。
+
+```sh
+physics-bench run codex -i "$TASK"
+physics-bench collect arxiv | physics-bench construct theoretical_physics | physics-bench run codex | physics-bench grade
+physics-bench grade -i "$TASK" "$RUN"
+```
+
+`run codex` 支持 `--model`、`--reasoning-effort`、`--timeout` 和 `--max-calls`。既有 Lean 题可用 `--lean-project` 指定已编译的 PhysLean 工程。显式选用 `--provider chatgpt` 时使用本机文件型 Codex 登录，选用 `--provider openrouter` 时使用 `OPENROUTER_API_KEY`。凭证由宿主中继持有。
+
+`run codex` 逐行读取 stdin 中的题包路径，每完成一题就向 stdout 写一行归档路径。默认归档到 `benchmark/runs/<题包名>-<YYYYMMDDHHMMSS>/`，时间戳采用 UTC。`-o DIR` 为首题指定新目录，后续题包使用 `DIR-2`、`DIR-3` 等同级目录。运行目录含提交、最终答复、日志、`run.json` 和 `metadata.json`。后者记录题包、Agent、提供方、基模、思考强度、起止时间、用时（秒）和 token 用量。Codex 的完成事件缺少用量时，`token_usage` 为 `null`。[Codex 事件格式](https://learn.chatgpt.com/docs/non-interactive-mode)
+
+`grade` 逐行读取 stdin 中的运行目录，从 `metadata.json` 或旧版 `run.json` 找到对应题包。每次评分输出一个 JSON 对象，含 `task_path`、`run_path`、`run_metadata_path`、`solver`（求解配置快照）、`score`、`max_score`、`criteria` 和 `metadata`（评测模型、思考强度、起止时间、用时和 token 用量）。`criteria` 中的每项包含 `id`、`score` 和 `comment`，存在可用的评分脚本结果时逐项核对。较早的运行如果只有 `run.json`，`run_metadata_path` 为 `null`。`-i TASK RUN` 和 `-i RUN` 用于单次评分。指定 `-o` 时，stdin 批处理写入 JSON Lines，显式指定 `-i` 时写入一个 JSON 对象。Python 的 `BaseGrader.grade_report(task, run)` 返回完整报告，`grade(task, run)` 返回逐项得分。
+
+## Step 4 · Analysis
+
+汇总和 IRT 拟合在本地计算，无需推理网关。`irt-fixed` 可用 `--eci-file` 读取离线榜单快照。
+
+```sh
+physics-bench analysis summary -i output/grades.jsonl
+physics-bench analysis irt -i output/grading-reports/ -o output/irt.json
+physics-bench analysis irt-4pl -i output/grades.jsonl -o output/irt-4pl.json
+cat output/grades.jsonl | physics-bench analysis irt-fixed
+physics-bench analysis irt-fixed -i output/grades.jsonl --eci-file data/eci_scores.csv --model-map data/eci-model-map.json
+```
+
+各分析命令接收 stdin 中的评分报告，也可用 `-i` 读取单个 JSON、JSONL 文件或包含这些文件的目录。`summary`、`irt` 和 `irt-4pl` 按运行器、提供方、基模和思考强度区分 Agent。先以满分归一化，同一配置在同一题上的多次运行取平均。`summary` 再对每个配置做逐题等权平均，输出百分制均分和题数、运行数。
+
+`irt` 使用二参数 Logistic 曲线 `sigmoid(slope * (eci - edi))`。`irt-4pl` 使用 `g + (u - g) * sigmoid(slope * (eci - edi))`，分别估计低能力下的得分下限 `g` 和高能力下的得分上限 `u`。两个联合拟合都在各自的连通分量内定标，令平均 ECI 为 0、Slope 的几何平均为 1。缺测项不参与拟合。
+
+三种 IRT 都使用 Epoch 方法中的 Beta 观测模型，将得分比例截到 `[0.001, 0.999]`，并用带先验正则化的 MAP 点估计拟合。`--score-noise` 指定期望得分为 50% 时的标准差，默认固定为 0.1。[Epoch AI 方法说明](https://epoch.ai/data/eci-documentation/methodology)
+
+`irt-fixed` 默认读取 Epoch AI 的 General ECI CSV，也可用 `--eci-file` 提供同样含 `Model`、`eci` 列的本地快照。各基模的公开 ECI 固定。同一基模在同一题上的运行合并，忽略运行器、提供方和思考档位的差异。只拟合每题的 EDI 和 Slope，单位沿用公开 ECI 量尺。某题少于两个不同的已知 ECI 时，两项结果均为 `null`。找不到唯一公开模型名时，可用 `--model-map` 提供从运行模型 ID 到 CSV 模型名称的 JSON 对象，例如 `{"my-model-id": "GPT-6.2 Sol"}`。[Epoch AI 公开榜单](https://epoch.ai/eci)
 
 ## 既有题库的独立制题入口
 

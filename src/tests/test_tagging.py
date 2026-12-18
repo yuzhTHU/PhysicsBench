@@ -86,7 +86,7 @@ class TaggingTests(unittest.TestCase):
             original = path.read_bytes()
             legacy = ResearchMetadata.from_dict(json.loads(original))
             self.assertEqual((legacy.task_types, legacy.physics_domains), (("理论物理",), ("D8",)))
-            with (patch("physicsbench.collector.base_collector.OpenRouterAPI") as provider,
+            with (patch("physicsbench.collector.base_collector.GatewayAPI") as provider,
                   patch.object(cli, "resolve_pdf", side_effect=AssertionError("unexpected PDF retrieval"))):
                 api = provider.return_value
                 api.chat.side_effect = ["{}", "{}", json.dumps(self.labels)]
@@ -111,7 +111,7 @@ class TaggingTests(unittest.TestCase):
             output.mkdir()
             record = replace(self.paper, sha256=hashlib.sha256(source.read_bytes()).hexdigest(), source_path=source)
             path = old_file(output, record)
-            with (patch("physicsbench.collector.base_collector.OpenRouterAPI") as provider,
+            with (patch("physicsbench.collector.base_collector.GatewayAPI") as provider,
                   patch("physicsbench.collector.local_collector.document_content", side_effect=AssertionError("unexpected extraction"))):
                 provider.return_value.chat.return_value = json.dumps(self.labels)
                 for _ in range(2):

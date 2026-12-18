@@ -8,7 +8,7 @@ from datetime import date, timedelta
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
-from ..api import BaseAPI, OpenRouterAPI
+from ..api import BaseAPI, GatewayAPI
 from ..core import ResearchMetadata
 from ..model import parse_answer
 from .utils import RecentCollector, arxiv_links, arxiv_reference, get
@@ -20,7 +20,6 @@ CATEGORIES = (
     "astro-ph.*", "cond-mat.*", "gr-qc", "hep-ex", "hep-lat", "hep-ph", "hep-th",
     "math-ph", "nlin.*", "nucl-ex", "nucl-th", "physics.*", "quant-ph",
 )
-SCREEN_MODEL = "qwen/qwen3.6-flash"
 SCREEN_BATCH_SIZE = 8
 ORIGINS = {"this_work", "prior_work", "unspecified"}
 RESULT_TYPES = {"physical_finding", "method_or_resource", "plan_or_commentary", "outside_physics", "unspecified"}
@@ -115,7 +114,7 @@ def parse_entry(entry: ET.Element, start: date, end: date) -> ResearchMetadata |
 
 
 class ArxivCollector(RecentCollector):
-    def __init__(self, *, screen_model: str = SCREEN_MODEL, screen_api: BaseAPI | None = None, **window):
+    def __init__(self, *, screen_model: str | None = None, screen_api: BaseAPI | None = None, **window):
         super().__init__(**window)
         self.screen_model = screen_model
         self.screen_api = screen_api
@@ -123,7 +122,7 @@ class ArxivCollector(RecentCollector):
     @staticmethod
     def get_parser() -> argparse.ArgumentParser:
         parser = RecentCollector.get_parser()
-        parser.add_argument("--screen-model", default=SCREEN_MODEL, help="OpenRouter model for arXiv intake decisions")
+        parser.add_argument("--screen-model", help="Override the gateway's arXiv screening model")
         return parser
 
     def screen_batch(self, records: list[ResearchMetadata]) -> list[IntakeDecision]:
@@ -131,7 +130,7 @@ class ArxivCollector(RecentCollector):
         if not records:
             return []
         if self.screen_api is None:
-            self.screen_api = OpenRouterAPI(self.screen_model)
+            self.screen_api = GatewayAPI(self.screen_model, provider=self.provider)
         evidence = [{"key": i, "title": r.title, "abstract": r.summary, "categories": r.keywords,
                      "journal_reference": r.journal_reference} for i, r in enumerate(records)]
         messages = [{"role": "system", "content": SCREEN_PROMPT},

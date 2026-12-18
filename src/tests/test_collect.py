@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from physicsbench.cli import collect as cli
 from physicsbench.collector import (
-    ArxivCollector, BaseCollector, CodexCollector, GithubCollector, GithubConstructor, LeftToSolveCollector, ResearchMetadata,
+    ArxivCollector, BaseCollector, CodexCollector, GithubCollector, LeftToSolveCollector, ResearchMetadata,
 )
 from physicsbench.collector import arxiv_collector, codex_collector, left_to_solve_collector, unsolved_science_collector
 from physicsbench.collector.local_collector import LocalCollector
@@ -101,7 +101,9 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(item.doi, "10.1007/s10773-025-06191-3")
 
     def setUp(self):
-        self.tag_api = self.enterContext(patch("physicsbench.collector.base_collector.OpenRouterAPI")).return_value
+        self.enterContext(patch.dict("os.environ", {"PHYSICS_BENCH_API_BASE": "https://inference.example.test/v1",
+                                                    "PHYSICS_BENCH_MODEL": "test-model", "PHYSICS_BENCH_KEY_ENV": ""}))
+        self.tag_api = self.enterContext(patch("physicsbench.collector.base_collector.GatewayAPI")).return_value
         self.tag_api.chat.return_value = json.dumps({"task_types": ["理论物理"], "physics_domains": ["D7"]})
 
     def test_arxiv_window_category_version_and_pagination(self):
@@ -147,14 +149,14 @@ class IntakeTests(unittest.TestCase):
                     buffer = io.StringIO()
                     with (patch.object(arxiv_collector, "get", side_effect=pages) as get,
                           patch.object(arxiv_collector.time, "sleep"),
-                          patch.object(arxiv_collector, "OpenRouterAPI") as model, redirect_stdout(buffer)):
+                          patch.object(arxiv_collector, "GatewayAPI") as model, redirect_stdout(buffer)):
                         model.return_value.chat.side_effect = [
                             json.dumps({"decisions": [decision(0, origin="prior_work", reason="回顾既有结果")]}),
                             json.dumps({"decisions": [decision(0, reason="新的上界")]}),
                         ]
                         cli.main(["collect", "arxiv", "-N", "1", "--as-of", str(DAY), "--limit", "1",
                                   "--screen-model", "test/screener", *opt])
-                    model.assert_called_once_with("test/screener")
+                    model.assert_called_once_with("test/screener", provider=None)
                     self.assertEqual(model.return_value.chat.call_count, 2)
                     self.assertEqual(get.call_count, 3)
                     self.tag_api.chat.assert_called_once()
@@ -170,7 +172,7 @@ class IntakeTests(unittest.TestCase):
         raw = ('<feed xmlns="http://www.w3.org/2005/Atom">' +
                entry("2612.00001v1", DAY, "physics.ed-ph") + entry("2612.00002v1", "2026-12-07", "hep-th") +
                '</feed>').encode()
-        with patch.object(arxiv_collector, "get", return_value=raw), patch.object(arxiv_collector, "OpenRouterAPI") as model:
+        with patch.object(arxiv_collector, "get", return_value=raw), patch.object(arxiv_collector, "GatewayAPI") as model:
             self.assertEqual(ArxivCollector(days=1, as_of=DAY).collect(), [])
             model.assert_not_called()
         self.tag_api.chat.assert_not_called()
@@ -280,7 +282,7 @@ class IntakeTests(unittest.TestCase):
             output = docs / "out"
             api = Mock()
             api.chat.side_effect = [json.dumps({"title": "Paper"}), json.dumps({"title": "Note"})]
-            with (patch("physicsbench.collector.local_collector.OpenRouterAPI", return_value=api),
+            with (patch("physicsbench.collector.local_collector.GatewayAPI", return_value=api),
                   patch("physicsbench.collector.local_collector.document_content", return_value="text")):
                 cli.main(["collect", "local", str(docs), "-o", str(output)])
                 cli.main(["collect", "local", str(docs), "-o", str(output)])
@@ -356,7 +358,7 @@ class IntakeTests(unittest.TestCase):
             cli.main(["collect", "github", "--prompt", "Find wave speeds", "--limit", "1", "--model", "test-model"])
         command = launch.call_args.args[0]
         self.assertIn("--search", command)
-        domains = command[command.index("-c") + 1]
+        domains = next(arg for arg in command if arg.startswith("tools.web_search.allowed_domains="))
         name, value = domains.split("=", 1)
         self.assertEqual(name, "tools.web_search.allowed_domains")
         self.assertEqual(set(json.loads(value)), set(GithubCollector.search_domains))
@@ -371,7 +373,6 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(result["id"], model_metadata({"title": row["title"], "url": url}, source="codex").id)
 
     def test_github_default_topic_and_hosted_pdf(self):
-        self.assertIs(GithubConstructor, GithubCollector)
         self.assertEqual(GithubCollector.get_parser().parse_args([]).prompt, GithubCollector().prompt)
         url = "https://github.com/example/waves/releases/tag/v1"
         pdf = "https://raw.githubusercontent.com/example/waves/abc/fulltext.pdf"

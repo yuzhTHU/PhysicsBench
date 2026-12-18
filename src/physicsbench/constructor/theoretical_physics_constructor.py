@@ -1,94 +1,95 @@
-"""Construct rediscovery tasks assessed by the Lean 4 kernel."""
-import argparse
-import os
-import shutil
-import subprocess
-import sys
+"""Construct theoretical rediscovery tasks through DAG, problem, solution, and grading stages."""
+
 from pathlib import Path
 
-from ..core.research import ResearchMetadata
 from ..core.task_path import TaskPath
-from ..store import write_json
-from .base_constructor import BaseConstructor, Rejection, install_grader, report_rejection
-
-GUIDE = """
-Choose a central original theoretical result established in the body of the paper. Give the solver the physical setup,
-regime, governing principles, conventions, and what must be derived. Make the mathematical translation explicit.
-Require physically meaningful consequences; expose assumptions at the level of the original model, never assume the
-conclusion. Preserve its full regime or establish a lossless equivalence in the scored proof. A derivation or a proof
-of necessity and sufficiency is welcome. For rediscovery, leave the principal physical law or threshold to be supplied by the solver. A useful public
-Lean interface is an existential over a response function or coefficient whose arguments are restricted to the
-available controls; characterize it by the governing relations. Do not publish its closed form anywhere in problem/
-or Challenge.lean. Avoid unconstrained witnesses or a predicate that can merely repeat the model. Intermediate
-lemmas with a given statement may be graded for their derivation. Avoid padding the rubric with arithmetic.
-There is no example task to imitate.
-
-Only write problem/statement.md and problem/submission_spec.md for the solver. In grading/Challenge.lean write imports,
-definitions and one closed proposition per criterion, in the root namespace: def <rubric_id> : Prop := ...
-Use the supplied library version (grading/environment.json); import a relevant PhysLean or Physlib module and suitable
-Mathlib modules that are available in the declared project. No solutions, private citations, custom axioms, sorry,
-new syntax or executable commands in Challenge.lean. The host appends this exact public interface to submission_spec.md.
-In submission_spec.md explain how to supply one UTF-8 file <id>.lean per criterion. Each file is a single Lean term
-(usually 'by ...') proving that proposition, with no imports or top-level declarations. The grader accepts arbitrary
-kernel-checked proofs with only the standard classical axioms and scores each independently.
-Write solution/reference/<id>.lean for all criteria, solution/answer.md and grading/rubric.json. Source locators
-belong in the answer. scoring fields have the form {"criteria":[{"id":"...","points":...,"description":"..."}]}.
-Use few genuinely distinct criteria. Preserve the supplied grade.py, proof_certificate.lean and environment.json.
-Use the configured Lake checkout as needed to write the reference proofs. Leave only task artifacts in the package.
-"""
+from .construction_plan import CASES, DERIVATION, PUBLIC, RESEARCH, RUBRIC
+from .research_graph import TheoreticalResearchGraph
+from .staged_constructor import StagedConstructor
 
 
-class TheoreticalPhysicsConstructor(BaseConstructor):
-    def __init__(self, *, lean_project: Path | None = None, **options):
-        super().__init__(**options)
-        self.lean_project = Path(lean_project or os.getenv("PHYSICS_BENCH_LEAN_PROJECT") or Path(sys.prefix) / "physlib").resolve()
+class TheoreticalPhysicsConstructor(StagedConstructor):
+    discipline = "theoretical_physics"
+    graph_type = TheoreticalResearchGraph
+    judgment_kind = "research_judgment"
+    research_guide = """
+    A research_judgment is a model, choice of method or approximation to be justified by the solver.
+    Record why the authors could make that choice and what evidence was available before making it.
+    The task should recover the full primary theory result and its physical domain.
+    If the article type is unsuitable for a theoretical physics rediscovery task, report out_of_scope.
+    """
+    public_guide = """
+    Give starting conditions and definitions, leaving the key choice of model or asymptotic route open.
+    Frame the deliverables around phenomena, limiting validity and conditions, including unresolved signs
+    or orders when those are the discovery. Do not ask the solver to follow a prescribed derivation.
+    """
+    derivation_guide = """
+    Carry out the analysis, including the algebraic steps in the required approximation order or regime.
+    If the paper's evidence is insufficient or essential data/inputs are not publicly available, report unsuitable.
+    """
+
+    def __init__(self, *, reasoning_effort: str = "low", **options):
+        super().__init__(reasoning_effort=reasoning_effort, **options)
 
     @classmethod
-    def get_parser(cls) -> argparse.ArgumentParser:
+    def get_parser(cls):
         parser = super().get_parser()
-        parser.add_argument("--lean-project", type=Path, help="Built PhysLean/Physlib Lake workspace")
+        parser.set_defaults(reasoning_effort="low")
         return parser
 
-    @report_rejection
-    def construct(self, research: ResearchMetadata) -> TaskPath | Rejection:
-        project = self.lean_project
-        if not (project / "lean-toolchain").is_file():
-            raise ValueError(f"Missing Lean workspace at {project}; supply --lean-project")
-        toolchain = (project / "lean-toolchain").read_text().strip()
-        rev = subprocess.run(["git", "-C", str(project), "rev-parse", "--show-toplevel"], capture_output=True, text=True)
-        revision = None
-        if rev.returncode == 0 and Path(rev.stdout.strip()).resolve() == project:
-            revision = subprocess.check_output(["git", "-C", str(project), "rev-parse", "HEAD"], text=True).strip()
-        env = dict(os.environ, PHYSICS_BENCH_LEAN_PROJECT=str(project),
-                   PATH=str(Path(sys.prefix) / "bin") + os.pathsep + os.environ.get("PATH", ""))
-        with self.draft(research, "theoretical_physics", "solution/reference",
-                        required_files=("grading/Challenge.lean", "solution/reference/{id}.lean")) as (task, destination):
-            install_grader(task, "lean_grade.py")
-            shutil.copyfile(Path(__file__).with_name("proof_certificate.lean"), task / "grading/proof_certificate.lean")
-            settings = {"toolchain": toolchain, "revision": revision}
-            write_json(task / "grading/environment.json", settings)
+    def build_dag(self, task: TaskPath) -> TaskPath:
+        """Organize the paper into a research DAG in construct/research.json, or raise a rejection."""
+        self._author_dag(task)
+        return task
 
-            message = (f"Read the paper and construct the theoretical task now. The Lake project is {project}. "
-                       "Inspect its installed .olean files if choosing imports. Preserve the published source.")
-            self.author(task, GUIDE, message, env=env)
-            attach_interface(task, settings)
-        return destination
+    def build_problem(self, task: TaskPath) -> TaskPath:
+        """Determine public.json, build problem/, check clarity & main-question consistency, and review/revise."""
+        val_root = task / "construct/validation/problem"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="problem",
+            step_name="build_problem",
+            val_root=val_root,
+            task_artifacts=("problem", PUBLIC, RESEARCH),
+            draft_paths=(PUBLIC,),
+            author_fn=lambda directions="", seed_drafts=None: self._author_problem(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: self.reviewer.check_problem(task, Path(attempt_dir)),
+        )
 
+    def build_solution(self, task: TaskPath) -> TaskPath:
+        """Determine derivation route, build solution/, check conclusion consistency, and review/revise."""
+        val_root = task / "construct/validation/solution"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="solution",
+            step_name="build_solution",
+            val_root=val_root,
+            task_artifacts=("problem", "solution", DERIVATION),
+            draft_paths=(DERIVATION, "solution/answer.md"),
+            author_fn=lambda directions="", seed_drafts=None: self._author_solution(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: [
+                self.reviewer.check_solution_consistency(task, Path(attempt_dir) / "solution_consistency")
+            ],
+        )
 
-def attach_interface(task, settings):
-    """Ship the exact Lean interface and runtime pin in the solver's submission spec."""
-    from ..tasks import files_in
-    files_in(task / "problem")
-    spec = task / "problem/submission_spec.md"
-    heading = "\n\n## Lean 形式化接口\n"
-    public = spec.read_text(encoding="utf-8").partition(heading)[0].rstrip()
-    if not public:
-        raise ValueError("Empty submission specification")
-    interface = (task / "grading/Challenge.lean").read_text(encoding="utf-8").strip()
-    version = settings["toolchain"]
-    revision = settings.get("revision")
-    runtime = f"离线环境使用 `{version}`"
-    if revision:
-        runtime += f" 和 PhysLean/Physlib 版本 `{revision}`"
-    spec.write_text(public + heading + "\n" + runtime + "。以下声明在提交时自动提供。\n\n```lean\n"
-                    + interface + "\n```\n", encoding="utf-8")
+    def build_grading(self, task: TaskPath) -> TaskPath:
+        """Determine positive/negative cases, build grading/, check discrimination ability, and review/revise."""
+        val_root = task / "construct/validation/grading"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="grading",
+            step_name="build_grading",
+            val_root=val_root,
+            task_artifacts=("problem", "solution", "grading", CASES),
+            draft_paths=(CASES, RUBRIC),
+            author_fn=lambda directions="", seed_drafts=None: self._author_grading(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: [
+                self.reviewer.check_grading_correctness(task, Path(attempt_dir) / "grading_correctness")
+            ],
+        )

@@ -1,39 +1,43 @@
-"""Build an inference task from actual experimental measurements."""
-import argparse
+"""Build experimental rediscovery tasks supported by actual blind measurements."""
 
-from ..core.research import ResearchMetadata
-from ..core.task_path import TaskPath
-from .base_constructor import BaseConstructor, Rejection, install_grader, report_rejection
-from .numeric import FORMAT
-
-GUIDE = """
-Design an experiment-data inference task using the full observations needed for the original claim.
-Tables may serve as inputs if sufficient for the actual inference. Separate measured from fitted quantities.
-Document extraction, precision, uncertainty, calibration and selection in the private solution. Do not fabricate
-observations or treat simulated data as measurements. If the source contains insufficient measurements, explain why
-and stop. Publish the usable measurements in problem/data with units and calibration inputs. Ask for physically
-meaningful estimates, uncertainty or consistency tests; allow alternative analyses within defensible tolerances.
-Write a reference analysis in solution/analyze.py which reads the blinded public data and independently recovers
-the requested results. Keep reference numbers, paper titles and interpretation out of the public data files.
-"""
+from .numeric import NumericRediscoveryConstructor
+from .research_graph import ExperimentalResearchGraph
 
 
-class ExperimentalPhysicsConstructor(BaseConstructor):
+class ExperimentalPhysicsConstructor(NumericRediscoveryConstructor):
+    discipline = "experimental_physics"
+    graph_type = ExperimentalResearchGraph
+    judgment_kind = "analysis_judgment"
+    reference_program = "analyze.py"
+    material_dir = "problem/data"
+    measured = True
+    research_guide = """
+    Record actual pre-inference readings and their provenance as observation nodes. Distinguish independent
+    instrument calibration, data selection and measurement uncertainties from the newly inferred law or contrasts.
+    Use analysis_judgment for choices of predictors, fit, normalization, exclusions or competing hypotheses that
+    the solver should justify. A published plot of inferred quantities is not raw observations for that inference.
+    """
+    public_guide = """
+    Stage all original observed inputs required for the central result, with units, independent calibration and
+    uncertainty where available. Either select original data files or faithfully transcribe complete measured values
+    from a source table. Never generate plausible surrogate data, digitize a fitted curve as if it were measurements,
+    or substitute a computed observable already encoding the answer. Use neutral labels and define instruments and
+    experimental conditions without naming the discovered predictors, law, direction or model. When the data
+    discriminate only some hypotheses, restrict the question to the distinguishable comparison without inventing
+    a law. Supply quantitative deliverables with explicit expected data shape, units and uncertainty conventions.
+    """
+    derivation_guide = """
+    Verify that the package includes the full distinguishable observations, exact extraction and selection,
+    units, calibration, and uncertainties. Derive the answer from those observations, explaining competing
+    analyses and why the observed contrast identifies the finding. Specify a reproducible analysis and
+    uncertainty checks. Raw observations that do not exist cannot be replaced by simulated or inferred values.
+    """
+
     def __init__(self, *, include_data=True, **options):
         super().__init__(include_data=include_data, **options)
 
     @classmethod
-    def get_parser(cls) -> argparse.ArgumentParser:
+    def get_parser(cls):
         parser = super().get_parser()
         parser.set_defaults(include_data=True)
         return parser
-
-    @report_rejection
-    def construct(self, research: ResearchMetadata) -> TaskPath | Rejection:
-        with self.draft(research, "experimental_physics", "problem/data", "solution/reference",
-                        required_files=("solution/analyze.py", "solution/reference/results.json")) as (task, destination):
-            install_grader(task, "numeric_grade.py")
-            self.author(task, GUIDE + FORMAT, "Use the paper and its measurements to construct the experimental task and reference result.")
-            if not any(p.is_file() and p.stat().st_size for p in (task / "problem/data").rglob("*")):
-                raise ValueError("Experimental tasks require measured data in problem/data")
-        return destination
