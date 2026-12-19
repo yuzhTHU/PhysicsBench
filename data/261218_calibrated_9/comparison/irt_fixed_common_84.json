@@ -1,0 +1,263 @@
+{
+  "model": "fixed_eci_2pl_beta_map",
+  "score_noise": 0.1,
+  "scale": {
+    "eci_source": "data/261218_calibrated_9/eci_scores.csv",
+    "slope_unit": "per_eci_point"
+  },
+  "agents": [
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "eci": 156.82,
+      "input_models": [
+        "deepseek-v4.1-flash"
+      ],
+      "task_count": 28,
+      "run_count": 28
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "eci": 168.18,
+      "input_models": [
+        "gpt-6.2-sol"
+      ],
+      "task_count": 28,
+      "run_count": 28
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "eci": 175.08,
+      "input_models": [
+        "gpt-6.3-astra"
+      ],
+      "task_count": 28,
+      "run_count": 28
+    }
+  ],
+  "tasks": [
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1007-jhep11-2026-107-488a51fa",
+      "edi": 160.1100271965433,
+      "slope": 0.3388178626578563,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1007-jhep12-2026-006-40f88916",
+      "edi": 159.76905898170833,
+      "slope": 0.2815056444850978,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1016-j-physletb-2026-140948-eb14f52f",
+      "edi": 162.74279814676757,
+      "slope": 0.5985947432101135,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1016-j-physletb-2026-140987-5f39d6c6",
+      "edi": 149.5528767414327,
+      "slope": 0.16345568350197204,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-11921-18f08301",
+      "edi": 163.5083341049996,
+      "slope": 0.530986809682246,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-11976-49db8277",
+      "edi": 164.7233019173368,
+      "slope": 0.4448659050649787,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-12046-064103d1",
+      "edi": 156.25228929540287,
+      "slope": 0.14237117201907706,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-12145-6c0eaace",
+      "edi": 163.14080017479407,
+      "slope": 0.5575854208605232,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-12168-79feb8df",
+      "edi": 164.53605140016683,
+      "slope": 0.455215449489368,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-12216-f06f61e9",
+      "edi": 162.74916608330136,
+      "slope": 0.5966429341845076,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-12219-2c5f97de",
+      "edi": 155.9312261802121,
+      "slope": 0.17248781659840945,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1017-jfm-2026-12406-3d2baea9",
+      "edi": 203.7633408301564,
+      "slope": 0.12487299236267671,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1051-0004-6361-202558544-e5f2e4d6",
+      "edi": 203.7633408301564,
+      "slope": 0.12487299236267671,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1103-5r2x-gll6-d6d8e143",
+      "edi": 162.74279814676757,
+      "slope": 0.5985947432101135,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1103-bx6m-13rm-642c55d8",
+      "edi": 163.84386151189761,
+      "slope": 0.5075579899869929,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1103-f6s1-3glr-0bf3b15e",
+      "edi": 147.9288495896572,
+      "slope": 0.1657446553561522,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1103-wd4x-53rr-ac3855e5",
+      "edi": 163.54144122621673,
+      "slope": 0.523776616607875,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-doi-10-1103-wdpj-398s-80ee5fa4",
+      "edi": 155.74245682095705,
+      "slope": 0.12199040246365186,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-local-0a569f91977df6eae14e-0430011f",
+      "edi": 156.8040125184819,
+      "slope": 0.19516290020842225,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_astra_merged_20/tasks/theoretical_physics-local-da40f0eef2d3536fdca2-b137a286",
+      "edi": 209.20880663253334,
+      "slope": 0.04864132964267545,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1007-jhep12-2026-057-0525bf78",
+      "edi": 206.48747791907417,
+      "slope": 0.09098175800255531,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1016-j-physletb-2026-140920-51fb6ba6",
+      "edi": 163.78837997008014,
+      "slope": 0.4906772600956061,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1016-j-physletb-2026-141027-9f41f6dd",
+      "edi": 164.87369419728503,
+      "slope": 0.41879912206148573,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1017-jfm-2026-12121-68966275",
+      "edi": 163.5083341049996,
+      "slope": 0.530986809682246,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1017-jfm-2026-12230-3f783cf0",
+      "edi": 162.75234492548927,
+      "slope": 0.5956675915081499,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1038-s41534-026-01422-9-bcc3639b",
+      "edi": 162.48475921506403,
+      "slope": 0.3144023242673967,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1038-s42005-026-02854-7-a5661b70",
+      "edi": 191.56155453681737,
+      "slope": 0.059596204762541904,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    },
+    {
+      "task_path": "data/261218_calibrated_9/tasks/theoretical_physics-doi-10-1103-b28p-yb2t-2752f54a",
+      "edi": 163.95538339602598,
+      "slope": 0.48628474637920116,
+      "model_count": 3,
+      "distinct_eci_count": 3,
+      "fit_status": "fitted"
+    }
+  ]
+}

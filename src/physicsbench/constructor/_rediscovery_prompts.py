@@ -13,6 +13,10 @@ should describe the system and ask open questions about its behavior. Do not nam
 hypotheses, transforms, approximation order, expected direction, or number/type of new constraints in that question.
 Preserve each major observable and its tested physical cases. Select target nodes for what must be rediscovered
 including the compound main conclusion and supporting core findings, excluding routine intermediate steps.
+Put only the paper's primary scientific discoveries and core verifiable physical conclusions in target_result_ids.
+Keep intermediate lemmas, proof-bridge steps, coordinate transforms, or auxiliary diagnostic choices as internal
+nodes (result or judgment) rather than target_result_ids, so the public problem does not prescribe the authors'
+proof route.
 
 Write construct/research.json:
 {"main_question":"...", "main_result_id":"...", "target_result_ids":["..."],"nodes":[
@@ -65,6 +69,19 @@ to create in sources/. Read each selected attachment to verify what was availabl
 the file contains computed columns or solved outputs. A mixed workbook may also reveal the result; withhold it
 if the solver would see those outputs. Preserve all essential regimes and evidence.
 Never regenerate, interpolate or invent missing measurements, or silently replace them with calculated outputs.
+
+Before finalizing construct/public.json, run this self-check on every input and objective so the first draft is
+already self-contained and unambiguous:
+1. Reference scales, conventions, and normalizations: for every formula, dimensionless number, empirical relation,
+   or named probability distribution in inputs/objectives, explicitly state all symbols, sign conventions, density
+   or velocity reference scales, and exact normalization (e.g., survival function or Laplace transform). Verify no
+   mathematical assumption contradicts a specified discrete/atomic or singular case.
+2. Exact comparison direction and statistical scope: state explicitly whether a target asks for a lower bound,
+   upper bound, or two-sided bound (and whether it must be scale/radius-independent); state whether distributions,
+   peaks, or averages are per-state, total, first-passage, or full-period, and whether boundary singularities count.
+3. Preserve quantitative testability without prescribing the proof route: do not relax a specific physical forcing,
+   noise law, or benchmark case into an arbitrary class when doing so prevents recovering the paper's quantitative
+   law; at the same time, leave the solver's derivation route, approximations, and equivalent formulations open.
 """
 
 MEASURED_PUBLIC = """

@@ -79,12 +79,14 @@ def _existing_drafts(task: TaskPath, paths: tuple[str, ...]) -> dict[str, str]:
 
 def _revision_feedback(stage_label: str, evidence: list[ValidationEvidence],
                        reason: str, rebuttal: str = "") -> str:
-    findings = [finding for item in evidence for finding in item.findings]
-    payload = {"decision_reason": reason, "findings": findings}
+    all_findings = [finding for item in evidence for finding in item.findings]
+    blocking = [f for f in all_findings if not f.startswith("[minor]")]
+    payload = {"decision_reason": reason, "blocking_findings": blocking or all_findings}
     if rebuttal:
         payload["overruled_rejection_note"] = rebuttal
     return (
-        f"\nRevise the {stage_label} artifacts to resolve all issues identified during verification. "
+        f"\nRevise the {stage_label} artifacts to resolve ONLY the blocking issues identified during verification, "
+        "without over-specifying minor choices or disclosing the paper's private solution path. "
         "Inspect previous_attempt/ when present and write the updated artifacts to the requested output paths:\n"
         + json.dumps(payload, ensure_ascii=False, indent=2)
     )

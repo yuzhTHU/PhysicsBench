@@ -132,21 +132,33 @@ class TaskReviewer:
         write_file(output, "\n\n".join(sections) + "\n")
 
     def _review(self, scope: CheckScope, directory: Path, prompt: str,
-                inputs: dict[str, Path]) -> ValidationEvidence:
+                inputs: dict[str, Path], *, citation_inputs: dict[str, Path] | None = None) -> ValidationEvidence:
         with _staged(inputs) as work:
+            if "sources" in inputs:
+                _index_sources_pdfs(work / "sources")
             result = self._call(work, prompt, prompts.REVIEW_SCHEMA, directory / "logs/review.jsonl")
         report = result["review"].strip()
         if not report:
             raise ValueError(f"Codex returned an empty review for {directory}")
         write_file(directory / "review.md", report + "\n")
+        allowed_citations = inputs if citation_inputs is None else citation_inputs
         findings = []
+        structured = []
         for item in result["findings"]:
+            severity = item.get("severity", "blocking")
             area, risk, details = item["area"], item["risk"].strip(), item["details"].strip()
-            locations = [_evidence_location(cite, inputs) for cite in item["evidence"]]
-            if area not in prompts.AREAS or not risk or not details or not locations:
+            locations = [_evidence_location(cite, allowed_citations) for cite in item["evidence"]]
+            if (severity not in prompts.SEVERITIES or area not in prompts.AREAS
+                    or not risk or not details or not locations):
                 raise ValueError(f"An unsupported finding was returned for {directory}: {item}")
-            findings.append(f"{area}存在{risk}质量风险：{details}（证据：{'、'.join(locations)}）")
+            text = f"[{severity}] {area}存在{risk}质量风险：{details}（证据：{'、'.join(locations)}）"
+            findings.append(text)
+            structured.append({
+                "severity": severity, "area": area, "risk": risk,
+                "details": details, "locations": locations, "text": text,
+            })
         write_json(directory / "findings.json", findings)
+        write_json(directory / "findings_detail.json", structured)
         return ValidationEvidence(scope, findings, directory)
 
     def check_problem_clarity(self, task: TaskPath, directory: Path) -> ValidationEvidence:
@@ -177,8 +189,10 @@ class TaskReviewer:
             )
             for read in reads:
                 read.result()
+        citation_inputs = {"source.md": source, "problem.md": candidate}
+        review_inputs = {**citation_inputs, "sources": task / "sources"}
         return self._review("Problem Consistency", directory, prompts.REVIEW_PROBLEM_CONSISTENCY,
-                            {"source.md": source, "problem.md": candidate})
+                            review_inputs, citation_inputs=citation_inputs)
 
     def check_problem(self, task: TaskPath, attempt_dir: Path) -> list[ValidationEvidence]:
         """Run problem clarity and primary-question consistency checks in parallel."""
@@ -200,8 +214,10 @@ class TaskReviewer:
             )
             for read in reads:
                 read.result()
+        citation_inputs = {"source.md": source, "solution.md": candidate}
+        review_inputs = {**citation_inputs, "sources": task / "sources"}
         return self._review("Solution Consistency", directory, prompts.REVIEW_SOLUTION_CONSISTENCY,
-                            {"source.md": source, "solution.md": candidate})
+                            review_inputs, citation_inputs=citation_inputs)
 
     def _score_case(self, task: TaskPath, directory: Path, key: str) -> dict:
         if read_json(task / "grading/rubric.json").get("method") in {"scientific_rediscovery", "numeric_rediscovery"}:
@@ -258,8 +274,19 @@ class TaskReviewer:
     def decide_stage(self, task: TaskPath, stage_name: str, evidence: list[ValidationEvidence],
                      attempt_dir: Path, *, task_artifacts: tuple[str, ...] = ()) -> dict:
         """Ask a decision agent whether to ACCEPT, REVISE, or DISCARD the current stage."""
-        summary = [{"scope": item.scope, "findings": item.findings, "evidence_dir": item.evidence_dir.name}
-                   for item in evidence]
+        summary = []
+        for item in evidence:
+            blocking_count = sum(1 for f in item.findings if f.startswith("[blocking]"))
+            minor_count = sum(1 for f in item.findings if f.startswith("[minor]"))
+            if blocking_count + minor_count < len(item.findings):
+                blocking_count += len(item.findings) - blocking_count - minor_count
+            summary.append({
+                "scope": item.scope,
+                "blocking_count": blocking_count,
+                "minor_count": minor_count,
+                "findings": item.findings,
+                "evidence_dir": item.evidence_dir.name,
+            })
         staged_inputs: dict[str, Path] = {item.evidence_dir.name: item.evidence_dir for item in evidence}
         for rel in task_artifacts:
             path = task / rel

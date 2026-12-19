@@ -270,6 +270,7 @@ class ConstructionTests(unittest.TestCase):
                 findings = []
                 if post_revision_finding and attempt_name == "attempt_2" and scope_dir == "problem_clarity":
                     findings = [{
+                        "severity": "minor",
                         "area": "problem",
                         "risk": "轻微符号提示",
                         "details": "重构后仍保留了一处非致命的符号习惯差异。",

@@ -61,7 +61,7 @@ class ConstructorReviewTests(unittest.TestCase):
                         self.assertIn(f"Independent reading reading_{index}", reading)
                         self.assertEqual(sum(line.startswith("## ") for line in reading.splitlines()), 6)
                     return {"review": "The public task leaves a boundary condition implicit.", "findings": [{
-                        "area": "problem", "risk": "条件未公开", "details": "三份解读均未识别预期边界条件。",
+                        "severity": "blocking", "area": "problem", "risk": "条件未公开", "details": "三份解读均未识别预期边界条件。",
                         "evidence": [{"file": "reading_1.md", "start_line": 3, "end_line": 3},
                                      {"file": "problem/submission_spec.md", "start_line": 1, "end_line": 1},
                                      {"file": "construct/public.json", "start_line": 1, "end_line": 1}],
@@ -73,9 +73,9 @@ class ConstructorReviewTests(unittest.TestCase):
                     self.assertEqual(inputs, {"problem"})
                     return {"markdown": "Task question\nDifferent regime"}
                 if log.parent.parent.name == "problem_consistency" and log.name == "review.jsonl":
-                    self.assertEqual(inputs, {"source.md", "problem.md"})
+                    self.assertEqual(inputs, {"source.md", "problem.md", "sources"})
                     return {"review": "Compared problem regime.", "findings": [{
-                        "area": "problem", "risk": "适用条件不一致", "details": "题面改变了原文的参数范围。",
+                        "severity": "blocking", "area": "problem", "risk": "适用条件不一致", "details": "题面改变了原文的参数范围。",
                         "evidence": [{"file": "source.md", "start_line": 2, "end_line": 2},
                                      {"file": "problem.md", "start_line": 2, "end_line": 2}],
                     }]}
@@ -86,9 +86,9 @@ class ConstructorReviewTests(unittest.TestCase):
                     self.assertEqual(inputs, {"problem", "solution"})
                     return {"markdown": "Derived conclusion: coefficient is -2\nValid for weak coupling"}
                 if log.parent.parent.name == "solution_consistency" and log.name == "review.jsonl":
-                    self.assertEqual(inputs, {"source.md", "solution.md"})
+                    self.assertEqual(inputs, {"source.md", "solution.md", "sources"})
                     return {"review": "Sign differs from paper conclusion.", "findings": [{
-                        "area": "answer", "risk": "主结论符号不一致", "details": "参考答案的系数符号与原文相反。",
+                        "severity": "blocking", "area": "answer", "risk": "主结论符号不一致", "details": "参考答案的系数符号与原文相反。",
                         "evidence": [{"file": "source.md", "start_line": 1, "end_line": 1},
                                      {"file": "solution.md", "start_line": 1, "end_line": 1}],
                     }]}
@@ -110,7 +110,7 @@ class ConstructorReviewTests(unittest.TestCase):
                 self.assertEqual([row["passed"] for row in checks["ranges"]], [True, None, False])
                 self.assertIsNone(checks["comparisons"][0]["passed"])
                 return {"review": "Wrong answer awarded 100.", "findings": [{
-                    "area": "grading", "risk": "错误解得分偏高", "details": "错误解实得 100 分。",
+                    "severity": "blocking", "area": "grading", "risk": "错误解得分偏高", "details": "错误解实得 100 分。",
                     "evidence": [{"file": "scores/wrong.json", "start_line": 2, "end_line": 5}],
                 }]}
 

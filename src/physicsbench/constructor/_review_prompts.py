@@ -14,6 +14,7 @@ TEXT = {"type": "string"}
 INTEGER = {"type": "integer"}
 NUMBER = {"type": "number"}
 AREAS = ("source", "problem", "answer", "grading")
+SEVERITIES = ("blocking", "minor")
 CASE_KINDS = ("correct", "partial", "incorrect")
 STAGE_DECISIONS = ("ACCEPT", "REVISE", "DISCARD")
 FINAL_DECISIONS = ("ACCEPT", "DISCARD")
@@ -38,6 +39,7 @@ SCORE_SCHEMA = object_schema(analysis=TEXT)
 REVIEW_SCHEMA = object_schema(
     review=TEXT,
     findings=array(object_schema(
+        severity={"type": "string", "enum": list(SEVERITIES)},
         area={"type": "string", "enum": list(AREAS)}, risk=TEXT, details=TEXT,
         evidence=array(object_schema(file=TEXT, start_line=INTEGER, end_line=INTEGER)),
     )),
@@ -94,40 +96,66 @@ file, section, and line locators for each claim.
 """
 
 _CITATIONS = """
-In the review, justify each conclusion with specific evidence locations. For each risk, return area,
-a short risk label (omit the words 质量风险), a detailed explanation, and actual line ranges in the
-listed evidence files. Use nl -ba to get the line numbers. Cite only material you read, use paths
-exactly as listed or staged, and include at least one evidence range per finding. Return an empty
-findings array when no risk is identified. Do not invent a finding to fill the array.
+In the review, justify each conclusion with specific evidence locations. For each risk, return severity
+("blocking" or "minor"), area, a short risk label (omit the words 质量风险), a detailed explanation, and actual
+line ranges in the listed evidence files. Use nl -ba to get the line numbers. Cite only material you read, use
+paths exactly as listed or staged, and include at least one evidence range per finding.
+
+Severity calibration (strictly enforce this distinction):
+- "blocking": ONLY for defects that make the task unsolvable, mathematically/physically contradictory, change the
+  core scientific conclusion or quantitative answer under reasonable readings, omit an essential pre-research
+  premise/scale/normalization required to obtain the target result, disclose the paper's core discovery or key
+  research judgment, or cause valid positive submissions to fail / invalid negative submissions to pass grading.
+- "minor": harmless wording nuances, optional extension depth, reminders about accepting equivalent formulations
+  or conventions during grading, or secondary details that do not prevent faithful independent solving.
+
+Return an empty findings array when no material risk is identified. Do not invent findings or inflate minor
+wording/leniency notes into blocking findings.
 """
 
 REVIEW_PROBLEM_CONSISTENCY = """
 Compare source.md and problem.md item by item to verify consistency between the constructed problem
-and the original paper's main research question. Cover these four questions in your Markdown review:
+and the original paper's main research question. You may also inspect sources/ (including reference-pages.txt
+or reference.pdf via pdftotext -layout) to verify any formula, coefficient, boundary condition, or parameter
+not quoted in source.md. Cover these four questions in your Markdown review:
 1. Does problem/ correspond to the primary scientific question actually addressed by the paper?
 2. Do all given data, conditions, definitions, and calibrations in problem/ come faithfully from the
    paper's pre-research setup (or constitute reasonable, lossless, explicitly described adaptations)?
 3. Were any essential applicability conditions, parameter domains, or physical premises omitted or altered?
 4. Does problem/ preserve independent rediscovery (neither leaking the paper's key research choice or
    conclusion as a given premise, nor shrinking a quantitative discovery into a narrower or different problem)?
+
+IMPORTANT: NEVER label "not mentioned in source.md / unable to confirm from the extract alone" as a "blocking"
+finding. If a detail in problem.md is absent from source.md, check sources/ directly first; if it matches
+sources/, do not report a finding at all. Even if traceability remains partial, it is at most "minor", never
+"blocking". Only report a "blocking" finding when evidence establishes an actual contradiction, essential
+missing input, major scope distortion, or serious disclosure of the paper's core discovery/method.
+
 Pair specific supporting or contradicting statements from source.md and problem.md, citing the original
 paper page/equation and public problem section reported in the extracts. The evidence files for findings
-are source.md and problem.md.
+citations must be source.md and problem.md.
 """ + _CITATIONS
 
 REVIEW_SOLUTION_CONSISTENCY = """
 Compare source.md and solution.md item by item to verify consistency between the constructed reference
-solution and the original paper's primary scientific conclusions. Cover these four questions in your
-Markdown review:
+solution and the original paper's primary scientific conclusions. You may also inspect sources/ (including
+reference-pages.txt or reference.pdf via pdftotext -layout) to verify any equation, value, or condition not
+quoted in source.md. Cover these four questions in your Markdown review:
 1. Do the primary scientific conclusions in solution/ match the main conclusions established in the paper?
 2. Are all formulas, signs, prefactors, exponents, quantitative values, and limiting behaviors consistent
    with the paper's equations and results (accounting only for independently verified typographical errata)?
 3. Were any applicability conditions, physical regimes, or validity boundaries omitted, distorted, or
    generalized beyond what the paper's evidence supports?
 4. Does solution/ completely and rigorously establish every deliverable requested in problem/?
+
+IMPORTANT: NEVER label "not mentioned in source.md / unable to confirm from the extract alone" as a "blocking"
+finding. Verify directly against sources/ first; if consistent with sources/, do not report a finding. Only
+mark "blocking" for actual contradictions, wrong signs/prefactors/values, unsupported claims, or missing
+required deliverables.
+
 Pair specific supporting or contradicting statements from source.md and solution.md, citing the original
-paper page/equation and solution section reported in the extracts. The evidence files for findings are
-source.md and solution.md.
+paper page/equation and solution section reported in the extracts. The evidence files for findings citations
+must be source.md and solution.md.
 """ + _CITATIONS
 
 READ_PROBLEM = """
@@ -147,8 +175,11 @@ open. In alternatives, describe other readings a careful participant could reaso
 from the public text and how each would change the expected task or deliverable.
 
 Distinguish what the wording clearly requires from your inferences. Cite the relevant public
-files and sections or lines. State when no substantive ambiguity or alternative is apparent;
-do not invent missing details or resolve an ambiguity by devising a solution.
+files and sections or lines. In ambiguities and alternatives, only report genuine ambiguities that could
+materially change the core physical question, quantitative target, or deliverable validity. Open choices of
+method, approximation, proof route, or justified closure are normal research freedom, not ambiguities. State
+"无实质性歧义" when no substantive ambiguity or alternative is apparent; do not invent missing details or
+resolve an ambiguity by devising a solution.
 """
 
 REVIEW_PROBLEM_CLARITY = """
@@ -157,26 +188,31 @@ and solution/answer.md when present), and reading_1.md through reading_3.md. The
 are independent interpretations of the public task, written before any attempt to solve it.
 Identify the intended research question, premises, and target deliverables from the intent files,
 then compare each report against both the public wording in problem/ and that intended specification.
+
+CRITICAL CALIBRATION FOR REDISCOVERY TASKS:
+- Open research choices left to the solver (choice of approximation, analytical/numerical method, proof depth,
+  auxiliary lemmas, or physically justified model closures) are INTENTIONAL rediscovery freedom — NOT problem
+  ambiguities. Do NOT treat normal research freedom or differences in how readers would plan a derivation as
+  a "blocking" finding.
+- Do NOT try to force problem/ to spell out every minor proof detail or paper-specific convention if doing so
+  would narrow the problem or hint at the paper's solution path.
+- Reminders that grading should accept equivalent formulations, conventions, or justified approximations belong
+  to build_grading, not problem/ defects: mark them "minor" (or omit them), NEVER "blocking".
+- Only assign severity="blocking" when a concrete defect in problem/ causes two reasonable readings to target
+  different core scientific conclusions, leaves an essential formula/normalization/reference scale/comparison
+  direction ill-defined so the quantitative target cannot be computed, introduces a mathematical contradiction,
+  or accidentally discloses the paper's private research judgment or main conclusion.
+
 In the Markdown review cover:
+1. Material ambiguities that genuinely alter the core scientific conclusion or quantitative target.
+2. Essential public requirements missed or misread because problem/ expressed them inaccurately or omitted a
+   necessary normalization/definition.
+3. Uncommunicated mandatory expectations or accidental disclosures of private research judgments/results.
 
-1. Material ambiguities. Name each plausible interpretation, the public wording that
-   permits it, which readers adopted or noticed it, and how the choice changes a scientific
-   conclusion, method constraint, deliverable or evaluation of a valid submission.
-2. Requirements any reader missed or misread. Identify the requirement, the affected reader
-   reports and what each understood. Distinguish a public requirement the reader overlooked
-   from one the public task expresses only implicitly or inaccurately.
-3. Intended expectations that the public task does not communicate, or accidental disclosures
-   of private research judgments/results that allowed readers to see the paper's route in advance.
-   A step used by one reference derivation or an undisclosed target value is not itself a hidden
-   requirement. Consider whether another scientifically valid approach should be accepted under
-   the public task.
-
-State which categories have no material issue. Agreement between the readers does not by
-itself settle whether their reading matches the intended task. Distinguish actionable issues
-from harmless wording differences. For each material issue, name a precise clarification or
-correction needed. The evidence files are reading_1.md through reading_3.md, the textual files
-in problem/, and the staged intent files (construct/public.json, construct/research.json, or
-solution/answer.md when staged).
+State which categories have no material issue. Distinguish blocking defects from harmless wording differences
+or normal open-endedness. Do not inflate findings just because readers filled out ambiguities/alternatives.
+The evidence files are reading_1.md through reading_3.md, the textual files in problem/, and the staged intent
+files (construct/public.json, construct/research.json, or solution/answer.md when staged).
 """ + _CITATIONS
 
 GENERATE_CASES = """
@@ -246,19 +282,21 @@ expected scores.
 
 DECIDE_STAGE = """
 Review the check findings for the current construction stage ({stage_name}). Read the supplied check
-evidence JSON and inspect each staged evidence_dir (including review.md, findings.json, and supporting
+evidence JSON (paying close attention to blocking_count vs minor_count and each finding's [blocking]/[minor]
+severity tag) and inspect each staged evidence_dir (including review.md, findings.json, and supporting
 files) as well as the current task artifacts in your workspace.
 
 Return exactly one of these decisions:
-- ACCEPT when no substantive defect threatens scientific fidelity, rediscovery integrity, clarity, or
-  grading discrimination, so this stage's artifacts can be kept as written.
-- REVISE when a targeted reconstruction of this stage ({stage_name}) can fix the detected issues (for
-  example: clarifying ambiguous public wording, restoring an omitted pre-research condition, correcting
-  a formula/conclusion discrepancy in the solution, or tightening rubric discrimination between positive
-  and negative submissions). State the exact files, IDs, and concrete modifications required.
-- DISCARD when the check reveals a fundamental, unfixable scientific flaw in the source paper or task
-  setup that cannot be remedied by reconstructing this stage. Identify the decisive evidence and explain
-  why revision cannot salvage the task.
+- ACCEPT when there are NO verified blocking defects — including when only minor wording nuances, optional
+  extension depth, grading-leniency reminders, or intermediate-extract traceability notes are present. Do NOT
+  trigger REVISE for minor findings or to add over-prescriptive details that risk leaking the paper's method.
+- REVISE ONLY when at least one verified blocking defect threatens solvability, mathematical/physical
+  consistency, essential normalization/input completeness, rediscovery integrity (serious disclosure), or
+  grading discrimination, AND a targeted reconstruction of this stage ({stage_name}) can fix it cleanly.
+  State ONLY the blocking items and the exact minimal modifications required.
+- DISCARD when a verified blocking defect reveals a fundamental, unfixable scientific flaw in the source
+  paper or task setup that cannot be remedied by reconstructing this stage. Identify the decisive evidence
+  and explain why revision cannot salvage the task.
 
 Write reason in Chinese and cite specific evidence files, IDs, or line ranges.
 """
