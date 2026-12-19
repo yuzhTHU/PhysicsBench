@@ -37,6 +37,7 @@ Rejection = UnsuitableResearch
 
 class BaseConstructor(ABC):
     discipline: str = "physics"
+    harbor = False
     required_files: tuple[str, ...] = ()
     source_artifacts: tuple[str, ...] = ()
 
@@ -90,6 +91,7 @@ class BaseConstructor(ABC):
             grading_workers=self.grading_workers,
             lean_project=self.lean_project,
         )
+
 
     @abstractmethod
     def build_dag(self, task: TaskPath) -> TaskPath:
@@ -164,7 +166,7 @@ class BaseConstructor(ABC):
             raise FileExistsError(f"Task already exists: {dest}")
         with tempfile.TemporaryDirectory(dir=self.output, prefix=".construct-") as tmp:
             task = TaskPath(tmp) / "task"
-            task.scaffold(*extra_dirs)
+            task.scaffold(*extra_dirs, harbor=self.harbor)
             materialize(research, task / "sources",
                         supplements=self.supplements, data=self.include_data, code=self.include_code)
             if self.local_materials is not None:

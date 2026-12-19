@@ -51,9 +51,13 @@ def check(work: Path, config: dict) -> dict:
                 raise ValueError("This stage requires an in-scope research graph")
             if stage == "public":
                 sources = work / "sources"
-                public = plan.read_public(work, graph, sources, config["measured"])
+                public = plan.read_public(work, graph, sources, config["measured"], numeric=config["numeric"])
+                if "unsuitable" in public:
+                    reply["unsuitable"] = public["unsuitable"]
+                    return reply
                 with TemporaryDirectory(prefix="pb-check-public-") as tmp:
-                    plan.render_public(Path(tmp), public, config["material_dir"], config["numeric"], sources=sources)
+                    plan.render_public(Path(tmp), public, config["material_dir"], config["numeric"], sources=sources,
+                                       harbor=config.get("harbor", False))
                     write_json(Path(tmp) / plan.PUBLIC, public)
             else:
                 outcome = plan.read_derivation(work, graph, read_json(work / plan.PUBLIC), config["judgment_kind"])
@@ -64,7 +68,7 @@ def check(work: Path, config: dict) -> dict:
         else:
             public = {"objectives": read_json(work / plan.REQUIREMENTS)}
             if stage == "answer":
-                plan.check_answer(work, public)
+                plan.check_answer(work, public, config.get("reference_program"))
             elif stage == "cases":
                 plan.check_cases(work, public)
             else:

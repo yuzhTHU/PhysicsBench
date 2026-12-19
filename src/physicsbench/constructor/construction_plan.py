@@ -32,7 +32,7 @@ def _ids(value):
 
 
 OUT_OF_SCOPE_KINDS = ("review", "editorial", "no_original_physics", "unsuitable_type", "discipline_mismatch")
-UNSUITABLE_DERIVATION_KINDS = ("insufficient_evidence", "missing_open_data", "unsolvable")
+UNSUITABLE_KINDS = ("insufficient_evidence", "missing_open_data", "unsolvable")
 
 
 def read_research(work: Path, graph_type):
@@ -48,8 +48,17 @@ def read_research(work: Path, graph_type):
     return graph
 
 
-def read_public(work: Path, graph, sources: Path, measured: bool) -> dict:
+def _unsuitable(draft: dict) -> dict:
+    reason = record(draft, "unsuitable", "reason", "source_locator")
+    if reason["unsuitable"] not in UNSUITABLE_KINDS:
+        raise ValueError(f"unsuitable must be one of {UNSUITABLE_KINDS}")
+    return {key: text(value) for key, value in reason.items()}
+
+
+def read_public(work: Path, graph, sources: Path, measured: bool, *, numeric: bool = False) -> dict:
     draft = read_json(work / PUBLIC)
+    if (numeric or measured) and isinstance(draft, dict) and "unsuitable" in draft:
+        return _unsuitable(draft)
     fields = ("question", "inputs", "objectives", "assets")
     if measured:
         fields += ("tables",)
@@ -121,8 +130,14 @@ def read_public(work: Path, graph, sources: Path, measured: bool) -> dict:
     return result
 
 
-def render_public(task: Path, plan: dict, material_dir: str, numeric: bool, *, sources: Path | None = None) -> None:
+def render_public(task: Path, plan: dict, material_dir: str, numeric: bool, *, sources: Path | None = None,
+                  harbor: bool = False) -> None:
     sources = task / "sources" if sources is None else sources
+    root = task
+    if harbor:
+        task = root / "task/environment"
+        material_dir = "public/materials"
+    problem = task / ("public" if harbor else "problem")
     folder = task / material_dir
     if folder.exists():
         rmtree(folder)
@@ -147,35 +162,44 @@ def render_public(task: Path, plan: dict, material_dir: str, numeric: bool, *, s
     if materials:
         sections.append("## 随题材料")
         for item in materials:
-            relative = (folder / item["filename"]).relative_to(task / "problem").as_posix()
+            relative = (folder / item["filename"]).relative_to(problem).as_posix()
             sections.append(f"- [{item['filename']}]({relative})。{item['description']}")
     sections.append("## 交付成果")
     projected = [{key: row[key] for key in ("id", "request", "scope", "format")} for row in plan["objectives"]]
     for item in projected:
         sections.extend([f"### {item['id']}", item["request"], item["scope"]])
-    write_file(task / "problem/statement.md", "\n\n".join(sections) + "\n")
-    write_json(task / REQUIREMENTS, projected)
+    if not harbor:
+        write_file(problem / "statement.md", "\n\n".join(sections) + "\n")
+    write_json(problem / "requirements.json", projected)
 
     if numeric:
         submission = ("提交 results.json，顶层为一个 JSON 对象，键为下列成果 ID。"
                       "按每项规定提交单位、数据类型和数组顺序。")
     else:
         submission = "提交 submission.md，按成果 ID 分节，给出推导、研究判断的依据、结果及适用范围。"
-    specs = ["# 提交规范", submission, "可以使用任何有物理依据的方法。说明自行选用的假设和近似及其适用范围。"]
+    methods = "可以使用任何有物理依据的方法。"
+    if not numeric:
+        methods += "说明自行选用的假设和近似及其适用范围。"
+    specs = ["# 提交规范", submission, methods]
     if numeric:
         specs.append("离线环境提供 Python、NumPy 和 SciPy。")
     specs.extend([f"- {row['id']}。{row['format']}" for row in projected])
-    write_file(task / "problem/submission_spec.md", "\n\n".join(specs) + "\n")
-    check_public_materials(task / "problem")
+    if harbor:
+        specs.append("请离线作答，将 submission.md 写入 /logs/artifacts/ 目录。")
+        instruction = "\n\n".join(sections + specs) + "\n"
+        write_file(root / "task/instruction.md", instruction)
+        public_instruction = problem / "instruction.md"
+        public_instruction.unlink(missing_ok=True)
+        public_instruction.hardlink_to(root / "task/instruction.md")
+    else:
+        write_file(problem / "submission_spec.md", "\n\n".join(specs) + "\n")
+    check_public_materials(problem)
 
 
 def read_derivation(work: Path, graph, plan: dict, judgment_kind: str) -> list[dict] | dict:
     draft = read_json(work / DERIVATION)
     if isinstance(draft, dict) and "unsuitable" in draft:
-        reason = record(draft, "unsuitable", "reason", "source_locator")
-        if reason["unsuitable"] not in UNSUITABLE_DERIVATION_KINDS:
-            raise ValueError(f"unsuitable must be one of {UNSUITABLE_DERIVATION_KINDS}")
-        return {key: text(value) for key, value in reason.items()}
+        return _unsuitable(draft)
     if isinstance(draft, dict):
         draft.setdefault("errata", [])
     value = record(draft, "overview", "premise_checks", "judgments", "steps",
@@ -226,12 +250,21 @@ def read_derivation(work: Path, graph, plan: dict, judgment_kind: str) -> list[d
     return []
 
 
-def check_answer(work: Path, plan: dict) -> None:
+def check_answer(work: Path, plan: dict, reference_program: str | None = None) -> None:
     answer = text((work / "solution/answer.md").read_text(encoding="utf-8"))
     headings = set(re.findall(r"^## ([a-z][a-z0-9_]*)\s*$", answer, flags=re.M))
     missing = {row["id"] for row in plan["objectives"]} - headings
     if missing:
         raise ValueError(f"Missing exact answer headings for deliverables: {sorted(missing)}")
+
+    if reference_program:
+        program = work / "solution" / reference_program
+        if program.is_symlink() or not program.is_file() or not program.stat().st_size:
+            raise ValueError(f"Missing reference implementation: {reference_program}")
+        try:
+            compile(program.read_bytes(), reference_program, "exec")
+        except SyntaxError as error:
+            raise ValueError(f"Invalid reference implementation: {error}") from error
 
 
 def check_cases(work: Path, plan: dict) -> None:

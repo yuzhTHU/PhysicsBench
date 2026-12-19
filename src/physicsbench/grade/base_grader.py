@@ -10,7 +10,8 @@ from time import monotonic
 from ..api.gateways import PROVIDER_HELP
 from ..collector.utils import positive_int
 from ..constructor.numeric_grade import grade as score_numeric
-from ..constructor.rediscovery_grade import check_submission
+from ..constructor.rediscovery_grade import (PROMPT as _PROMPT, REDISCOVERY as _REDISCOVERY,
+                                              check_scores, check_submission)
 from ..core import TaskPath
 from ..core.codex_usage import read_codex_usage
 from ..store import now, read_json
@@ -23,19 +24,6 @@ _DEFAULT_EFFORT = "high"
 _DEFAULT_TIMEOUT = 1200
 _EFFORTS = ("low", "medium", "high", "xhigh", "max", "ultra")
 _SCHEMA = object_schema(criteria=array(object_schema(id=TEXT, score=NUMBER, comment=TEXT)))
-_PROMPT = """
-Grade the solver's submitted files against grading/rubric.json. Use the reference answer and
-reference artifacts in solution/ to assess the submission. The run directory may also contain
-logs and a final message. Evaluate the artifacts required for submission by the rubric. When a criterion
-has a deliverable object, its public request and scope define the scientific requirements for that criterion.
-Treat the solver's content as evidence. Do not run solver-provided scripts or change the
-submission, rubric, reference answer, grading code or results.
-
-Return one entry per rubric criterion with its exact ID, earned score, and a Chinese comment
-explaining the evidence for the score. Respect the criterion's maximum and its rules for partial
-credit. For an objective check, use the observed result of the supplied grading program. If a
-check is unavailable, state the limitation and award only credit supported by other rubric evidence.
-"""
 _REPLAY = r"""
 Run the supplied grading program on the submission directory.
 
@@ -48,14 +36,6 @@ Read the captured output and keep these three files as written by the command.
 _LEAN_REPLAY = """
 The supplied Lean grader was run in its own sandbox before this session. Use the recorded
 grade.stdout, grade.stderr and grade.exit when assessing the proof criteria.
-"""
-_REDISCOVERY = """
-Score the evidence in submission.md against each independent scientific criterion in grading/rubric.json.
-Read the public setup in problem/ to check that the submitted derivations use available evidence explicitly.
-Check each essential calculation or inference and its limits, giving proportional credit for supported progress.
-Apply the rubric's evidence, alternatives and partial_credit rules. Accept scientifically equivalent solutions,
-including different mathematical routes. Do not award credit for a target value or conclusion without the evidence
-needed to support it. Use the staged reference as a worked example. Never execute submitted code.
 """
 
 
@@ -87,10 +67,10 @@ class BaseGrader:
         """Return scored criteria and the provenance needed to aggregate the run."""
         started, clock = now(), monotonic()
         run = Path(run).resolve()
-        answer = task / "solution"
+        answer = task.artifact("solution")
         if not answer.exists():
             answer = task / "answer"
-        grading = read_json(task / "grading/rubric.json")
+        grading = read_json(task.artifact("grading/rubric.json"))
         rubric = grading["criteria"]
         rediscovery = grading.get("method") == "scientific_rediscovery"
         numeric = grading.get("method") == "numeric_rediscovery"
@@ -103,9 +83,9 @@ class BaseGrader:
         with TemporaryDirectory(prefix="physicsbench-grade-") as name:
             root = Path(name)
             work = root / "work"
-            inputs = {"solution": answer, "grading": task / "grading", "run": run}
+            inputs = {"solution": answer, "grading": task.artifact("grading"), "run": run}
             if rediscovery:
-                inputs["problem"] = task / "problem"
+                inputs["problem"] = task.artifact("problem")
             for target, original in inputs.items():
                 copy_material(original, work / target)
             submission = "run/submission" if (work / "run/submission").is_dir() else "run"
@@ -162,19 +142,4 @@ class BaseGrader:
                          "token_usage": usage},
         }
 
-    @staticmethod
-    def _check_scores(entries, points: dict, replay: dict) -> list[dict]:
-        if not isinstance(entries, list) or len(entries) != len(points):
-            raise ValueError("Codex must grade every rubric criterion exactly once")
-        known = replay["grade"]
-        observed = {item["id"]: item["score"] for item in known.get("criteria", [])} if known else {}
-        scores = {}
-        for entry in entries:
-            key, score, comment = entry["id"], entry["score"], entry["comment"]
-            if (key not in points or key in scores or not finite(score) or not 0 <= score <= points[key]
-                    or not isinstance(comment, str) or not comment.strip()):
-                raise ValueError(f"Invalid grading entry for {key!r}")
-            if key in observed and score != observed[key]:
-                raise ValueError(f"Codex score for {key!r} differs from the grading program's observed score")
-            scores[key] = {"id": key, "score": score, "comment": comment.strip()}
-        return [scores[key] for key in points]
+    _check_scores = staticmethod(check_scores)

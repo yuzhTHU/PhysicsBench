@@ -63,6 +63,15 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 
 公开材料合计上限为 100 MB，预期作答时间上限为一天。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
 
+### 理论物理题的 Harbor 目录
+
+`construct theoretical_physics` 仍输出外层题包路径。PhysicsBench 的本地作答和评分读取这个路径，Harbor 直接读取其下的 `task/`。外层保留 `sources/` 和 `construct/`。下表的 `problem/`、`solution/`、`grading/` 是构造和审查时使用的逻辑名称，计算和实验题仍使用原目录。
+
+- `task/instruction.md` 合并研究问题和提交规范，Harbor 直接将其内容作为任务指令传给 Agent。环境中的同名文件在本地硬链接到题面，供本地审查、作答和独立评分程序读取。框架生成统一的 Python 3.12 slim Dockerfile，将 `task/environment/public/` 中的题面副本、交付清单和可选材料放到断网环境的 `/workspace/`。
+- `task/solution/solve.sh` 将参考解提交到 `/logs/artifacts/submission.md`。独立评分容器复用同一镜像，由 Harbor 提供提交文件和 `task/tests/`，其中的 `solution/answer.md` 在本地硬链接到 `task/solution/answer.md`，打包后可作为普通文件独立读取。另有 rubric 和框架生成的评分程序。
+- `task/tests/test.sh` 通过 OpenAI 兼容的 Chat Completions 接口评分。运行前设置 `JUDGE_API_BASE`（含版本路径）、`JUDGE_MODEL` 和 `JUDGE_API_KEY`，仅评分容器读取这些变量。评分服务会收到题面、公开文本材料、参考解、rubric 和提交。二进制附件只提供文件名，评分依赖参考解中的说明。
+- 逐项百分制结果保存在 `/logs/verifier/grade.json`，归一化得分写入 `reward.txt`。无效提交得零分，接口或评分格式错误会导致验证失败。可用 `harbor run -p "$TASK/task" -a oracle` 自测。发布前确认 `task.toml` 中的 `physicsbench` 是有权写入的组织。公开发布也会公开参考解和评分标准。
+
 | 题包目录 | 内容 |
 | --- | --- |
 | `sources/` | 原始 `metadata.json`、完整论文 `reference.pdf`，以及默认下载的补充 PDF（`supplements/`）、公开数据（`data/`）和公开代码（`code/`）。可用 `--no-supplements`、`--no-include-data`、`--no-include-code` 关闭，或用 `--local-materials DIR` 导入本地附件。`attachments.json` 记录来源、入包状态和路径。 |
@@ -71,7 +80,8 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 | `grading/` | 独立运行的 `grade.py`、百分制 `rubric.json` 和该题的固定评分材料。 |
 | `construct/` | 私有的研究依赖图 `research.json`、公开规划 `public.json`、求解路径 `derivation.json`、正反评分样例 `scoring_cases.json`、阶段检查记录 `checks.json` 及验证证据 `validation/`。 |
 
-四个阶段依次完成构造与质量检验：
+三种题型共用四阶段构造与审查流程，Python 接口和 CLI 默认使用 `low` 推理强度，可用 `--reasoning-effort` 覆盖。审查区分 `blocking` 和 `minor`，只有已核实的阻断问题才应触发修订。
+
 1. `build_dag`：建立研究依赖图 `construct/research.json`；若文章类型不适合可抛出 rejection。
 2. `build_problem`：确定 `construct/public.json` 并生成 `problem/`，并行检查题面清晰度（三份独立盲读对比）与同原论文主问题的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE`（重做一次并重新检查记录）或 `DISCARD`。
 3. `build_solution`：确定求解路径 `construct/derivation.json`（证据不足或关键数据未开源时可抛出 rejection）并构造 `solution/`，检查参考答案与原论文主结论的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
@@ -80,6 +90,8 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 最后整题终审 Agent 审阅整个 `TaskPath` 及重构后仍遗留的检查问题，决定接受或放弃；任何阶段抛出的 rejection 均由审核 Agent 对照 `TaskPath` 复核。
 
 理论题提交 `submission.md`，科学证据由 `physics-bench grade` 按私有 rubric 评分。实验题提供真实观测和所需的独立标定，使用 `solution/analyze.py`；仿真题提供物理模型及初边值条件，使用 `solution/simulate.py`。数值参考程序在只含公开题目和参考程序的离线沙箱内重算参考值，求解环境提供 Python、NumPy 和 SciPy。作答者提交 `results.json`，数值评分按绝对与相对容差比较，标签采用精确比较。题目要求恢复函数关系时，评分器在私有取点上比较参考表达式和提交表达式的数值。
+
+计算题与实验题在规划题面时若发现必要的仿真输入、观测或独立标定缺失，可在 `construct/public.json` 中报告 `unsuitable`、具体原因和出处，交由拒绝审核 Agent 复核。修订参考解时会同时提供上轮程序草稿，宿主重新离线运行并生成新参考值。数值评分按成果 ID 分配部分分，每项独立判定，核心发现至少占 60 分。
 
 构造新理论题需要 Poppler 的 `pdftotext`。如需重评分既有 Lean 题包，请根据题包锁定的版本准备已编译的 PhysLean 库，可以用 `--lean-project DIR` 或 `PHYSICS_BENCH_LEAN_PROJECT` 指定 Lake 工程。下面以旧版题包使用的 `v4.24.0` 为例。[Physlib 源码](https://github.com/leanprover-community/physlib/tree/v4.24.0)
 

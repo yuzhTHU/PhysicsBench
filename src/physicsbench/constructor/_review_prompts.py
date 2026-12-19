@@ -72,11 +72,14 @@ prior work, conjectures, and limitations.
 """ + _EXTRACTION
 
 EXTRACT_PROBLEM = """
-Read problem/ (including statement.md, submission_spec.md, requirements.json, and any public assets).
+Read problem/ (including instruction.md or the statement.md and submission_spec.md pair, requirements.json, and any public assets).
 Extract the primary research question the public task asks, the given physical premises, calibrations
 and data, the requested deliverables, and the stated applicability regimes or constraints. Distinguish
 what is explicitly stated in problem/ from anything left open to the solver. Give exact file and line
 or section locators for every claim.
+For numerical tasks verify the actual files, shapes, units and ordering. Trace measured columns and
+calibrations to their public descriptions. Identify any derived outputs exposed as inputs. Distinguish
+required physical initial and boundary conditions from solver-selected numerical settings.
 """
 
 EXTRACT_SOURCE_CONCLUSIONS = """
@@ -93,6 +96,10 @@ Read problem/ and solution/ (including solution/answer.md and any reference outp
 scientific conclusion, derived formula, sign, prefactor, quantitative result, model/approximation choice,
 and applicability condition established by the reference solution for each deliverable ID. Give exact
 file, section, and line locators for each claim.
+For numerical tasks inspect simulate.py or analyze.py and reference/results.json. Trace each output
+to public inputs and compare the frozen value to the written answer. Document hardcoded targets,
+hidden calibrations, or a reduced simulation regime. Record convergence or uncertainty evidence
+and the accuracy it supports. Do not execute the reference program.
 """
 
 _CITATIONS = """
@@ -217,10 +224,14 @@ files (construct/public.json, construct/research.json, or solution/answer.md whe
 
 GENERATE_CASES = """
 Use only sources/ and problem/ to solve the task and prepare independent grading test submissions.
-Read problem/submission_spec.md and every public input needed to prepare the submissions. Create
+Read problem/instruction.md or problem/submission_spec.md and every public input needed to prepare the submissions. Create
 actual submission files under submissions/<case-id>/, one distinct, nonempty directory per case.
 Use lowercase alphanumeric IDs with hyphens or underscores. Use the exact submission format so the
 cases probe scientific correctness, except where a partial answer necessarily omits a deliverable.
+
+When the public contract requires results.json, put it directly inside each case directory. Use
+the declared units, array order and expression variables. Test a plausible incorrect result in valid
+format. A partial submission may score zero when there is only one indivisible observable.
 
 Build three or more cases: a scientifically correct answer (positive case), a partial answer with
 authentic correct work and a clear omission or mistake, and a plausible but scientifically wrong
@@ -303,7 +314,7 @@ Write reason in Chinese and cite specific evidence files, IDs, or line ranges.
 
 DECIDE_FINAL_TASK = """
 Make the final acceptance decision on the complete constructed PhysicsBench task in your workspace.
-Inspect the entire TaskPath contents (sources/, problem/, solution/, grading/, and construct/) and
+For Harbor tasks, problem/ means task/environment/public/, solution/ means task/solution/, and grading/ means task/tests/. Inspect the entire TaskPath contents (sources/, problem/, solution/, grading/, and construct/) and
 carefully examine the supplied JSON summary of stage checks and any issues still detected after
 reconstruction.
 
@@ -328,7 +339,7 @@ AUDIT_REJECTION = """
 Audit a proposed task rejection raised during construction step `{step_name}`.
 Read the rejection explanation below and verify every claim against the staged TaskPath contents
 (including sources/reference.pdf via `pdftotext -layout`, sources/metadata.json, any supplements/data/code
-in sources/, and any artifacts or check reports already written under construct/, problem/, solution/,
+in sources/, task/ when present, and any artifacts or check reports already written under construct/, problem/, solution/,
 and grading/).
 
  Decide whether the rejection is well-founded or flawed:

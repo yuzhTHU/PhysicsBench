@@ -61,15 +61,15 @@ class CodexRunner(BaseRunner):
     def run(self, task: TaskPath) -> tuple[TaskPath, Path]:
         if not task.is_dir() or task.is_symlink():
             raise ValueError(f"Expected a task directory: {task}")
-        problem = task / "problem"
+        problem = task.artifact("problem")
         files_in(problem)
-        for name in ("statement.md", "submission_spec.md"):
+        for name in (("instruction.md",) if task.harbor else ("statement.md", "submission_spec.md")):
             if not (problem / name).is_file():
                 raise ValueError(f"Missing problem/{name}")
         provider = make_provider(self.provider, self.model)
-        rubric = task / "grading/rubric.json"
+        rubric = task.artifact("grading/rubric.json")
         science = rubric.is_file() and read_json(rubric).get("method") == "numeric_rediscovery"
-        lean_runtime = self._lean_runtime(problem / "submission_spec.md")
+        lean_runtime = None if task.harbor else self._lean_runtime(problem / "submission_spec.md")
         started = datetime.now(timezone.utc)
         dest = self._output_directory(task, started)
         clock = monotonic()
@@ -86,6 +86,11 @@ class CodexRunner(BaseRunner):
                     submission.mkdir()
                     final = Path(scratch) / "final.md"
                     prompt = _PROMPT.format(submission=submission.relative_to(work).as_posix())
+                    if task.harbor:
+                        target = submission.relative_to(work).as_posix()
+                        instruction = work / "instruction.md"
+                        instruction.write_text(instruction.read_text().replace("/logs/artifacts/", target + "/"))
+                        prompt = f"Read instruction.md and solve the task offline. Write {target}/submission.md."
                     if lean_runtime is not None:
                         prompt += "\nThe offline Lean executable and compiled libraries are available on PATH and LEAN_PATH."
                     if science:

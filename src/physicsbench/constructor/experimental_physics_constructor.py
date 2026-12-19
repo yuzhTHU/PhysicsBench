@@ -12,6 +12,7 @@ class ExperimentalPhysicsConstructor(NumericRediscoveryConstructor):
     material_dir = "problem/data"
     measured = True
     research_guide = """
+    Report discipline_mismatch if there is no original result inferred from measurements.
     Record actual pre-inference readings and their provenance as observation nodes. Distinguish independent
     instrument calibration, data selection and measurement uncertainties from the newly inferred law or contrasts.
     Use analysis_judgment for choices of predictors, fit, normalization, exclusions or competing hypotheses that
@@ -22,9 +23,10 @@ class ExperimentalPhysicsConstructor(NumericRediscoveryConstructor):
     uncertainty where available. Either select original data files or faithfully transcribe complete measured values
     from a source table. Never generate plausible surrogate data, digitize a fitted curve as if it were measurements,
     or substitute a computed observable already encoding the answer. Use neutral labels and define instruments and
-    experimental conditions without naming the discovered predictors, law, direction or model. When the data
-    discriminate only some hypotheses, restrict the question to the distinguishable comparison without inventing
-    a law. Supply quantitative deliverables with explicit expected data shape, units and uncertainty conventions.
+    experimental conditions without naming the discovered predictors, law, direction or model. Preserve the
+    full primary comparison. If the evidence cannot distinguish the required hypotheses, report
+    insufficient_evidence instead of narrowing the question. State the sample grouping, units, uncertainty
+    convention and independent calibration needed to interpret the published observations.
     """
     derivation_guide = """
     Verify that the package includes the full distinguishable observations, exact extraction and selection,
@@ -32,12 +34,3 @@ class ExperimentalPhysicsConstructor(NumericRediscoveryConstructor):
     analyses and why the observed contrast identifies the finding. Specify a reproducible analysis and
     uncertainty checks. Raw observations that do not exist cannot be replaced by simulated or inferred values.
     """
-
-    def __init__(self, *, include_data=True, **options):
-        super().__init__(include_data=include_data, **options)
-
-    @classmethod
-    def get_parser(cls):
-        parser = super().get_parser()
-        parser.set_defaults(include_data=True)
-        return parser

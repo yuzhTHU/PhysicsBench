@@ -4,10 +4,12 @@ import inspect
 import io
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from email.message import Message
@@ -26,6 +28,7 @@ from physicsbench.constructor.sources import materialize, stage_local_materials
 from physicsbench.core import ResearchMetadata, TaskPath
 from physicsbench.core.public_materials import check_public_materials
 from physicsbench.grade import BaseGrader
+from physicsbench.run import CodexRunner
 
 PDF = b"%PDF-1.7\npaper content used in tests\n%%EOF"
 LEAN_PROJECT = Path(os.getenv("PHYSICS_BENCH_LEAN_PROJECT", Path(sys.prefix) / "physlib"))
@@ -66,7 +69,9 @@ class ConstructionTests(unittest.TestCase):
             p = cls.get_parser()
             self.assertIsInstance(p, argparse.ArgumentParser)
             opts = p.parse_args([])
-            effort = "low" if cls is TheoreticalPhysicsConstructor else "max"
+            effort = "low"
+            self.assertEqual(cls().reasoning_effort, effort)
+            self.assertEqual(cls(reasoning_effort="high").reasoning_effort, "high")
             self.assertEqual((opts.provider, opts.model, opts.reasoning_effort, opts.output),
                              (None, None, effort, Path("benchmark/tasks")))
             self.assertEqual((opts.include_data, opts.supplements, opts.include_code), (True, True, True))
@@ -111,6 +116,7 @@ class ConstructionTests(unittest.TestCase):
         bad_rubric=False,
         errata=None,
         check_tool=False,
+        public_unsuitable_once=False,
         derivation_unsuitable_once=False,
         stage_decisions=None,
         post_revision_finding=False,
@@ -150,12 +156,16 @@ class ConstructionTests(unittest.TestCase):
         if constructor.numeric:
             criterion.update(role="discovery", atol=0.001, rtol=0.001)
         rubric = {"method": constructor.method, "criteria": [criterion]}
-        public_files = {"problem/statement.md", "problem/submission_spec.md", "problem/requirements.json"}
+        public_files = {"problem/requirements.json"}
+        public_files.update({"problem/instruction.md"} if constructor.harbor else
+                            {"problem/statement.md", "problem/submission_spec.md"})
         if constructor.measured:
             public_files.add("problem/data/data.csv")
         research = {"construct/research.json"}
         approval = {"construct/public.json"}
         answer_files = {"solution/answer.md"}
+        if constructor.harbor:
+            answer_files.add("solution/solve.sh")
         if constructor.numeric:
             answer_files.update({f"solution/{constructor.reference_program}", "solution/reference/results.json",
                                  "solution/reference/replay.json"})
@@ -163,7 +173,7 @@ class ConstructionTests(unittest.TestCase):
         derivation_calls = 0
 
         def stage(work, logs, route, harness, prompt, *args, **kwargs):
-            nonlocal derivation_calls
+            nonlocal derivation_calls, public_unsuitable_once
             expected_files = {p.relative_to(work).as_posix() for p in work.rglob("*") if p.is_file()
                               and "previous_attempt" not in p.parts}
             self.assertEqual(harness, "codex")
@@ -178,7 +188,15 @@ class ConstructionTests(unittest.TestCase):
                     outputs = {"construct/research.json": graph}
             elif "Write construct/public.json" in prompt:
                 self.assertTrue((research | {"sources/metadata.json", "sources/reference.pdf"}) <= expected_files)
-                outputs = {"construct/public.json": public}
+                if public_unsuitable_once:
+                    public_unsuitable_once = False
+                    self.assertIn("missing_open_data", prompt)
+                    outputs = {"construct/public.json": {
+                        "unsuitable": "missing_open_data", "reason": "Missing amplitude data.",
+                        "source_locator": "page 2",
+                    }}
+                else:
+                    outputs = {"construct/public.json": public}
             elif "Write construct/derivation.json" in prompt:
                 derivation_calls += 1
                 self.assertTrue((public_files | research | approval | {"sources/metadata.json", "sources/reference.pdf"}) <= expected_files)
@@ -192,9 +210,13 @@ class ConstructionTests(unittest.TestCase):
                     outputs = {"construct/derivation.json": derivation}
             elif "Write solution/answer.md" in prompt:
                 self.assertEqual(expected_files, public_files | {"construct/derivation.json"})
-                self.assertNotIn("Private closure", (work / "problem/statement.md").read_text())
+                self.assertNotIn("Private closure", (work / ("problem/instruction.md" if constructor.harbor else "problem/statement.md")).read_text())
                 outputs = {"solution/answer.md": "## response\n\nThe squared amplitude is nine."}
                 if constructor.numeric:
+                    if "Revise the solution artifacts" in prompt:
+                        prior = work / "previous_attempt/solution"
+                        self.assertTrue((prior / constructor.reference_program).is_file())
+                        self.assertFalse((prior / "reference").exists())
                     if constructor.measured:
                         choose = "x = float(next(csv.DictReader((root / 'data/data.csv').open()))['amplitude'])\n"
                     else:
@@ -274,7 +296,7 @@ class ConstructionTests(unittest.TestCase):
                         "area": "problem",
                         "risk": "轻微符号提示",
                         "details": "重构后仍保留了一处非致命的符号习惯差异。",
-                        "evidence": [{"file": "problem/statement.md", "start_line": 1, "end_line": 1}],
+                        "evidence": [{"file": "problem/instruction.md" if constructor.harbor else "problem/statement.md", "start_line": 1, "end_line": 1}],
                     }]
                 return {"review": f"Checked {scope_dir} ({attempt_name}).", "findings": findings}
             if log.name == "stage_decision.jsonl":
@@ -373,6 +395,41 @@ class ConstructionTests(unittest.TestCase):
         # Final acceptance agent received the post-revision remaining issue
         self.assertEqual(len(invoke_mock.review_agent.final_prompts), 1)
         self.assertIn("轻微符号提示", invoke_mock.review_agent.final_prompts[0])
+
+    def test_numeric_missing_public_inputs_are_audited_before_rendering(self):
+        for cls in (ComputationalPhysicsConstructor, ExperimentalPhysicsConstructor):
+            with self.subTest(cls=cls), self.scripted(cls, public_unsuitable_once=True, check_tool=True) as calls:
+                with self.assertRaisesRegex(TaskRejection, "Missing amplitude data"):
+                    cls(output=self.output).construct(self.record)
+                self.assertEqual(calls.call_count, 2)
+                self.assertTrue(any(name.startswith("rejection_audit_") for name in calls.review_agent.calls))
+                self.assertFalse(list(self.output.iterdir()))
+
+    @unittest.skipUnless(shutil.which("bwrap"), "requires the offline numeric runtime")
+    def test_numeric_audits_revision_replay_and_final_review(self):
+        for cls in (ComputationalPhysicsConstructor, ExperimentalPhysicsConstructor):
+            with self.subTest(cls=cls), self.scripted(
+                cls, public_unsuitable_once=True, derivation_unsuitable_once=True,
+                stage_decisions={"build_problem": "REVISE", "build_solution": "REVISE", "build_grading": "DISCARD"},
+                post_revision_finding=True, final_decision="DISCARD", audit_decisions=["OVERRULE"] * 4,
+                check_tool=True,
+            ) as calls:
+                task = cls(output=self.output).construct(self.record)
+                self.assertEqual(calls.review_agent.calls.count("stage_decision.jsonl"), 3)
+                self.assertEqual(len(calls.review_agent.final_prompts), 1)
+                self.assertIn("轻微符号提示", calls.review_agent.final_prompts[0])
+                checks = json.loads((task / "construct/checks.json").read_text())
+                for key in ("problem", "solution", "grading"):
+                    self.assertTrue(checks[key]["revised"])
+                    self.assertTrue(checks[key]["post_revision_checks"])
+                audits = json.loads((task / "construct/validation/rejection_audits.json").read_text())
+                self.assertEqual([item["step"] for item in audits],
+                                 ["build_problem", "build_solution", "build_grading", "final_review"])
+                self.assertEqual(numeric_grade.grade(task / "solution/reference", task)["score"], 100)
+                for attempt in ("attempt_1", "attempt_2"):
+                    scores = task / "construct/validation/grading" / attempt / "grading_correctness/scores"
+                    self.assertEqual(json.loads((scores / "right.json").read_text())["score_on_100"], 100)
+                    self.assertEqual(json.loads((scores / "wrong.json").read_text())["score_on_100"], 0)
 
     def test_direct_base_constructor_subclass_stages_all_sources_and_runs_four_steps_and_final_review(self):
         testcase = self
@@ -493,12 +550,73 @@ class ConstructionTests(unittest.TestCase):
         self.assertEqual(json.loads((task / "construct/research.json").read_text()), self.theory_graph())
         self.assertNotIn("tables", json.loads((task / "construct/public.json").read_text()))
         self.assertEqual(task.validate()[0]["points"], 100)
-        requirements = json.loads((task / "problem/requirements.json").read_text())
+        requirements = json.loads((task / "task/environment/public/requirements.json").read_text())
         self.assertEqual([row["id"] for row in requirements], ["response"])
         self.assertNotIn("result_ids", requirements[0])
         self.assertEqual(task.check_layout()[0]["deliverable"], requirements[0])
         self.assertTrue((task / "construct/checks.json").is_file())
         self.assertTrue((task / "construct/validation/final_decision.json").is_file())
+
+    def test_harbor_theory_is_standalone_and_grades_partial_credit(self):
+        with self.scripted(TheoreticalPhysicsConstructor):
+            task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+        self.assertEqual({item.name for item in task.iterdir()}, {"sources", "construct", "task"})
+        package = task / "task"
+        config = tomllib.loads((package / "task.toml").read_text())
+        self.assertEqual(config["environment"]["network_mode"], "no-network")
+        self.assertEqual(config["verifier"]["environment_mode"], "separate")
+        self.assertEqual(config["verifier"]["env"]["JUDGE_API_KEY"], "${JUDGE_API_KEY}")
+        public = package / "environment/public"
+        self.assertEqual({p.name for p in public.iterdir()}, {"instruction.md", "requirements.json"})
+        self.assertFalse((public / "instruction.md").is_symlink())
+        self.assertTrue((public / "instruction.md").samefile(package / "instruction.md"))
+        instruction = (package / "instruction.md").read_text()
+        for phrase in ("# 研究问题", "# 提交规范", "/logs/artifacts/"):
+            self.assertIn(phrase, instruction)
+        for script in ("solution/solve.sh", "tests/test.sh"):
+            subprocess.run(["sh", "-n", package / script], check=True)
+        reference = package / "tests/solution/answer.md"
+        self.assertFalse(reference.is_symlink())
+        self.assertTrue(reference.samefile(package / "solution/answer.md"))
+        self.assertFalse((package / "tests/answer.md").exists())
+        grade = runpy.run_path(str(package / "tests/grade.py"))["grade"]
+        output = self.base / "verifier"
+        submission = self.base / "submission"
+        submission.mkdir()
+        grade(submission, public, output)
+        self.assertEqual(float((output / "reward.txt").read_text()), 0)
+        (submission / "submission.md").write_text("Partial derivation")
+
+        def judge(materials):
+            self.assertEqual(materials["problem/instruction.md"], instruction)
+            self.assertEqual(materials["solution/answer.md"], (package / "solution/answer.md").read_text())
+            return {"criteria": [{"id": "response", "score": 37.5, "comment": "partial"}]}
+
+        with patch.dict(grade.__globals__, judge=judge):
+            grade(submission, public, output)
+        self.assertEqual(float((output / "reward.txt").read_text()), 0.375)
+        self.assertEqual(json.loads((output / "grade.json").read_text())["score"], 37.5)
+        with patch.dict(grade.__globals__, judge=lambda _: {"criteria": []}), self.assertRaises(ValueError):
+            grade(submission, public, output)
+        self.assertFalse((output / "reward.txt").exists())
+
+    def test_local_theory_runner_sees_only_harbor_public_inputs(self):
+        with self.scripted(TheoreticalPhysicsConstructor):
+            task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+
+        def solve(work, logs, provider, harness, prompt, *args, **kwargs):
+            submission = (work / kwargs["last_message"]).parent / "submission"
+            self.assertEqual({p.name for p in work.rglob("*") if p.is_file()},
+                             {"instruction.md", "requirements.json"})
+            self.assertIn(submission.relative_to(work).as_posix(), (work / "instruction.md").read_text())
+            (submission / "submission.md").write_text("solution")
+            return {"status": "finished"}
+
+        with (patch("physicsbench.run.codex_runner.make_provider"),
+              patch("physicsbench.run.codex_runner.invoke", side_effect=solve)):
+            _, run = CodexRunner(provider="openrouter", model="test/model", output=self.base / "run").run(task)
+        self.assertEqual((run / "submission/submission.md").read_text(), "solution")
+        self.assertIn("/logs/artifacts/", (task / "task/instruction.md").read_text())
 
     def test_source_erratum_requires_independent_evidence_and_stays_private(self):
         erratum = {"printed_locator": "page 3 text", "printed": "amplitude times 2", "corrected": "amplitude squared",
@@ -508,7 +626,7 @@ class ConstructionTests(unittest.TestCase):
             task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
         derivative = json.loads((task / "construct/derivation.json").read_text())
         self.assertEqual(derivative["errata"], [erratum])
-        self.assertNotIn("amplitude squared", (task / "problem/statement.md").read_text())
+        self.assertNotIn("amplitude squared", (task / "task/instruction.md").read_text())
         erratum["evidence"][0]["source_locator"] = erratum["printed_locator"]
         with (self.scripted(TheoreticalPhysicsConstructor, errata=[erratum]),
               self.assertRaisesRegex(ValueError, "independent source locator")):

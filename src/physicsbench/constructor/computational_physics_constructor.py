@@ -11,6 +11,7 @@ class ComputationalPhysicsConstructor(NumericRediscoveryConstructor):
     reference_program = "simulate.py"
     material_dir = "problem/inputs"
     research_guide = """
+    Report discipline_mismatch if there is no original computational physics finding.
     Identify the full simulated physical regime and the original computational finding. Record as numerical_judgment
     a discretization, estimator, simulation algorithm, instability test or closure the investigator must choose.
     Take microscopic dynamics, physical geometry, forcing and initial/boundary conditions from the source, with units.
@@ -22,7 +23,9 @@ class ComputationalPhysicsConstructor(NumericRediscoveryConstructor):
     ordering. Keep the mechanism, numerical approach, optimal parameter and predicted curve open. Require appropriate
     resolution or convergence evidence without imposing the paper's algorithm if another method supports the result.
     Keep the full required physical regime and problem size. If essential original simulation inputs are unavailable
-    or a faithful replay is impractical offline, identify the concrete obstacle during derivation.
+    or a faithful replay is demonstrably impractical offline, report the obstacle with its source locator.
+    Distinguish physical resolution, averaging windows and ensemble definitions from solver-selected grids,
+    time steps and algorithms. State which conventions fix the observable without prescribing the latter.
     """
     derivation_guide = """
     Specify equations and discretization, stability/convergence checks, seeds when applicable, tolerance rationale,

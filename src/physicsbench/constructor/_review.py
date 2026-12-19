@@ -164,7 +164,7 @@ class TaskReviewer:
     def check_problem_clarity(self, task: TaskPath, directory: Path) -> ValidationEvidence:
         """Compare three independent blind readings of problem/ against the intended contract."""
         directory.mkdir(parents=True, exist_ok=True)
-        problem = task / "problem"
+        problem = task.artifact("problem")
         interpretations = [directory / f"reading_{index}.md" for index in range(1, 4)]
         with ThreadPoolExecutor(max_workers=len(interpretations)) as pool:
             readings = [pool.submit(self._read_problem, problem, output) for output in interpretations]
@@ -172,7 +172,7 @@ class TaskReviewer:
                 reading.result()
         inputs: dict[str, Path] = {"problem": problem}
         for candidate in ("construct/public.json", "construct/research.json", "solution/answer.md"):
-            path = task / candidate
+            path = task.artifact(candidate)
             if path.is_file() and path.stat().st_size > 0:
                 inputs[candidate] = path
         inputs.update({path.name: path for path in interpretations})
@@ -185,7 +185,7 @@ class TaskReviewer:
         with ThreadPoolExecutor(max_workers=2) as pool:
             reads = (
                 pool.submit(self._extract, {"sources": task / "sources"}, source, prompts.EXTRACT_SOURCE),
-                pool.submit(self._extract, {"problem": task / "problem"}, candidate, prompts.EXTRACT_PROBLEM),
+                pool.submit(self._extract, {"problem": task.artifact("problem")}, candidate, prompts.EXTRACT_PROBLEM),
             )
             for read in reads:
                 read.result()
@@ -209,7 +209,7 @@ class TaskReviewer:
         with ThreadPoolExecutor(max_workers=2) as pool:
             reads = (
                 pool.submit(self._extract, {"sources": task / "sources"}, source, prompts.EXTRACT_SOURCE_CONCLUSIONS),
-                pool.submit(self._extract, {"problem": task / "problem", "solution": task / "solution"},
+                pool.submit(self._extract, {"problem": task.artifact("problem"), "solution": task.artifact("solution")},
                             candidate, prompts.EXTRACT_SOLUTION),
             )
             for read in reads:
@@ -220,7 +220,7 @@ class TaskReviewer:
                             review_inputs, citation_inputs=citation_inputs)
 
     def _score_case(self, task: TaskPath, directory: Path, key: str) -> dict:
-        if read_json(task / "grading/rubric.json").get("method") in {"scientific_rediscovery", "numeric_rediscovery"}:
+        if read_json(task.artifact("grading/rubric.json")).get("method") in {"scientific_rediscovery", "numeric_rediscovery"}:
             from ..grade import BaseGrader
 
             report = BaseGrader(model=self.model, provider=self.provider, reasoning_effort=self.reasoning_effort,
@@ -233,7 +233,7 @@ class TaskReviewer:
         env = {"PHYSICS_BENCH_LEAN_PROJECT": str(Path(project).resolve()),
                "PATH": str(Path(sys.prefix) / "bin") + os.pathsep + os.environ.get("PATH", "")}
         inputs = {"submission": directory / "submissions" / key,
-                  "solution": task / "solution", "grading": task / "grading"}
+                  "solution": task.artifact("solution"), "grading": task.artifact("grading")}
         with _staged(inputs) as work:
             replayed = replay_bundled_lean(work, env, self.timeout)
             record = score_record(work) if replayed else None
@@ -250,7 +250,7 @@ class TaskReviewer:
         """Check grading/'s ability to distinguish positive and negative submissions."""
         directory.mkdir(parents=True, exist_ok=True)
         submissions = directory / "submissions"
-        with _staged({"sources": task / "sources", "problem": task / "problem"}) as work:
+        with _staged({"sources": task / "sources", "problem": task.artifact("problem")}) as work:
             _index_sources_pdfs(work / "sources")
             generated = work / "submissions"
             generated.mkdir()
@@ -269,7 +269,7 @@ class TaskReviewer:
         return self._review("Grading Correctness", directory, prompts.REVIEW_GRADING,
                             {"expectations.json": expectations_file, "checks.json": checks_file,
                              "scores": directory / "scores", "submissions": submissions,
-                             "grading": task / "grading", "solution": task / "solution"})
+                             "grading": task.artifact("grading"), "solution": task.artifact("solution")})
 
     def decide_stage(self, task: TaskPath, stage_name: str, evidence: list[ValidationEvidence],
                      attempt_dir: Path, *, task_artifacts: tuple[str, ...] = ()) -> dict:
@@ -289,7 +289,7 @@ class TaskReviewer:
             })
         staged_inputs: dict[str, Path] = {item.evidence_dir.name: item.evidence_dir for item in evidence}
         for rel in task_artifacts:
-            path = task / rel
+            path = task.artifact(rel)
             if path.exists():
                 if path.is_file() and path.stat().st_size == 0:
                     continue

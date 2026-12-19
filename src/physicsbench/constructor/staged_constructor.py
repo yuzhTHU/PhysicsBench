@@ -14,6 +14,7 @@ from ..runner import invoke
 from ..store import read_json, sha, write_file, write_json
 from ..tasks import files_in
 from . import _rediscovery_prompts as prompts
+from . import harbor_task
 from ._review import (CHECKS_FILE, ValidationEvidence, read_rebuttals, read_stage_checks,
                       record_stage_checks)
 from .author_checks import CHECK_COMMAND, CHECKED_ARTIFACTS, package_author_check
@@ -71,7 +72,7 @@ def _failure(logs: Path) -> str:
 def _existing_drafts(task: TaskPath, paths: tuple[str, ...]) -> dict[str, str]:
     drafts: dict[str, str] = {}
     for relative in paths:
-        artifact = task / relative
+        artifact = task.artifact(relative)
         if artifact.is_file() and not artifact.is_symlink() and 0 < artifact.stat().st_size <= 1_000_000:
             drafts[relative] = artifact.read_text(encoding="utf-8", errors="replace")
     return drafts
@@ -109,6 +110,77 @@ class StagedConstructor(BaseConstructor):
     grader = "rediscovery_grade.py"
     rubric_guide = 'Set method to "scientific_rediscovery".'
     extra_files: tuple[str, ...] = ()
+
+    reference_program: str | None = None
+
+    def __init__(self, *, reasoning_effort: str = "low", **options):
+        super().__init__(reasoning_effort=reasoning_effort, **options)
+
+    @classmethod
+    def get_parser(cls):
+        parser = super().get_parser()
+        parser.set_defaults(reasoning_effort="low")
+        return parser
+
+    def build_dag(self, task: TaskPath) -> TaskPath:
+        """Organize the paper into a research DAG in construct/research.json, or raise a rejection."""
+        self._author_dag(task)
+        return task
+
+    def build_problem(self, task: TaskPath) -> TaskPath:
+        """Determine public.json, build problem/, check clarity & main-question consistency, and review/revise."""
+        val_root = task / "construct/validation/problem"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="problem",
+            step_name="build_problem",
+            val_root=val_root,
+            task_artifacts=("problem", PUBLIC, RESEARCH),
+            draft_paths=(PUBLIC,),
+            author_fn=lambda directions="", seed_drafts=None: self._author_problem(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: self.reviewer.check_problem(task, attempt_dir),
+        )
+
+    def build_solution(self, task: TaskPath) -> TaskPath:
+        """Determine derivation route, build solution/, check conclusion consistency, and review/revise."""
+        val_root = task / "construct/validation/solution"
+        drafts = (DERIVATION, "solution/answer.md")
+        if self.reference_program:
+            drafts += (f"solution/{self.reference_program}",)
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="solution",
+            step_name="build_solution",
+            val_root=val_root,
+            task_artifacts=("problem", "solution", DERIVATION),
+            draft_paths=drafts,
+            author_fn=lambda directions="", seed_drafts=None: self._author_solution(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: [
+                self.reviewer.check_solution_consistency(task, attempt_dir / "solution_consistency")
+            ],
+        )
+
+    def build_grading(self, task: TaskPath) -> TaskPath:
+        """Determine positive/negative cases, build grading/, check discrimination ability, and review/revise."""
+        val_root = task / "construct/validation/grading"
+        return self._verify_and_optionally_revise(
+            task,
+            stage_key="grading",
+            step_name="build_grading",
+            val_root=val_root,
+            task_artifacts=("problem", "solution", "grading", CASES),
+            draft_paths=(CASES, RUBRIC),
+            author_fn=lambda directions="", seed_drafts=None: self._author_grading(
+                task, directions=directions, seed_drafts=seed_drafts,
+            ),
+            check_fn=lambda attempt_dir: [
+                self.reviewer.check_grading_correctness(task, attempt_dir / "grading_correctness")
+            ],
+        )
 
     @property
     def required_files(self) -> tuple[str, ...]:
@@ -154,7 +226,7 @@ class StagedConstructor(BaseConstructor):
                    "It checks the contract and does not certify scientific correctness. "
                    "Keep warranted scientific issues even when the artifact contract passes.\n")
         if name == "answer" and self.numeric:
-            prompt += "The local check checks answer headings. The constructor will independently replay the reference program.\n"
+            prompt += "The local checker verifies headings and program syntax. Test the program against problem/ before finishing. The host will independently replay it.\n"
         if self.prompt:
             prompt += "\nAdditional authoring directions, where compatible with this stage:\n" + self.prompt
         feedback = ""
@@ -165,7 +237,7 @@ class StagedConstructor(BaseConstructor):
                 work = logs / "work"
                 work.mkdir()
                 for item in inputs:
-                    _copy(task / item, work / item)
+                    _copy(task.artifact(item), work / item)
                 if "sources" in inputs:
                     _index_pdf_pages(work / "sources")
                     packaged_data = [p.relative_to(work / "sources").as_posix()
@@ -181,7 +253,7 @@ class StagedConstructor(BaseConstructor):
                 package_author_check(checker, dict(stage=name, graph_type=self.graph_type.__name__,
                                                    judgment_kind=self.judgment_kind, measured=self.measured,
                                                    material_dir=self.material_dir, numeric=self.numeric,
-                                                   method=self.method))
+                                                   method=self.method, harbor=self.harbor, reference_program=self.reference_program))
 
                 started = monotonic()
                 result = invoke(work, logs, route, "codex", prompt + feedback, self.timeout, 40,
@@ -205,7 +277,7 @@ class StagedConstructor(BaseConstructor):
                         raise ValueError("Files were added to a staged input directory; inputs are read-only")
                     value = check(work)
                     for item in outputs:
-                        _copy(work / item, task / item, clean_dir=True)
+                        _copy(work / item, task.artifact(item), clean_dir=True)
                     return value
                 except (OSError, ValueError) as error:
                     entry["format_feedback"] = str(error)
@@ -226,11 +298,13 @@ class StagedConstructor(BaseConstructor):
                         feedback += "\nRead the previous output under previous_attempt/ and write the corrected file to the requested output path."
 
     def _answer(self, work: Path, plan: dict) -> None:
-        check_answer(work, plan)
+        check_answer(work, plan, self.reference_program)
 
     def _public(self, work: Path, graph: ResearchGraph, sources: Path) -> dict:
-        plan = read_public(work, graph, sources, self.measured)
-        render_public(work, plan, self.material_dir, self.numeric, sources=sources)
+        plan = read_public(work, graph, sources, self.measured, numeric=self.numeric)
+        if "unsuitable" in plan:
+            raise TaskRejection(f"{plan['reason']} ({plan['source_locator']})")
+        render_public(work, plan, self.material_dir, self.numeric, sources=sources, harbor=self.harbor)
         return plan
 
     def _rubric(self, work: Path, plan: dict) -> None:
@@ -259,6 +333,8 @@ class StagedConstructor(BaseConstructor):
         route = self._route()
         graph = self._load_graph(task)
         public_prompt = prompts.PUBLIC + (prompts.MEASURED_PUBLIC if self.measured else "") + self.public_guide
+        if self.numeric:
+            public_prompt += prompts.NUMERIC_PUBLIC
         plan = self._stage(
             task, route, None, "public", public_prompt,
             inputs=(RESEARCH, "sources"), outputs=(PUBLIC,),
@@ -266,7 +342,9 @@ class StagedConstructor(BaseConstructor):
             check=lambda work: self._public(work, graph, task / "sources"),
         )
         write_json(task / PUBLIC, plan)
-        render_public(task, plan, self.material_dir, self.numeric)
+        render_public(task, plan, self.material_dir, self.numeric, harbor=self.harbor)
+        if self.harbor:
+            harbor_task.environment(task)
         return plan
 
     def _author_solution(self, task: TaskPath, *, directions: str = "",
@@ -297,12 +375,16 @@ class StagedConstructor(BaseConstructor):
             check=lambda work: self._answer(work, plan),
         )
 
+        if self.harbor:
+            harbor_task.solution(task)
+
     def _author_grading(self, task: TaskPath, *, directions: str = "",
                         seed_drafts: dict[str, str] | None = None) -> None:
         route = self._route()
         plan = read_json(task / PUBLIC)
+        cases_prompt = prompts.CASES + (prompts.NUMERIC_CASES if self.numeric else "")
         self._stage(
-            task, route, None, "cases", prompts.CASES,
+            task, route, None, "cases", cases_prompt,
             inputs=("problem", "solution"), outputs=(CASES,),
             directions=directions,
             seed_drafts={k: v for k, v in (seed_drafts or {}).items() if k == CASES},
@@ -315,12 +397,15 @@ class StagedConstructor(BaseConstructor):
             seed_drafts={k: v for k, v in (seed_drafts or {}).items() if k == RUBRIC},
             check=lambda work: self._rubric(work, plan),
         )
-        requirements = {row["id"]: row for row in read_json(task / REQUIREMENTS)}
-        rubric = read_json(task / RUBRIC)
+        requirements = {row["id"]: row for row in read_json(task.artifact(REQUIREMENTS))}
+        rubric = read_json(task.artifact(RUBRIC))
         for criterion in rubric["criteria"]:
             criterion["deliverable"] = requirements[criterion["id"]]
-        write_json(task / RUBRIC, rubric)
-        install_grader(task, self.grader)
+        write_json(task.artifact(RUBRIC), rubric)
+        if self.harbor:
+            harbor_task.verifier(task)
+        else:
+            install_grader(task, self.grader)
 
     def _load_saved_evidence(self, task: TaskPath, stage_key: str) -> list[ValidationEvidence]:
         saved = read_stage_checks(task).get(stage_key, {})

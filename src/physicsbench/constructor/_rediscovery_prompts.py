@@ -84,6 +84,23 @@ already self-contained and unambiguous:
    law; at the same time, leave the solver's derivation route, approximations, and equivalent formulations open.
 """
 
+NUMERIC_PUBLIC = """
+The solver submits results.json. Make each objective one independently scorable JSON value: a finite number,
+a nonempty array with declared axes and ordering, an exact label with a neutral vocabulary, or an arithmetic
+expression with named variables and domain. Specify units and scientifically supported accuracy. Separate
+independent observables for partial credit. Do not require essays, code or plots as values.
+Check all staged attachments, tables and independent calibrations before declaring an essential input missing.
+If the full question cannot be posed from them, instead write construct/public.json as
+{"unsuitable":"missing_open_data|insufficient_evidence|unsolvable","reason":"specific obstacle","source_locator":"..."}.
+Never invent inputs or reduce the scientific target to fit available resources.
+"""
+
+NUMERIC_CASES = """
+Use the frozen solution/reference/results.json and public units, shapes and ordering. Include a valid
+alternative within justified precision and a plausible physical error beyond it. Distinguish partial
+credit across IDs from a failed comparison within an ID. Do not score unsubmitted reasoning.
+"""
+
 MEASURED_PUBLIC = """
 For this experimental task, add the top-level tables field to the public plan. Use it for exact transcription of
 pre-inference measured columns from the paper or staged attachments, with sheet/column/row locators as appropriate.
