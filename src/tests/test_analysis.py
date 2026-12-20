@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from physicsbench.analyze import irt, summarize
 from physicsbench.analysis import irt_4pl, irt_fixed
+from physicsbench.analysis.difficulty import check_difficulty
 from physicsbench.analysis.public_eci import EPOCH_ECI_CSV, load_eci_scores
 from physicsbench.cli.main import main
 from physicsbench.core.codex_usage import read_codex_usage
@@ -23,6 +24,40 @@ def report(model, task, score, maximum=100, effort="low"):
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_difficulty_requires_complete_valid_panel_and_real_scores(self):
+        anchors = {"a": 150, "b": 165, "c": 175}
+        rows = [dict(report(m, "task", 0), metadata={"run_status": "finished", "submission_ready": True,
+                                                   "model": "judge"}) for m in anchors]
+
+        def check(records):
+            return check_difficulty(records, ["task"], list(anchors), eci_scores=anchors)
+
+        self.assertTrue(check(rows)["passed"])
+        self.assertFalse(check([dict(r, score=100) for r in rows])["passed"])
+        self.assertEqual(check(rows[:-1])["missing"], [{"task_path": "task", "model": "c"}])
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            check(rows + rows)
+        rows[0]["metadata"]["submission_ready"] = False
+        self.assertIsNone(check(rows)["mean_edi"])
+        rows[0]["metadata"].update(submission_ready=True, run_status="timeout")
+        self.assertFalse(check(rows)["passed"])
+
+    def test_difficulty_cli_fails_closed_and_writes_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tasks, scores, grades, output = [root / n for n in ("tasks", "scores", "grades", "result")]
+            tasks.write_text(str(root))
+            scores.write_text("Model,eci\na,150\nb,165\nc,175\n")
+            rows = [dict(report(m, str(root), 99), metadata={"run_status": "finished",
+                         "submission_ready": True, "model": "judge"}) for m in "abc"]
+            grades.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            with self.assertRaises(SystemExit), patch("sys.stderr", io.StringIO()):
+                main(["analysis", "irt-fixed", "-i", str(grades), "-o", str(output),
+                      "--eci-file", str(scores), "--check-tasks", str(tasks), "--check-models", *"abc"])
+            result = json.loads(output.read_text())
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["valid_runs"], 3)
+
     def test_average_is_per_task_and_agent_configurations_remain_distinct(self):
         result = summarize([
             report("solver", "a", 1, 2), report("solver", "a", 100), report("solver", "b", 25),

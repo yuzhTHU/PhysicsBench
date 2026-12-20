@@ -710,6 +710,10 @@ class ConstructionTests(unittest.TestCase):
             _, run = CodexRunner(provider="openrouter", model="test/model", output=self.base / "run").run(task)
         self.assertEqual((run / "submission/submission.md").read_text(), "solution")
         self.assertIn("/logs/artifacts/", (task / "task/instruction.md").read_text())
+        (run / "submission/submission.md").unlink()
+        metadata = BaseGrader().grade_report(task, run)["metadata"]
+        self.assertFalse(metadata["submission_ready"])
+        self.assertEqual(metadata["run_status"], "finished")
 
     def test_source_erratum_requires_independent_evidence_and_stays_private(self):
         erratum = {"printed_locator": "page 3 text", "printed": "amplitude times 2", "corrected": "amplitude squared",

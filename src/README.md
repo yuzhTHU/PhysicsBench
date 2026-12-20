@@ -206,3 +206,15 @@ venv/bin/python src/bench.py dashboard
 PYTHONPATH=src venv/bin/python -m unittest discover -s src/tests -v
 venv/bin/python benchmark/tasks/wall-pressure-d7/answer/reproduce.py
 ```
+
+### 理论题批次难度验收
+
+构造器只判定单题科学质量。批次难度需要先冻结本批全部成题路径和模型名单，再独立作答、评分。每个题目和模型组合恰好一份报告。使用同一运行器、推理强度和评分配置，以及固定的 ECI 快照。示例中的三个模型 ID 应替换为本次实测 ID。
+
+```sh
+physics-bench analysis irt-fixed -i output/grades.jsonl --eci-file data/eci_scores.csv \
+  --model-map data/eci-model-map.json --check-tasks output/tasks.txt \
+  --check-models model-a model-b model-c -o output/difficulty.json
+```
+
+检查模式要求至少三个不同能力锚点。理论题评分报告的 `metadata.run_status` 必须为 `finished` 且 `metadata.submission_ready` 必须为真。缺交、超时、旧报告无状态或缺测时不计算验收均值。合法零分保留。所有题等权平均 EDI 严格大于 160，且至少一道 EDI 严格大于 175 才通过。未通过时写出报告并返回非零退出码。不可凭少量锚点的点估计保证未来批次难度，仍应检查逐题分数、区分度和独立复测。普通 `irt-fixed` 不受影响。

@@ -126,6 +126,8 @@ class BaseGrader:
         run_info = read_json(metadata_path) if metadata_path.is_file() else (
             read_json(legacy_path) if legacy_path.is_file() else {}
         )
+        if rediscovery:
+            inference.update(submission_ready=format_check["ready"], run_status=run_info.get("status"))
         solver = {key: run_info[key] for key in ("agent", "provider", "model", "reasoning_effort") if key in run_info}
         if run_info and "agent" not in solver:
             solver["agent"] = run_info.get("harness", "codex")
