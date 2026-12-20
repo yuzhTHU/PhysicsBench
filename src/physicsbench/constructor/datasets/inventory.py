@@ -25,7 +25,7 @@ def verify(path, spec):
                 raise ValueError("Repository checksum mismatch")
 
 
-def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False, api=None):
+def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False, api=None, reserved=0):
     from ..sources import AttachmentTooLarge, _github_code_url, transfer
 
     manifest = sources / "datasets.json"
@@ -51,12 +51,15 @@ def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False, api=N
             else:
                 state["datasets"].append(row)
     state["private_budget_bytes"] = remaining
+    remaining -= reserved
     # Reserve existing files before retrying an earlier failed entry.
     if retry:
         for row in state["datasets"]:
             for item in row.get("files", []):
                 if item.get("status") == "included":
                     remaining -= item["bytes"]
+    if remaining < 0:
+        raise ValueError("Private budget is smaller than the retained files")
     attachments = []
     for index, row in enumerate(state["datasets"], 1):
         url = row["url"]

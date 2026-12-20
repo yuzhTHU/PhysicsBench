@@ -92,6 +92,20 @@ physics-bench construct experimental_physics -i research.json --local-materials 
 
 公开材料合计上限为 100 MB，预期作答时间上限为一天。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
 
+### 使用本地下载经验恢复数据
+
+`datasets` 和 `construct` 均接受可重复的 `--recovery-skills DIR`。首次获取时该选项同时启用模型阅读全文。每个目录下按 `*/SKILL.md` 读取本地经验，按论文、失效地址及缺失材料匹配，最多提供四份流程节选。程序不执行其中的脚本，也不会修改经验库。
+
+```sh
+physics-bench datasets -i research.json -o data/my-batch/recovery-01 \
+  --private-data-mb 2000 --recovery-skills "$FALLBACK_SKILLS" --recovery-skills "$SOURCE_SKILLS"
+physics-bench datasets --retry -o data/my-batch/recovery-01 --recovery-skills "$FALLBACK_SKILLS"
+```
+
+通过已配置的网关最多做三轮决策，每轮最多四个动作。模型按资源编号查看论文出版页、仓库或其链接，下载需有原文引句。所有新文件均计入私有预算，保留在 `private_data/`，不进入公开候选。下载后另一次审核结合论文和文件预览区分研究数据、模型选择、代码及不确定材料。研究结果仅可作私下核查。完整的混合表格可能包含目标列，不能直接交给求解者。
+
+`recovery.json` 记录技能摘要、来源链、失败原因、文件校验和及审核结果；`attachments.json` 汇总文件。重试保留成功文件，并按其大小预扣预算。原地址的失败记录保持原样，恢复了其他文件也不能证明原始数据完整。该流程不会申请受限数据、执行任意命令或自动补全缺测值。需要额外模型调用，默认关闭。
+
 ### 理论物理题的 Harbor 目录
 
 `construct theoretical_physics` 仍输出外层题包路径。PhysicsBench 的本地作答和评分读取这个路径，Harbor 直接读取其下的 `task/`。外层保留 `sources/` 和 `construct/`。下表的 `problem/`、`solution/`、`grading/` 是构造和审查时使用的逻辑名称，计算和实验题仍使用原目录。

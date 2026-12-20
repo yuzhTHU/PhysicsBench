@@ -9,6 +9,8 @@ Do not fabricate inputs, measurements, precision targets or scientific results. 
 RESEARCH = """
 Read sources/reference.pdf and relevant supplements; -pages.txt copies retain PDF page numbers.
 Consult sources/datasets.json when present. Its classifications are fallible retrieval notes.
+Inspect sources/recovery.json when present for provenance and file audits. Recovered files are private
+evidence. Independently check file identity, model choices and derived columns against the paper.
 Compare the original availability statement and cited records with the contents of downloaded files.
 For each essential observable distinguish raw measurements and independent calibrations from fitted
 parameters, simulated outcomes and decisions made during the study. A file can contain both.

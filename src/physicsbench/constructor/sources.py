@@ -14,6 +14,7 @@ from ..core.research import ResearchMetadata
 from ..store import read_json, sha, write_json
 from ..tasks import files_in
 from .datasets.inventory import acquire
+from .datasets.recovery import recover
 
 DATA_LIMIT = 100_000_000
 CODE_ONLY_TYPES = {
@@ -177,7 +178,7 @@ def copy_paper(research: ResearchMetadata, target: Path) -> None:
 
 def materialize(research: ResearchMetadata, sources: Path, *,
                 supplements: bool, data: bool, code: bool = False,
-                data_api=None, private_limit: int | None = None) -> None:
+                data_api=None, private_limit: int | None = None, recovery_skills=()) -> None:
     write_json(sources / "metadata.json", research.to_dict())
     copy_paper(research, sources / "reference.pdf")
     attachments = []
@@ -203,6 +204,9 @@ def materialize(research: ResearchMetadata, sources: Path, *,
         if group == "data" and requested:
             records, remaining = acquire(sources, remaining, research.data_urls, pub_data, api=data_api)
             attachments.extend(records)
+            if recovery_skills:
+                recovered, remaining = recover(sources, data_api, recovery_skills, remaining)
+                attachments.extend(recovered)
             continue
         for i, url in enumerate(urls, 1):
             item = {"group": group, "url": url, "status": "not_requested"}
@@ -284,22 +288,37 @@ def stage_local_materials(directory: Path, sources: Path, *, private_limit: int 
 
 
 def prepare_datasets(directory: Path, research: ResearchMetadata | None = None, *,
-                     data_api=None, private_limit: int | None = None) -> dict:
+                     data_api=None, private_limit: int | None = None, recovery_skills=()) -> dict:
     """Prepare a separate acquisition directory or retry its failed transfers."""
     manifest = directory / "datasets.json"
     if research is not None:
         directory.mkdir(parents=True, exist_ok=False)
-        materialize(research, directory, supplements=False, data=True, data_api=data_api, private_limit=private_limit)
+        materialize(research, directory, supplements=False, data=True, data_api=data_api,
+                    private_limit=private_limit, recovery_skills=recovery_skills)
     else:
         if not (directory / ".dataset-workspace").is_file():
             raise ValueError("Retry requires a directory created by the datasets command")
         if private_limit is None:
             private_limit = read_json(manifest).get("private_budget_bytes", DATA_LIMIT)
-        records, _ = acquire(directory, private_limit, retry=True)
+        previous = directory / "recovery.json"
+        retained = read_json(previous)["files"] if previous.exists() else []
+        for f in retained:
+            path = directory / "private_data" / Path(f["file"]).name
+            if (path.is_symlink() or not path.is_file() or path.stat().st_size != f["bytes"]
+                    or sha(path) != f["sha256"]):
+                raise ValueError("Recovered file changed. Use a fresh acquisition directory")
+        reserve = sum(f["bytes"] for f in retained)
+        records, remaining = acquire(directory, private_limit, retry=True, reserved=reserve)
+        records.extend(retained)
+        if recovery_skills:
+            recovered, remaining = recover(directory, data_api, recovery_skills, remaining)
+            records.extend(recovered)
         existing = directory / "attachments.json"
         others = [r for r in read_json(existing) if r["group"] != "data"] if existing.exists() else []
         write_json(existing, records + others)
     (directory / ".dataset-workspace").touch()
     state = read_json(manifest)
+    recovery = directory / "recovery.json"
     return {"manifest": str(manifest.resolve()), "discovery_error": state["discovery_error"],
+            "recovered_files": len(read_json(recovery)["files"]) if recovery.exists() else 0,
             "datasets": {row["id"]: row["status"] for row in state["datasets"]}}

@@ -15,11 +15,13 @@ def register(commands):
     group.add_argument("-i", "--input", type=Path, help="One ResearchMetadata JSON file or -")
     group.add_argument("--retry", action="store_true", help="Retry failures and verify existing files")
     parser.add_argument("--dataset-discovery", choices=("rules", "model"), default="rules")
+    parser.add_argument("--recovery-skills", action="append", type=Path,
+                        help="Enable model discovery and recovery with */SKILL.md under DIR (repeatable)")
     parser.add_argument("--private-data-mb", type=positive_int, help="Private acquisition limit in decimal MB")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Acquisition directory")
 
 
-def run(input, retry, output, dataset_discovery, private_data_mb):
+def run(input, retry, output, dataset_discovery, private_data_mb, recovery_skills):
     record = None
     if not retry:
         with open_input(input) as stream:
@@ -31,7 +33,8 @@ def run(input, retry, output, dataset_discovery, private_data_mb):
     if retry and dataset_discovery == "model":
         raise ValueError("Retry reuses the saved classification. Use a new directory to reclassify")
     report = prepare_datasets(output, record,
-                              data_api=GatewayAPI() if dataset_discovery == "model" else None,
+                              data_api=GatewayAPI() if dataset_discovery == "model" or recovery_skills else None,
+                              recovery_skills=recovery_skills,
                               private_limit=private_data_mb * 1_000_000 if private_data_mb else None)
     print(json.dumps(report), flush=True)
     if report["discovery_error"] or any(s != "included" for s in report["datasets"].values()):
