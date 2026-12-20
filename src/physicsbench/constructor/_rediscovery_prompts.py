@@ -73,6 +73,10 @@ technique. Intermediate quantities that merely repeat provided inputs are checks
 Use sources/data-inventory.json for exact selectable data paths and sources/attachments.json, if present, for
 origin and download status. Check sources/datasets.json when present for PDF evidence, repository
 membership and missing files. An incomplete download does not establish that observations are absent.
+For data/columns/ inspect private sources/columns.json. Map v1, v2, ... in order through zero-based
+kept_indices to original columns. Independently check units, uncertainty, sample selection, order,
+coverage and whether values depend on the target analysis. Explain safe fields in the problem.
+Reject leaky or insufficient inputs even if two reviews agree. Never reveal the mapping manifest.
 Only sources/data/ contains selectable candidates. Never expose sources/private_data/, code, manifests,
 or result curves, including by transcribing results into tables. Verify units, provenance and columns
 against the original observation or prior nodes. If necessary inputs cannot be supplied without revealing

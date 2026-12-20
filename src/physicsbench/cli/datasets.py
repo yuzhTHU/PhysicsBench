@@ -13,6 +13,7 @@ def register(commands):
     parser = commands.add_parser("datasets", help=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("-i", "--input", type=Path, help="One ResearchMetadata JSON file or -")
+    group.add_argument("--separate-from", type=Path, help="Audit private tables in an existing acquisition")
     group.add_argument("--retry", action="store_true", help="Retry failures and verify existing files")
     parser.add_argument("--dataset-discovery", choices=("rules", "model"), default="rules")
     parser.add_argument("--recovery-skills", action="append", type=Path,
@@ -21,7 +22,16 @@ def register(commands):
     parser.add_argument("-o", "--output", type=Path, required=True, help="Acquisition directory")
 
 
-def run(input, retry, output, dataset_discovery, private_data_mb, recovery_skills):
+def run(input, retry, output, dataset_discovery, private_data_mb, recovery_skills, separate_from=None):
+    if separate_from:
+        from ..constructor.datasets.columns import separate
+        if recovery_skills or private_data_mb or dataset_discovery != "rules":
+            raise ValueError("Acquisition options do not apply to saved tables")
+        if output.exists() and any(output.iterdir()):
+            raise ValueError("Select an empty output directory for column review")
+        report = separate(separate_from, GatewayAPI(), output=output)
+        print(json.dumps(report), flush=True)
+        return
     record = None
     if not retry:
         with open_input(input) as stream:

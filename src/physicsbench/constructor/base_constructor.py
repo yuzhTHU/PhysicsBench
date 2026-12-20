@@ -47,6 +47,7 @@ class BaseConstructor(ABC):
                  include_data: bool = True, supplements: bool = True, include_code: bool = True,
                  dataset_discovery: str = "rules", private_data_mb: int = 100,
                  recovery_skills: list[Path] | None = None,
+                 separate_columns: bool = False,
                  local_materials: Path | None = None,
                  grading_workers: int = 3, lean_project: Path | None = None):
         if timeout <= 0 or grading_workers < 1:
@@ -56,8 +57,9 @@ class BaseConstructor(ABC):
         self.reasoning_effort, self.timeout = reasoning_effort, timeout
         self.prompt = prompt
         self.include_data, self.supplements, self.include_code = include_data, supplements, include_code
-        if recovery_skills and not include_data:
-            raise ValueError("Recovery requires data acquisition")
+        self.separate_columns = separate_columns
+        if (recovery_skills or separate_columns) and not include_data:
+            raise ValueError("Recovery and column review require data acquisition")
         self.recovery_skills = recovery_skills
         self.dataset_discovery = "model" if recovery_skills else dataset_discovery
         self.private_limit = private_data_mb * 1_000_000
@@ -78,6 +80,8 @@ class BaseConstructor(ABC):
         parser.add_argument("--prompt", default="", help="Additional authoring directions")
         parser.add_argument("--include-data", action=argparse.BooleanOptionalAction, default=True,
                             help="Download linked source data")
+        parser.add_argument("--separate-columns", action="store_true",
+                            help="Audit private tables twice and stage agreed numeric inputs for review")
         parser.add_argument("--dataset-discovery", choices=("rules", "model"), default="rules",
                             help="Use PDF rules or the configured gateway for full-paper classification")
         parser.add_argument("--recovery-skills", action="append", type=Path,
@@ -188,6 +192,10 @@ class BaseConstructor(ABC):
                         if self.include_data and self.dataset_discovery == "model" else None)
             if self.local_materials is not None:
                 stage_local_materials(self.local_materials, task / "sources", private_limit=self.private_limit)
+
+            if self.separate_columns:
+                from .datasets.columns import separate
+                separate(task / "sources", GatewayAPI(self.model, provider=self.provider))
 
             def source_hashes():
                 return {p.relative_to(task): sha(p) for p in (task / "sources").rglob("*") if p.is_file()}

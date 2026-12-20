@@ -261,3 +261,17 @@ physics-bench analysis irt-fixed -i output/grades.jsonl --eci-file data/eci_scor
 ```
 
 检查模式要求至少三个不同能力锚点。理论题评分报告的 `metadata.run_status` 必须为 `finished` 且 `metadata.submission_ready` 必须为真。缺交、超时、旧报告无状态或缺测时不计算验收均值。合法零分保留。所有题等权平均 EDI 严格大于 160，且至少一道 EDI 严格大于 175 才通过。未通过时写出报告并返回非零退出码。不可凭少量锚点的点估计保证未来批次难度，仍应检查逐题分数、区分度和独立复测。普通 `irt-fixed` 不受影响。
+
+### 按独立再发现所需的材料预筛和拆表
+
+以下步骤均为可选，会调用当前配置的网关。筛选发送带页码的论文全文，拆表还发送列名和表格样本。仅在材料允许发送时使用。
+
+```sh
+physics-bench collect screen -i research.jsonl -o data/my-batch/screen > screened.jsonl
+physics-bench datasets --separate-from data/my-batch/recovery-01 -o data/my-batch/columns-01
+physics-bench construct experimental_physics --dataset-discovery model --separate-columns -i research.json
+```
+
+预筛仅查看论文和元数据。计算研究重点检查物理设定、独立计算成本和必要外部输入，实验研究检查观测、标定和覆盖范围。默认按输入顺序输出全部元数据，私有判断另存。可重复指定 `--priority` 过滤。建议优先构造的 `first` 要有至少两段可核对的引文，且另一次不看初判的模型复核也认可普通 CPU 一天内的可行性。这个预算只用于排序。`fetch` 表示有待核实的补数线索，`blocked` 表示有具体缺口，证据不足、题型冲突或复核不通过均归 `review`。引文核对只能证明文字出现过。预筛不替代验证器。
+
+单独拆表读取已有目录中的 `reference.pdf` 和 `private_data/`，结果写入新的空目录。构造时加 `--separate-columns` 会在获取数据后执行相同步骤。支持单文件不超过 10 MB、有表头的 CSV、TSV、空白分隔表和常见 AAS 定宽表。两轮判断都认可的先验、观测或标定列须全列为数值，原样保留全部行。若行选择或排序存疑，投影仅存入 `private_projections/`。其余候选写入 `data/columns/`，私有 `columns.json` 记录原文件、摘要、列映射和两轮判断。构造时仍须检查量纲、误差、覆盖范围与泄题风险。程序只允许通过公开计划且摘要匹配的投影进入题包。
