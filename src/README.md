@@ -68,8 +68,8 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 `construct theoretical_physics` 仍输出外层题包路径。PhysicsBench 的本地作答和评分读取这个路径，Harbor 直接读取其下的 `task/`。外层保留 `sources/` 和 `construct/`。下表的 `problem/`、`solution/`、`grading/` 是构造和审查时使用的逻辑名称，计算和实验题仍使用原目录。
 
 - `task/instruction.md` 合并研究问题和提交规范，Harbor 直接将其内容作为任务指令传给 Agent。环境中的同名文件在本地硬链接到题面，供本地审查、作答和独立评分程序读取。框架生成统一的 Python 3.12 slim Dockerfile，将 `task/environment/public/` 中的题面副本、交付清单和可选材料放到断网环境的 `/workspace/`。
-- `task/solution/solve.sh` 将参考解提交到 `/logs/artifacts/submission.md`。独立评分容器复用同一镜像，由 Harbor 提供提交文件和 `task/tests/`，其中的 `solution/answer.md` 在本地硬链接到 `task/solution/answer.md`，打包后可作为普通文件独立读取。另有 rubric 和框架生成的评分程序。
-- `task/tests/test.sh` 通过 OpenAI 兼容的 Chat Completions 接口评分。运行前设置 `JUDGE_API_BASE`（含版本路径）、`JUDGE_MODEL` 和 `JUDGE_API_KEY`，仅评分容器读取这些变量。评分服务会收到题面、公开文本材料、参考解、rubric 和提交。二进制附件只提供文件名，评分依赖参考解中的说明。
+- `task/solution/solve.sh` 将参考解提交到 `/logs/artifacts/submission.md`。独立评分容器复用同一镜像，由 Harbor 提供提交文件和 `task/tests/`，其中的 `solution/` 保留 `task/solution/` 的目录结构，递归硬链接除 `solve.sh` 外的所有普通文件，打包后可作为普通文件独立读取。另有 rubric 和框架生成的评分程序。
+- `task/tests/test.sh` 通过 OpenAI 兼容的 Chat Completions 接口评分。运行前设置 `JUDGE_API_BASE`（含版本路径）、`JUDGE_MODEL` 和 `JUDGE_API_KEY`，仅评分容器读取这些变量。评分服务会收到题面、公开文本材料、参考解及其文本附件、rubric 和提交。二进制附件只提供文件名，评分依赖参考解中的说明。
 - 逐项百分制结果保存在 `/logs/verifier/grade.json`，归一化得分写入 `reward.txt`。无效提交得零分，接口或评分格式错误会导致验证失败。可用 `harbor run -p "$TASK/task" -a oracle` 自测。发布前确认 `task.toml` 中的 `physicsbench` 是有权写入的组织。公开发布也会公开参考解和评分标准。
 
 | 题包目录 | 内容 |

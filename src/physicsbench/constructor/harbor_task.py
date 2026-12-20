@@ -3,9 +3,10 @@
 import hashlib
 import json
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, rmtree
 
 from ..store import read_json, write_file
+from ..tasks import files_in
 
 _CONFIG = """schema_version = "1.4"
 
@@ -58,9 +59,16 @@ def solution(task: Path) -> None:
 
 def verifier(task: Path) -> None:
     tests = task / "task/tests"
-    reference = tests / "solution/answer.md"
-    reference.parent.mkdir(exist_ok=True)
-    reference.unlink(missing_ok=True)
-    reference.hardlink_to(task / "task/solution/answer.md")
+    source = task / "task/solution"
+    references = tests / "solution"
+    files = files_in(source)
+    if references.exists():
+        rmtree(references)
+    for path in files:
+        if path.name == "solve.sh":
+            continue
+        target = references / path.relative_to(source)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.hardlink_to(path)
     copyfile(Path(__file__).with_name("rediscovery_grade.py"), tests / "grade.py")
     _script(tests / "test.sh", "exec python3 -I /tests/grade.py /logs/artifacts /workspace /logs/verifier")

@@ -93,15 +93,18 @@ def grade(submission: Path, public: Path, output: Path) -> None:
         raise ValueError("Expected unique criteria totaling 100 points")
     status = check_submission(submission)
     if status["ready"]:
-        materials = {"grading/rubric.json": rubric, "solution/answer.md": (tests / "solution/answer.md").read_text(),
+        if not (tests / "solution/answer.md").is_file():
+            raise FileNotFoundError("Missing verifier reference solution/answer.md")
+        materials = {"grading/rubric.json": rubric,
                      "submission.md": (submission / "submission.md").read_text()}
-        for path in sorted(public.rglob("*")):
-            if path.is_file():
-                name = "problem/" + path.relative_to(public).as_posix()
-                try:
-                    materials[name] = path.read_text(encoding="utf-8")
-                except UnicodeDecodeError:
-                    materials[name] = "Binary attachment. Use the reference derivation for its interpretation."
+        for prefix, folder in (("problem", public), ("solution", tests / "solution")):
+            for path in sorted(folder.rglob("*")):
+                if path.is_file():
+                    name = prefix + "/" + path.relative_to(folder).as_posix()
+                    try:
+                        materials[name] = path.read_text(encoding="utf-8")
+                    except UnicodeDecodeError:
+                        materials[name] = "Binary attachment. Use the reference derivation for its interpretation."
         result = judge(materials)
         criteria = check_scores(result["criteria"], points, {"grade": None})
     else:

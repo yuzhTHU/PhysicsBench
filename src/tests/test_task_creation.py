@@ -21,7 +21,7 @@ from physicsbench.cli.main import main
 from physicsbench.constructor import (BaseConstructor, ComputationalPhysicsConstructor,
                                       ExperimentalPhysicsConstructor, TaskRejection,
                                       TheoreticalPhysicsConstructor, UnsuitableResearch)
-from physicsbench.constructor import lean_grade, numeric_grade
+from physicsbench.constructor import harbor_task, lean_grade, numeric_grade
 from physicsbench.constructor.construction_plan import read_public
 from physicsbench.constructor.research_graph import TheoreticalResearchGraph
 from physicsbench.constructor.sources import materialize, stage_local_materials
@@ -579,6 +579,15 @@ class ConstructionTests(unittest.TestCase):
         self.assertFalse(reference.is_symlink())
         self.assertTrue(reference.samefile(package / "solution/answer.md"))
         self.assertFalse((package / "tests/answer.md").exists())
+        extra = package / "solution/reference/results.json"
+        extra.parent.mkdir()
+        extra.write_text('{"value": 9}')
+        stale = package / "tests/solution/obsolete.txt"
+        stale.write_text("obsolete")
+        harbor_task.verifier(task)
+        self.assertFalse(stale.exists())
+        self.assertFalse((package / "tests/solution/solve.sh").exists())
+        self.assertTrue(extra.samefile(package / "tests/solution/reference/results.json"))
         grade = runpy.run_path(str(package / "tests/grade.py"))["grade"]
         output = self.base / "verifier"
         submission = self.base / "submission"
@@ -589,6 +598,8 @@ class ConstructionTests(unittest.TestCase):
 
         def judge(materials):
             self.assertEqual(materials["problem/instruction.md"], instruction)
+            self.assertEqual(materials["solution/reference/results.json"], extra.read_text())
+            self.assertNotIn("solution/solve.sh", materials)
             self.assertEqual(materials["solution/answer.md"], (package / "solution/answer.md").read_text())
             return {"criteria": [{"id": "response", "score": 37.5, "comment": "partial"}]}
 
