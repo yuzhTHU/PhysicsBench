@@ -13,6 +13,7 @@ from ..core.public_materials import PUBLIC_ASSET_TYPES
 from ..core.research import ResearchMetadata
 from ..store import read_json, sha, write_json
 from ..tasks import files_in
+from .datasets.inventory import acquire
 
 DATA_LIMIT = 100_000_000
 CODE_ONLY_TYPES = {
@@ -108,9 +109,10 @@ def _discovered_code_urls(research: ResearchMetadata) -> list[str]:
     return list(dict.fromkeys(found))
 
 
-def transfer(url: str, path: Path, *, pdf: bool, limit: int | None = None, filenames: list[str] | None = None) -> bool:
+def transfer(url: str, path: Path, *, pdf: bool, limit: int | None = None, filenames: list[str] | None = None,
+             opener=None) -> bool:
     request = Request(web_url(url), headers={"User-Agent": "PhysicsBench/0.1"})
-    with urlopen(request, timeout=60) as response:
+    with (opener or urlopen)(request, timeout=60) as response:
         length = response.headers.get("Content-Length", "")
         if limit is not None and length.isdecimal() and int(length) > limit:
             raise AttachmentTooLarge(f"{length} bytes declared, {limit} bytes of data budget available")
@@ -182,20 +184,23 @@ def materialize(research: ResearchMetadata, sources: Path, *,
 
     need_publisher = bool(research.doi) and (
         (supplements and not research.supplementary_urls)
-        or (data and not research.data_urls)
+        or data
         or (code and not research.code_urls)
     )
     pub_supplements, pub_data, pub_code = _publisher_links(research.doi) if need_publisher else ([], [], [])
     supplement_urls = research.supplementary_urls or (pub_supplements if supplements else ())
-    data_urls = research.data_urls or (pub_data if data else ())
     code_urls = (_discovered_code_urls(research) + (pub_code if not research.code_urls else [])) if code else list(research.code_urls)
 
     groups = (
         ("supplements", dict.fromkeys(supplement_urls), supplements, {".pdf"}),
-        ("data", dict.fromkeys(data_urls), data, PUBLIC_ASSET_TYPES),
+        ("data", dict.fromkeys(research.data_urls), data, PUBLIC_ASSET_TYPES),
         ("code", dict.fromkeys(code_urls), code, CODE_ASSET_TYPES),
     )
     for group, urls, requested, allowed_types in groups:
+        if group == "data" and requested:
+            records, remaining = acquire(sources, remaining, research.data_urls, pub_data)
+            attachments.extend(records)
+            continue
         for i, url in enumerate(urls, 1):
             item = {"group": group, "url": url, "status": "not_requested"}
             attachments.append(item)
@@ -220,7 +225,7 @@ def materialize(research: ResearchMetadata, sources: Path, *,
                     path.rename(dest)
                     path = dest
                 size = path.stat().st_size
-                item.update(status="included", file=str(path.relative_to(sources)), bytes=size)
+                item.update(status="included", file=str(path.relative_to(sources)), bytes=size, sha256=sha(path))
                 if not is_pdf:
                     remaining -= size
             except (HTTPException, OSError, ValueError) as error:
@@ -264,7 +269,7 @@ def stage_local_materials(directory: Path, sources: Path) -> None:
             target = sources / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, target)
-            entry.update(status="included", file=path.as_posix(), bytes=size)
+            entry.update(status="included", file=path.as_posix(), bytes=size, sha256=sha(target))
             if identity is not None:
                 by_digest[identity] = path.as_posix()
             if budgeted:
@@ -272,3 +277,22 @@ def stage_local_materials(directory: Path, sources: Path) -> None:
         attachments.append(entry)
     if attachments:
         write_json(manifest, attachments)
+
+
+def prepare_datasets(directory: Path, research: ResearchMetadata | None = None) -> dict:
+    """Prepare a separate acquisition directory or retry its failed transfers."""
+    manifest = directory / "datasets.json"
+    if research is not None:
+        directory.mkdir(parents=True, exist_ok=False)
+        materialize(research, directory, supplements=False, data=True)
+    else:
+        if not (directory / ".dataset-workspace").is_file():
+            raise ValueError("Retry requires a directory created by the datasets command")
+        records, _ = acquire(directory, DATA_LIMIT, retry=True)
+        existing = directory / "attachments.json"
+        others = [r for r in read_json(existing) if r["group"] != "data"] if existing.exists() else []
+        write_json(existing, records + others)
+    (directory / ".dataset-workspace").touch()
+    state = read_json(manifest)
+    return {"manifest": str(manifest.resolve()), "discovery_error": state["discovery_error"],
+            "datasets": {row["id"]: row["status"] for row in state["datasets"]}}

@@ -61,6 +61,24 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 
 如果构造过程或终审判定论文或候选题应放弃且经审核 Agent 确认，Python 接口抛出 `UnsuitableResearch`（别名 `TaskRejection`），CLI 将 `{"ok": false, "msg": "具体理由"}` 作为一行 JSON 写到 stderr 后继续处理下一条输入；若审核 Agent 认为该 rejection 理由不足则予以驳回并继续构造。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
 
+### 单独获取论文数据
+
+默认启用的 `construct --include-data` 合并元数据链接、Nature 官方附件和论文全文中的候选地址。使用 Poppler 的 `pdftohtml` 读取正文和链接标注，按英文数据可用性章节和上下文筛选，保留页码、引文、链接标签和可识别的 accession ID。扫描件、断行地址、仅有数据库编号的描述和非英文表述可能漏检，可在 `data_urls` 中补充。使用 `--no-include-data` 可关闭数据发现和下载。
+
+DOI 和 Zenodo、Figshare、Dryad、Dataverse 等仓库入口交给 Datahugger 0.13 列出文件。直链和仓库文件均按支持的格式流式下载，数据和代码共享每篇 100 MB 预算。程序核对可用的大小和受支持的校验和，记录 SHA-256。登录、申请、失效链接和不受支持的仓库可能导致失败。P0 不调用模型恢复下载。
+
+单篇预检与重试示例（首次运行需要新的输出目录）：
+
+```sh
+physics-bench datasets -i research.json -o data/my-batch/paper-01
+physics-bench datasets --retry -o data/my-batch/paper-01
+physics-bench construct experimental_physics -i research.json --local-materials data/my-batch/paper-01/data
+```
+
+预检命令将 JSON 摘要写到 stdout。提取出错、文件缺失或超预算时返回非零退出码，可检查输出目录中的 `datasets.json` 和 `attachments.json`。重试会核对论文和成功文件的摘要，保留完整文件，重试解析失败的仓库和未成功的文件。已列出的仓库沿用原清单，更新版本或临时链接时请用新目录重新获取。仅预检目录支持重试。构造时可加 `--no-include-data` 只引入已下载的本地数据，此时应另行保留预检清单。
+
+构造流程将上述清单和文件保存在私有 `sources/`。附件失败由构造器结合研究目标判断是否影响可解性。下载完整不保证数据适合作为题面输入，仍需检查来源、必要性和结论泄露风险。
+
 公开材料合计上限为 100 MB，预期作答时间上限为一天。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
 
 ### 理论物理题的 Harbor 目录

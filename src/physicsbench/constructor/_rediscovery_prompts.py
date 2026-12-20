@@ -64,7 +64,9 @@ question to regimes, higher-order precision, measurements, cases or forms the pa
 required order/precision when it is central, using an output requirement that does not disclose the answer or solution
 technique. Intermediate quantities that merely repeat provided inputs are checks, not objectives.
 Use sources/data-inventory.json for exact selectable data paths and sources/attachments.json, if present, for
-origin and download status. Select only listed existing files. The filename is the public alias, not a new file
+origin and download status. Check sources/datasets.json when present for PDF evidence, repository
+membership and missing files. An incomplete download does not establish that observations are absent.
+Select only listed existing files. The filename is the public alias, not a new file
 to create in sources/. Read each selected attachment to verify what was available before the study and whether
 the file contains computed columns or solved outputs. A mixed workbook may also reveal the result; withhold it
 if the solver would see those outputs. Preserve all essential regimes and evidence.
