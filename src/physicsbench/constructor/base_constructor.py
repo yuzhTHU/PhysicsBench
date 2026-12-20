@@ -84,6 +84,7 @@ class BaseConstructor(ABC):
     @property
     def reviewer(self) -> TaskReviewer:
         return TaskReviewer(
+            theory=self.discipline == "theoretical_physics",
             model=self.model,
             provider=self.provider,
             reasoning_effort=self.reasoning_effort,

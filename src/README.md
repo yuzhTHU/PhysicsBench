@@ -87,6 +87,10 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 3. `build_solution`：确定求解路径 `construct/derivation.json`（证据不足或关键数据未开源时可抛出 rejection）并构造 `solution/`，检查参考答案与原论文主结论的一致性，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
 4. `build_grading`：确定常见正例与反例 `construct/scoring_cases.json` 并构造 `grading/`，生成独立测试提交并检验评分标准区分正反例的能力，由决策 Agent 判断 `ACCEPT`、`REVISE` 或 `DISCARD`。
 
+理论物理题还会对照实际公开文件、研究图及原文逐项核查研究判断，记录在各次题面检查的 `problem_consistency/rediscovery.json`。逐项区分仍开放、定义问题所必需、可去除的提示。任何可去除的实质路线提示都会阻止直接通过。保留定义问题必需的先验和校准，检查题面是否泄露关键选择、是否仍有非平凡的独立推断、是否保留原论文的完整目标。无研究判断节点的证明题也须说明独立证明步骤。缺少必要材料时可在公开规划阶段提出拒绝。解答审查直接核对公开输入和参考解，检查隐藏假设和循环论证，并在 `solution_consistency/deliverables.json` 逐项记录结果及推导依据。缺少必需的定量结果会阻止直接通过。评分审查须明确标记一个缺少关键推断的样例，并将它与完整解配对实测。若完整解得分未超过该样例，或该样例得分超过独立审查者事先给出的上限，按阻断项复查样例和评分依据。
+
+理论物理题任一阶段出现阻断项时不能直接接受。修订后仍有阻断项会触发终审拒绝，只有拒绝审核确认现有文件已合格且逐条提供反证才允许放行。轻微措辞问题不触发强制修订。
+
 最后整题终审 Agent 审阅整个 `TaskPath` 及重构后仍遗留的检查问题，决定接受或放弃；任何阶段抛出的 rejection 均由审核 Agent 对照 `TaskPath` 复核。
 
 理论题提交 `submission.md`，科学证据由 `physics-bench grade` 按私有 rubric 评分。实验题提供真实观测和所需的独立标定，使用 `solution/analyze.py`；仿真题提供物理模型及初边值条件，使用 `solution/simulate.py`。数值参考程序在只含公开题目和参考程序的离线沙箱内重算参考值，求解环境提供 Python、NumPy 和 SciPy。作答者提交 `results.json`，数值评分按绝对与相对容差比较，标签采用精确比较。题目要求恢复函数关系时，评分器在私有取点上比较参考表达式和提交表达式的数值。

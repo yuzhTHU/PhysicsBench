@@ -289,6 +289,11 @@ class StagedConstructor(BaseConstructor):
                     if attempt == 2:
                         raise ValueError(f"Construction stage {name}: {error}") from error
                     feedback = "\nPrevious attempt did not match the artifact contract. Fix this: " + str(error)
+                    if isinstance(error, FileNotFoundError):
+                        feedback += (
+                            f"\nWrite {CHECKED_ARTIFACTS[name]} under /work in this session, even when "
+                            "reporting an allowed rejection. A final message alone is not an artifact."
+                        )
                     for relative in outputs:
                         artifact = work / relative
                         if (artifact.is_file() and not artifact.is_symlink()

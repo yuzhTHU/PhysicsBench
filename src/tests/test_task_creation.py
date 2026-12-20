@@ -120,6 +120,9 @@ class ConstructionTests(unittest.TestCase):
         derivation_unsuitable_once=False,
         stage_decisions=None,
         post_revision_finding=False,
+        discovery_failures=(),
+        shortcut_score=50,
+        incomplete_solution=False,
         final_decision="ACCEPT",
         audit_decisions=None,
     ):
@@ -285,6 +288,8 @@ class ConstructionTests(unittest.TestCase):
                         )
                     else:
                         (dest / "submission.md").write_text(f"## response\n\nCase {item['id']}", encoding="utf-8")
+                if "shortcut_id" in schema["properties"]:
+                    return dict(expectations, shortcut_id="partial")
                 return expectations
             if log.name == "review.jsonl":
                 scope_dir = log.parent.parent.name
@@ -298,7 +303,23 @@ class ConstructionTests(unittest.TestCase):
                         "details": "重构后仍保留了一处非致命的符号习惯差异。",
                         "evidence": [{"file": "problem/instruction.md" if constructor.harbor else "problem/statement.md", "start_line": 1, "end_line": 1}],
                     }]
-                return {"review": f"Checked {scope_dir} ({attempt_name}).", "findings": findings}
+                result = {"review": f"Checked {scope_dir} ({attempt_name}).", "findings": findings}
+                if "judgments" in schema["properties"]:
+                    self.assertTrue((work / "problem/instruction.md").is_file())
+                    self.assertTrue((work / "construct/research.json").is_file())
+                    result.update(judgments=[{"id": "closure", "public_effect": "Unspecified", "disclosure": "open"}],
+                                  independent_step="Find a closure", preserves_target=True,
+                                  preserves_discovery=True, rationale="Checked public scope and closure.")
+                    for attempt, flag in discovery_failures:
+                        if attempt == attempt_name:
+                            result[flag] = False
+                if scope_dir == "solution_consistency" and constructor.harbor:
+                    self.assertTrue((work / "problem/instruction.md").is_file())
+                    self.assertTrue((work / "solution/answer.md").is_file())
+                    self.assertIn("deliverables", schema["properties"])
+                    result["deliverables"] = [dict(id="response", support="Check table in response",
+                                                   complete=not incomplete_solution or attempt_name == "attempt_2")]
+                return result
             if log.name == "stage_decision.jsonl":
                 stage_key = log.parent.parent.parent.name  # problem | solution | grading
                 step_name = f"build_{stage_key}"
@@ -309,7 +330,10 @@ class ConstructionTests(unittest.TestCase):
                 return {"decision": final_decision, "reason": f"Final decision: {final_decision}"}
             if log.name.startswith("rejection_audit_"):
                 chosen = next(audit_iter, "UPHOLD")
-                return {"decision": chosen, "reason": f"Audit decision: {chosen}"}
+                result = {"decision": chosen, "reason": f"Audit decision: {chosen}"}
+                if "already_valid" in schema["properties"]:
+                    result.update(already_valid=True, refutations=[])
+                return result
             self.fail(f"Unexpected review agent log {log}")
 
         def grader_agent(work, prompt, schema, log, **options):
@@ -317,7 +341,7 @@ class ConstructionTests(unittest.TestCase):
                 options["inference"].update(provider="test", model="test")
             sub = work / "run/submission.md"
             text = sub.read_text(encoding="utf-8") if sub.is_file() else ""
-            score = 100 if "right" in text else (50 if "partial" in text else 0)
+            score = 100 if "right" in text else (shortcut_score if "partial" in text else 0)
             return {"criteria": [{"id": "response", "score": score, "comment": f"Scored {score}"}]}
 
         stage.calls = 0
@@ -396,8 +420,66 @@ class ConstructionTests(unittest.TestCase):
         self.assertEqual(len(invoke_mock.review_agent.final_prompts), 1)
         self.assertIn("轻微符号提示", invoke_mock.review_agent.final_prompts[0])
 
-    def test_numeric_missing_public_inputs_are_audited_before_rendering(self):
-        for cls in (ComputationalPhysicsConstructor, ExperimentalPhysicsConstructor):
+    def test_incomplete_quantitative_answer_forces_revision(self):
+        with self.scripted(TheoreticalPhysicsConstructor, incomplete_solution=True):
+            task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+        checks = json.loads((task / "construct/checks.json").read_text())["solution"]
+        self.assertEqual(checks["decision"], "REVISE")
+        self.assertFalse(checks["remaining_findings"])
+
+    def test_shortcut_must_be_compared_and_score_below_full_answer(self):
+        from physicsbench.constructor._review import _shortcut_pairs
+
+        cases = [{"id": "right", "kind": "correct"}, {"id": "partial", "kind": "partial"}]
+        with self.assertRaisesRegex(ValueError, "fully justified"):
+            _shortcut_pairs(dict(cases=cases, shortcut_id="partial", comparisons=[]))
+        with self.scripted(TheoreticalPhysicsConstructor, shortcut_score=100), self.assertRaisesRegex(
+            TaskRejection, "未超过"
+        ):
+            TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+
+    def test_shortcut_above_predeclared_ceiling_blocks_even_if_ranked_second(self):
+        with self.scripted(TheoreticalPhysicsConstructor, shortcut_score=99), self.assertRaisesRegex(
+            TaskRejection, "超过预设上限"
+        ):
+            TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+
+    def test_discovery_review_requires_complete_judgment_coverage(self):
+        from physicsbench.constructor._review import _discovery_check
+
+        row = {"id": "closure", "public_effect": "Not hinted", "disclosure": "open"}
+        result = dict(independent_step="Construct a proof", preserves_target=True,
+                      preserves_discovery=True, rationale="Nontrivial proof remains.")
+        for rows in ([], [row, row], [dict(row, id="other")]):
+            with self.assertRaisesRegex(ValueError, "exactly once"):
+                _discovery_check(dict(result, judgments=rows), self.theory_graph(), self.output)
+        self.assertEqual(_discovery_check(dict(result, judgments=[]), {"nodes": []}, self.output), [])
+        for classification in ("open", "necessary", "avoidable_hint"):
+            review = dict(result, judgments=[dict(row, disclosure=classification)])
+            findings = _discovery_check(review, self.theory_graph(), self.output)
+            self.assertEqual(bool(findings), classification == "avoidable_hint")
+
+    def test_revise_leaked_route_or_weakened_target_despite_accept(self):
+        for flag in ("preserves_discovery", "preserves_target"):
+            with self.subTest(flag=flag), self.scripted(
+                TheoreticalPhysicsConstructor, discovery_failures=[("attempt_1", flag)]
+            ):
+                task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+                checks = json.loads((task / "construct/checks.json").read_text())["problem"]
+                self.assertEqual(checks["decision"], "REVISE")
+                self.assertFalse(checks["remaining_findings"])
+                shutil.rmtree(task)
+
+    def test_unresolved_discovery_blocker_requires_specific_refutation(self):
+        with self.scripted(TheoreticalPhysicsConstructor, audit_decisions=["OVERRULE"],
+                           discovery_failures=[("attempt_1", "preserves_target"),
+                                               ("attempt_2", "preserves_discovery")]):
+            with self.assertRaisesRegex(TaskRejection, "Unresolved blocking"):
+                TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+            self.assertFalse(list(self.output.iterdir()))
+
+    def test_missing_public_inputs_are_audited_before_rendering(self):
+        for cls in (TheoreticalPhysicsConstructor, ComputationalPhysicsConstructor, ExperimentalPhysicsConstructor):
             with self.subTest(cls=cls), self.scripted(cls, public_unsuitable_once=True, check_tool=True) as calls:
                 with self.assertRaisesRegex(TaskRejection, "Missing amplitude data"):
                     cls(output=self.output).construct(self.record)

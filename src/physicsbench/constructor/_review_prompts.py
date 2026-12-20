@@ -134,7 +134,8 @@ not quoted in source.md. Cover these four questions in your Markdown review:
 
 IMPORTANT: NEVER label "not mentioned in source.md / unable to confirm from the extract alone" as a "blocking"
 finding. If a detail in problem.md is absent from source.md, check sources/ directly first; if it matches
-sources/, do not report a finding at all. Even if traceability remains partial, it is at most "minor", never
+sources/, do not flag lack of provenance. Still assess disclosure and target fidelity separately.
+Even if traceability remains partial, it is at most "minor", never
 "blocking". Only report a "blocking" finding when evidence establishes an actual contradiction, essential
 missing input, major scope distortion, or serious disclosure of the paper's core discovery/method.
 
@@ -352,4 +353,91 @@ and grading/).
 - Return UPHOLD if the TaskPath evidence confirms the rejection is accurate and the paper or task
   genuinely cannot form a valid, faithful offline rediscovery benchmark task. Explain the confirming
   evidence in Chinese.
+"""
+
+DISCLOSURES = ("open", "necessary", "avoidable_hint")
+
+THEORY_REVIEW_SCHEMA = object_schema(
+    **REVIEW_SCHEMA["properties"],
+    judgments=array(object_schema(id=TEXT, public_effect=TEXT,
+                                  disclosure={"type": "string", "enum": list(DISCLOSURES)})),
+    independent_step=TEXT,
+    preserves_target={"type": "boolean"},
+    preserves_discovery={"type": "boolean"},
+    rationale=TEXT,
+)
+
+THEORY_REVIEW = """
+Compare the article title and DOI on the first page (not citations) to sources/metadata.json.
+Report a confirmed different article as blocking, not a missing DOI or a harmless title variant.
+Additionally audit independent discovery against construct/research.json and the actual public files in
+problem/, not just the extracts. For this audit you may also cite problem/instruction.md,
+problem/requirements.json and construct/research.json by line. Treat the DAG as fallible.
+In judgments, cover EACH research_judgment ID exactly once (empty list if none). In public_effect
+locate the closest public wording and explain whether it fixes, hints at or leaves open that choice.
+Classify disclosure for each judgment. Use open when no useful route is disclosed. Use necessary
+only when removing or neutralizing the detail would change the physical system, make the target
+ambiguous or remove indispensable input. Describe that concrete failure in public_effect. Use
+avoidable_hint when an equivalent neutral request still defines the full problem but no longer
+gives away a substantive research decision. Suggest that neutral wording in public_effect.
+A request for exhaustive coverage need not list the branches discovered in the paper.
+Prior publication alone does not make a hint necessary.
+One avoidable_hint requires revision even if other independent steps remain difficult.
+Inspect the question, labels, scope, formats, assets and the cumulative effect of ordered subquestions.
+Distinguish essential pre-study definitions and independently calibrated inputs from the authors'
+chosen ansatz, constructed benchmark, key transform, intermediate lemma, asymptotic route or answer.
+A detail appearing in the paper does not establish that it was known before the work.
+In independent_step name the central inference or proof strategy a solver must still invent and justify
+from the givens. A proof may qualify without a judgment node. Set preserves_discovery=false if the
+central innovation is supplied or only standard manipulations, running a recipe or parameter substitution
+remain. Long calculations alone do not qualify. Do not veto a specified physical system if the central
+discovery within it remains open. Set preserves_target=false if a main result can be skipped, replaced
+by a conditional formula or qualitative discussion, or obtained only by guessing private inputs.
+In rationale give concrete evidence with source and public locations, and, if failing, explain how to
+repair without dropping necessary data or narrowing the target, or why that is impossible.
+"""
+
+THEORY_SOLUTION_SCHEMA = object_schema(
+    **REVIEW_SCHEMA["properties"],
+    deliverables=array(object_schema(id=TEXT, complete={"type": "boolean"}, support=TEXT)),
+)
+
+THEORY_SOLUTION = """
+Report each problem/requirements.json ID exactly once in deliverables. In support locate the actual
+result and its derivation in answer.md, or explain exactly what is missing. Set complete=false when
+any required result, regime, quantitative comparison or justification is absent or relies on private
+information. A heading, a recipe for a calculation, selected extrema in place of a requested curve or
+table, or transcribed paper values without a derivation cannot satisfy such a requirement. Allow
+equivalent evidence and harmless rounding differences. This check applies even if the reference
+agrees with the article on the reported subset.
+Inspect the actual problem/ and solution/answer.md as well. Trace each decisive inference back to public
+inputs or justified general physics and independently check the critical calculation. Test an alternative
+branch or limiting case when applicable. Even agreement with the paper cannot excuse private calibration,
+unjustified selection among incompatible results or circular reasoning. Report such defects as blocking.
+You may cite problem/instruction.md, problem/requirements.json and solution/answer.md directly.
+"""
+
+FINAL_AUDIT_SCHEMA = object_schema(
+    **REJECTION_AUDIT_SCHEMA["properties"],
+    already_valid={"type": "boolean"},
+    refutations=array(object_schema(issue=INTEGER, evidence=TEXT)),
+)
+
+FINAL_AUDIT = """
+This is the last review. No further edits will occur. Override the general repair rule above.
+OVERRULE only if the current files already meet all requirements. Explain why the rejection itself
+is false with file evidence in reason. For each remaining blocking issue, give its one-based index
+and specific file locations and reasoning refuting it in refutations. Otherwise return UPHOLD.
+Set already_valid to whether the current task passes without edits. Remaining blocking issues:
+"""
+
+THEORY_EXPECTATIONS_SCHEMA = object_schema(**EXPECTATIONS_SCHEMA["properties"], shortcut_id=TEXT)
+
+THEORY_CASES = """
+Set shortcut_id to the ID of the shortcut submission. Include a strict comparison with a correct
+submission as higher and this shortcut as lower. Justify the shortcut's maximum score in advance by
+identifying which conclusions are independently supported and which rely on the missing inference.
+Include a plausible shortcut among the negative or partial submissions. State a correct-looking outcome
+while omitting the decisive inference, or read a trend from a calibration table instead of deriving the
+prediction. Explicitly compare it with a fully justified answer. Preserve credit for genuine partial work.
 """

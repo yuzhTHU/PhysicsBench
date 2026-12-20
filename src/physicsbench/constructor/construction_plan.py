@@ -57,7 +57,7 @@ def _unsuitable(draft: dict) -> dict:
 
 def read_public(work: Path, graph, sources: Path, measured: bool, *, numeric: bool = False) -> dict:
     draft = read_json(work / PUBLIC)
-    if (numeric or measured) and isinstance(draft, dict) and "unsuitable" in draft:
+    if isinstance(draft, dict) and "unsuitable" in draft:
         return _unsuitable(draft)
     fields = ("question", "inputs", "objectives", "assets")
     if measured:
