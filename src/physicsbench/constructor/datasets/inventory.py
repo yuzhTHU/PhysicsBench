@@ -8,7 +8,8 @@ from pathlib import Path
 from ...core.public_materials import PUBLIC_ASSET_TYPES
 from ...store import read_json, sha, write_json
 from . import resolver
-from .discovery import discover
+from .discovery import discover, pdf_xml
+from .reading import classify, INPUTS
 
 ERRORS = (HTTPException, OSError, ValueError, subprocess.SubprocessError)
 
@@ -24,12 +25,16 @@ def verify(path, spec):
                 raise ValueError("Repository checksum mismatch")
 
 
-def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False):
+def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False, api=None):
     from ..sources import AttachmentTooLarge, _github_code_url, transfer
 
     manifest = sources / "datasets.json"
     if retry:
         state = read_json(manifest)
+    elif api is not None:
+        rows, analysis = classify(pdf_xml(sources / "reference.pdf"), supplied, publisher, api)
+        state = {"paper_sha256": sha(sources / "reference.pdf"), "discovery_error": None,
+                 "datasets": rows, "analysis": analysis}
     else:
         rows, warning = discover(sources / "reference.pdf", supplied, publisher)
         state = {"paper_sha256": sha(sources / "reference.pdf"), "discovery_error": warning,
@@ -45,7 +50,7 @@ def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False):
                 existing.extend(e for e in row["evidence"] if e not in existing)
             else:
                 state["datasets"].append(row)
-    folder = sources / "data"
+    state["private_budget_bytes"] = remaining
     # Reserve existing files before retrying an earlier failed entry.
     if retry:
         for row in state["datasets"]:
@@ -55,6 +60,9 @@ def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False):
     attachments = []
     for index, row in enumerate(state["datasets"], 1):
         url = row["url"]
+        # Keep derived results and ambiguous archives out of the public asset selector.
+        private = "role" in row and row["role"] not in INPUTS
+        folder = sources / ("private_data" if private else "data")
         row["id"] = f"D{index:03d}"
         row.pop("detail", None)
         files = row.setdefault("files", [])
@@ -93,7 +101,8 @@ def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False):
                 remaining += item["bytes"]
                 previous.unlink(missing_ok=True)
             item.clear()
-            item.update(group="data", url=url, dataset_id=row["id"], spec=spec)
+            item.update(group="data", url=url, dataset_id=row["id"], spec=spec,
+                        role=row.get("role", "unclassified"), private_only=private)
             try:
                 if not isinstance(spec.get("link"), str) or not spec["link"]:
                     raise ValueError("Missing repository file URL")
@@ -103,7 +112,7 @@ def acquire(sources, remaining, supplied=(), publisher=(), *, retry=False):
                 if remaining <= 0 or (str(spec.get("size")).isdecimal() and int(spec["size"]) > remaining):
                     raise AttachmentTooLarge(f"Only {remaining} bytes available")
                 folder.mkdir(exist_ok=True)
-                trusted = not retry and row["method"] == "direct" and any(
+                trusted = "role" not in row and not retry and row["method"] == "direct" and any(
                     e["origin"] in {"metadata", "publisher"} for e in row["evidence"])
                 if not transfer(spec["link"], path, pdf=False, limit=remaining, filenames=names,
                                 opener=None if trusted else resolver.public_open):

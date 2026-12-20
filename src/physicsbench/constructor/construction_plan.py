@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from shutil import copyfile, rmtree
 
-from ..core.public_materials import PUBLIC_ASSET_TYPES, check_public_materials
+from ..core.public_materials import PUBLIC_ASSET_TYPES, check_input_size, check_public_materials
 from ..store import read_json, write_file, write_json
 from .numeric_grade import criterion_matches
 from .research_graph import array, record, text
@@ -107,6 +107,7 @@ def read_public(work: Path, graph, sources: Path, measured: bool, *, numeric: bo
             raise ValueError(f"Invalid or unavailable source asset {rel} as {name}")
         names.add(name)
         assets.append(item)
+    check_input_size(sources / item["source_path"] for item in assets)
     tables = []
     for item in array(plan.get("tables", [])):
         item = record(item, "filename", "source_locator", "description", "columns", "rows")

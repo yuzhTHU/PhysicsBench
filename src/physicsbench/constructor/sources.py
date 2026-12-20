@@ -176,11 +176,14 @@ def copy_paper(research: ResearchMetadata, target: Path) -> None:
 
 
 def materialize(research: ResearchMetadata, sources: Path, *,
-                supplements: bool, data: bool, code: bool = False) -> None:
+                supplements: bool, data: bool, code: bool = False,
+                data_api=None, private_limit: int | None = None) -> None:
     write_json(sources / "metadata.json", research.to_dict())
     copy_paper(research, sources / "reference.pdf")
     attachments = []
-    remaining = DATA_LIMIT
+    remaining = DATA_LIMIT if private_limit is None else private_limit
+    if remaining <= 0:
+        raise ValueError("Private data budget must be positive")
 
     need_publisher = bool(research.doi) and (
         (supplements and not research.supplementary_urls)
@@ -198,7 +201,7 @@ def materialize(research: ResearchMetadata, sources: Path, *,
     )
     for group, urls, requested, allowed_types in groups:
         if group == "data" and requested:
-            records, remaining = acquire(sources, remaining, research.data_urls, pub_data)
+            records, remaining = acquire(sources, remaining, research.data_urls, pub_data, api=data_api)
             attachments.extend(records)
             continue
         for i, url in enumerate(urls, 1):
@@ -237,13 +240,14 @@ def materialize(research: ResearchMetadata, sources: Path, *,
         write_json(sources / "attachments.json", attachments)
 
 
-def stage_local_materials(directory: Path, sources: Path) -> None:
+def stage_local_materials(directory: Path, sources: Path, *, private_limit: int | None = None) -> None:
     """Include locally available artifacts before the constructor reads the source."""
     manifest = sources / "attachments.json"
     attachments = read_json(manifest) if manifest.is_file() else []
     included = {item["file"]: item["bytes"] for item in attachments
                 if item["group"] in {"data", "code"} and item["status"] == "included"}
-    remaining = DATA_LIMIT - sum(included.values())
+    budget = DATA_LIMIT if private_limit is None else private_limit
+    remaining = budget - sum(included.values())
     by_digest = {(size, sha(sources / path)): path for path, size in included.items()}
     for file in files_in(directory):
         suffix = file.suffix.lower()
@@ -259,7 +263,7 @@ def stage_local_materials(directory: Path, sources: Path) -> None:
         entry = {"group": group, "local_file": rel.as_posix()}
         size = file.stat().st_size
         budgeted = group in {"data", "code"}
-        identity = (size, sha(file)) if budgeted and 0 < size <= DATA_LIMIT else None
+        identity = (size, sha(file)) if budgeted and 0 < size <= budget else None
         if identity in by_digest:
             entry.update(status="duplicate", file=by_digest[identity], bytes=size)
         elif size == 0 or (budgeted and size > remaining):
@@ -279,16 +283,19 @@ def stage_local_materials(directory: Path, sources: Path) -> None:
         write_json(manifest, attachments)
 
 
-def prepare_datasets(directory: Path, research: ResearchMetadata | None = None) -> dict:
+def prepare_datasets(directory: Path, research: ResearchMetadata | None = None, *,
+                     data_api=None, private_limit: int | None = None) -> dict:
     """Prepare a separate acquisition directory or retry its failed transfers."""
     manifest = directory / "datasets.json"
     if research is not None:
         directory.mkdir(parents=True, exist_ok=False)
-        materialize(research, directory, supplements=False, data=True)
+        materialize(research, directory, supplements=False, data=True, data_api=data_api, private_limit=private_limit)
     else:
         if not (directory / ".dataset-workspace").is_file():
             raise ValueError("Retry requires a directory created by the datasets command")
-        records, _ = acquire(directory, DATA_LIMIT, retry=True)
+        if private_limit is None:
+            private_limit = read_json(manifest).get("private_budget_bytes", DATA_LIMIT)
+        records, _ = acquire(directory, private_limit, retry=True)
         existing = directory / "attachments.json"
         others = [r for r in read_json(existing) if r["group"] != "data"] if existing.exists() else []
         write_json(existing, records + others)

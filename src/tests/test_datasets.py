@@ -116,3 +116,70 @@ class DatasetTests(unittest.TestCase):
         for url in ("file:///etc/hosts", "http://127.0.0.1/data.csv", "http://[::1]/"):
             with self.assertRaises(ValueError):
                 resolver.check_public(url)
+
+    def test_model_keeps_dataset_reference_private_and_rejects_invented_addresses(self):
+        from physicsbench.constructor.datasets.reading import classify
+        from unittest.mock import Mock
+        xml = f"""<pdf2xml><page number="4"><fontspec family="TimesSC&OSF"/>
+        <text>Data availability. See [55].</text><text>References</text>
+        <text>[55] Simulations [Dataset], Zenodo, {DOI}.</text>
+        <text>https://orcid.org/123 10.1103/article</text></page></pdf2xml>""".encode()
+        api = Mock()
+        api.chat_json.return_value = ({"question": "Determine the dynamics", "items": [
+            {"id": 1, "role": "code"}, {"id": 99, "role": "prior", "url": "https://fake.org"}]}, {})
+        rows, audit = classify(xml, (), (), api)
+        self.assertEqual([(x["url"], x["role"]) for x in rows], [(DOI, "uncertain")])
+        self.assertEqual(len(audit["invalid_items"]), 1)
+        self.assertEqual(audit["candidate_count"], 1)
+        self.assertTrue(audit["decisions"][0]["dataset_reference"])
+        self.assertIn("See [55]", api.chat_json.call_args.args[1]["pages"]["4"])
+
+    def test_roles_budget_and_public_boundary(self):
+        from unittest.mock import Mock
+        from physicsbench.core import public_materials
+        from physicsbench.constructor import sources
+        api = Mock()
+        xml = b"""<pdf2xml><page number="1">
+        <text>Raw observations https://example.org/raw.csv</text>
+        <text>Fitted predictions https://example.org/result.csv</text>
+        <text>Code https://github.com/x/y</text></page></pdf2xml>"""
+        api.chat_json.return_value = ({"question": "Measure flux", "items": [
+            {"id": 1, "role": "observation", "page": 1, "quote": "Raw observations"},
+            {"id": 2, "role": "result", "page": 1, "quote": "Fitted predictions"},
+            {"id": 3, "role": "code"}]}, {"provider": "test"})
+        with (patch.object(discovery.subprocess, "run") as pdf,
+              patch.object(resolver, "public_open", side_effect=[Response(b"data", "text/csv"),
+                                                                Response(b"fit", "text/csv")]) as fetch,
+              patch.object(sources, "DATA_LIMIT", 2)):
+            pdf.return_value.stdout = xml
+            materialize(self.record, self.out, supplements=False, data=True, data_api=api, private_limit=7)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual((self.out / "data/01.csv").read_bytes(), b"data")
+        self.assertEqual((self.out / "private_data/02.csv").read_bytes(), b"fit")
+        self.assertFalse((self.out / "data/02.csv").exists())
+        self.assertEqual(public_materials.INPUT_LIMIT, 100000000)
+        with patch.object(public_materials, "INPUT_LIMIT", 3), self.assertRaises(ValueError):
+            public_materials.check_input_size([self.out / "data/01.csv"])
+
+    def test_no_model_when_disabled_and_unverified_input_is_private(self):
+        from unittest.mock import Mock
+        from physicsbench.constructor.datasets.reading import classify
+        api = Mock()
+        materialize(self.record, self.out, supplements=False, data=False, data_api=api)
+        api.chat_json.assert_not_called()
+        api.chat_json.return_value = ({"question": "test", "items": [
+            {"id": 1, "role": "prior", "page": 2, "quote": "invented quote"}]}, {})
+        rows, _ = classify(XML, (), (), api)
+        self.assertEqual(rows[0]["role"], "uncertain")
+
+    def test_model_cli_retries_without_reclassifying(self):
+        with (patch("physicsbench.cli.datasets.GatewayAPI") as gateway,
+              patch.object(discovery.subprocess, "run") as pdf,
+              redirect_stdout(io.StringIO())):
+            pdf.return_value.stdout = XML
+            gateway.return_value.chat_json.return_value = ({"question": "test", "items": []}, {})
+            main(["datasets", "-i", str(self.metadata), "-o", str(self.out),
+                  "--dataset-discovery", "model", "--private-data-mb", "2000"])
+            main(["datasets", "--retry", "-o", str(self.out)])
+            gateway.return_value.chat_json.assert_called_once()
+        self.assertEqual(read_json(self.out / "datasets.json")["private_budget_bytes"], 2_000_000_000)

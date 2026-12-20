@@ -8,6 +8,11 @@ Do not fabricate inputs, measurements, precision targets or scientific results. 
 
 RESEARCH = """
 Read sources/reference.pdf and relevant supplements; -pages.txt copies retain PDF page numbers.
+Consult sources/datasets.json when present. Its classifications are fallible retrieval notes.
+Compare the original availability statement and cited records with the contents of downloaded files.
+For each essential observable distinguish raw measurements and independent calibrations from fitted
+parameters, simulated outcomes and decisions made during the study. A file can contain both.
+Never use a published output in place of missing initial data. Preserve the full quantitative target.
 Find the complete original contribution by comparing the abstract, results and conclusions. The main question
 should describe the system and ask open questions about its behavior. Do not name the paper's guessed mechanism,
 hypotheses, transforms, approximation order, expected direction, or number/type of new constraints in that question.
@@ -66,6 +71,10 @@ technique. Intermediate quantities that merely repeat provided inputs are checks
 Use sources/data-inventory.json for exact selectable data paths and sources/attachments.json, if present, for
 origin and download status. Check sources/datasets.json when present for PDF evidence, repository
 membership and missing files. An incomplete download does not establish that observations are absent.
+Only sources/data/ contains selectable candidates. Never expose sources/private_data/, code, manifests,
+or result curves, including by transcribing results into tables. Verify units, provenance and columns
+against the original observation or prior nodes. If necessary inputs cannot be supplied without revealing
+the target, report the specific gap and keep the original objective intact.
 Select only listed existing files. The filename is the public alias, not a new file
 to create in sources/. Read each selected attachment to verify what was available before the study and whether
 the file contains computed columns or solved outputs. A mixed workbook may also reveal the result; withhold it

@@ -65,7 +65,18 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 
 默认启用的 `construct --include-data` 合并元数据链接、Nature 官方附件和论文全文中的候选地址。使用 Poppler 的 `pdftohtml` 读取正文和链接标注，按英文数据可用性章节和上下文筛选，保留页码、引文、链接标签和可识别的 accession ID。扫描件、断行地址、仅有数据库编号的描述和非英文表述可能漏检，可在 `data_urls` 中补充。使用 `--no-include-data` 可关闭数据发现和下载。
 
-DOI 和 Zenodo、Figshare、Dryad、Dataverse 等仓库入口交给 Datahugger 0.13 列出文件。直链和仓库文件均按支持的格式流式下载，数据和代码共享每篇 100 MB 预算。程序核对可用的大小和受支持的校验和，记录 SHA-256。登录、申请、失效链接和不受支持的仓库可能导致失败。P0 不调用模型恢复下载。
+DOI 和 Zenodo、Figshare、Dryad、Dataverse 等仓库入口交给 Datahugger 0.13 列出文件。直链和仓库文件均按支持的格式流式下载，数据和代码共享每篇私有下载预算，默认 100 MB。程序核对可用的大小和受支持的校验和，记录 SHA-256。登录、申请、失效链接和不受支持的仓库可能导致失败。P0 不调用模型恢复下载。
+
+`--dataset-discovery rules` 是默认模式。显式选择 `--dataset-discovery model` 会把带页码的论文全文和候选地址发送给当前配置的推理网关，每篇请求一次分类。网关失败时命令报错。程序只解析论文或元数据中实际出现的链接，排除常见期刊文章 DOI 和作者标识，回查参考文献中的数据条目。分类结果、模型用量、页码和引文核对结果写入私有 `datasets.json`。模型选出的无效编号不会触发请求。仅有数据库编号且未提供地址的材料仍需补充来源。
+
+模型模式以主问题为依据区分起始观测、独立标定、已有输入、处理后数据、研究结果、混合材料和代码。通过原文核对的起始材料进入 `sources/data/` 候选区，构造时仍需核查图中对应先验或观测和实际文件内容。其余下载的数据保存在 `sources/private_data/` 供核对，不能直接选择为题面附件。代码和论文链接保留在审核记录中，不计为数据。不要把结果表、作者选定的模型或完整拟合程序作为题面输入。缺少必要测量时应据实报告，保持原研究目标。
+
+`--private-data-mb` 调整私有数据和代码的总量（十进制 MB），不会修改公开输入上限。重试沿用保存的预算和分类，允许传入新预算。改变分类方式须另建目录。预检与构造均可启用以下参数。
+
+```sh
+physics-bench datasets -i research.json -o data/my-batch/model-01 --dataset-discovery model --private-data-mb 2000
+physics-bench construct experimental_physics -i research.json --dataset-discovery model --private-data-mb 2000
+```
 
 单篇预检与重试示例（首次运行需要新的输出目录）：
 

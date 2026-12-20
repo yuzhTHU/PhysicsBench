@@ -29,8 +29,13 @@ def normalize(value):
         return None
 
 
+def parse_xml(xml):
+    # Poppler can emit unescaped ampersands in font names and link attributes.
+    return ET.fromstring(re.sub(rb"&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)", b"&amp;", xml))
+
+
 def extract(xml):
-    for page in ET.fromstring(xml).iter("page"):
+    for page in parse_xml(xml).iter("page"):
         in_section = False
         start = 0
         lines = list(page.iter("text"))
@@ -65,6 +70,11 @@ def extract(xml):
                                 "accession_ids": ACCESSION.findall(context)}
 
 
+def pdf_xml(pdf):
+    return subprocess.run(["pdftohtml", "-xml", "-i", "-stdout", "-hidden", str(pdf)],
+                          capture_output=True, timeout=45, check=True).stdout
+
+
 def discover(pdf, supplied, publisher):
     records = {}
 
@@ -79,9 +89,7 @@ def discover(pdf, supplied, publisher):
             add(url, {"origin": label, "original": url})
     warning = None
     try:
-        result = subprocess.run(["pdftohtml", "-xml", "-i", "-stdout", "-hidden", str(pdf)],
-                                capture_output=True, timeout=45, check=True)
-        for url, evidence in extract(result.stdout):
+        for url, evidence in extract(pdf_xml(pdf)):
             add(url, {"origin": "pdf", **evidence})
     except (OSError, subprocess.SubprocessError, ET.ParseError, ValueError) as error:
         warning = str(error)
