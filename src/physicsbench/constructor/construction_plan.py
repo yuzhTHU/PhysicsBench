@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 from shutil import copyfile, rmtree
 
-from ..core.public_materials import PUBLIC_ASSET_TYPES, check_public_materials
-from ..store import read_json, write_file, write_json
+from ..core.public_materials import PUBLIC_ASSET_TYPES, check_input_size, check_public_materials
+from ..store import read_json, sha, write_file, write_json
 from .numeric_grade import criterion_matches
 from .research_graph import array, record, text
 
@@ -105,8 +105,15 @@ def read_public(work: Path, graph, sources: Path, measured: bool, *, numeric: bo
                 or not _FILENAME.fullmatch(name) or Path(name).suffix.lower() not in PUBLIC_ASSET_TYPES
                 or name in names):
             raise ValueError(f"Invalid or unavailable source asset {rel} as {name}")
+        if rel.is_relative_to("data/columns"):
+            report = read_json(sources / "columns.json")
+            if report["paper_sha256"] != sha(sources / "reference.pdf") or not any(
+                    row.get("status") == "candidate" and row.get("file") == rel.as_posix()
+                    and row.get("file_sha256") == sha(candidate) for row in report["files"]):
+                raise ValueError("Unverified projected table")
         names.add(name)
         assets.append(item)
+    check_input_size(sources / item["source_path"] for item in assets)
     tables = []
     for item in array(plan.get("tables", [])):
         item = record(item, "filename", "source_locator", "description", "columns", "rows")

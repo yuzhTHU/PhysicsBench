@@ -61,7 +61,50 @@ physics-bench construct experimental_physics -i measurements.json --supplements 
 
 如果构造过程或终审判定论文或候选题应放弃且经审核 Agent 确认，Python 接口抛出 `UnsuitableResearch`（别名 `TaskRejection`），CLI 将 `{"ok": false, "msg": "具体理由"}` 作为一行 JSON 写到 stderr 后继续处理下一条输入；若审核 Agent 认为该 rejection 理由不足则予以驳回并继续构造。下载正文失败、模型调用失败或缺少必需题包文件会报告到标准错误并以非零状态退出。
 
+### 单独获取论文数据
+
+默认启用的 `construct --include-data` 合并元数据链接、Nature 官方附件和论文全文中的候选地址。使用 Poppler 的 `pdftohtml` 读取正文和链接标注，按英文数据可用性章节和上下文筛选，保留页码、引文、链接标签和可识别的 accession ID。扫描件、断行地址、仅有数据库编号的描述和非英文表述可能漏检，可在 `data_urls` 中补充。使用 `--no-include-data` 可关闭数据发现和下载。
+
+DOI 和 Zenodo、Figshare、Dryad、Dataverse 等仓库入口交给 Datahugger 0.13 列出文件。直链和仓库文件均按支持的格式流式下载，数据和代码共享每篇私有下载预算，默认 100 MB。程序核对可用的大小和受支持的校验和，记录 SHA-256。登录、申请、失效链接和不受支持的仓库可能导致失败。P0 不调用模型恢复下载。
+
+`--dataset-discovery rules` 是默认模式。显式选择 `--dataset-discovery model` 会把带页码的论文全文和候选地址发送给当前配置的推理网关，每篇请求一次分类。网关失败时命令报错。程序只解析论文或元数据中实际出现的链接，排除常见期刊文章 DOI 和作者标识，回查参考文献中的数据条目。分类结果、模型用量、页码和引文核对结果写入私有 `datasets.json`。模型选出的无效编号不会触发请求。仅有数据库编号且未提供地址的材料仍需补充来源。
+
+模型模式以主问题为依据区分起始观测、独立标定、已有输入、处理后数据、研究结果、混合材料和代码。通过原文核对的起始材料进入 `sources/data/` 候选区，构造时仍需核查图中对应先验或观测和实际文件内容。其余下载的数据保存在 `sources/private_data/` 供核对，不能直接选择为题面附件。代码和论文链接保留在审核记录中，不计为数据。不要把结果表、作者选定的模型或完整拟合程序作为题面输入。缺少必要测量时应据实报告，保持原研究目标。
+
+`--private-data-mb` 调整私有数据和代码的总量（十进制 MB），不会修改公开输入上限。重试沿用保存的预算和分类，允许传入新预算。改变分类方式须另建目录。预检与构造均可启用以下参数。
+
+```sh
+physics-bench datasets -i research.json -o data/my-batch/model-01 --dataset-discovery model --private-data-mb 2000
+physics-bench construct experimental_physics -i research.json --dataset-discovery model --private-data-mb 2000
+```
+
+单篇预检与重试示例（首次运行需要新的输出目录）：
+
+```sh
+physics-bench datasets -i research.json -o data/my-batch/paper-01
+physics-bench datasets --retry -o data/my-batch/paper-01
+physics-bench construct experimental_physics -i research.json --local-materials data/my-batch/paper-01/data
+```
+
+预检命令将 JSON 摘要写到 stdout。提取出错、文件缺失或超预算时返回非零退出码，可检查输出目录中的 `datasets.json` 和 `attachments.json`。重试会核对论文和成功文件的摘要，保留完整文件，重试解析失败的仓库和未成功的文件。已列出的仓库沿用原清单，更新版本或临时链接时请用新目录重新获取。仅预检目录支持重试。构造时可加 `--no-include-data` 只引入已下载的本地数据，此时应另行保留预检清单。
+
+构造流程将上述清单和文件保存在私有 `sources/`。附件失败由构造器结合研究目标判断是否影响可解性。下载完整不保证数据适合作为题面输入，仍需检查来源、必要性和结论泄露风险。
+
 公开材料合计上限为 100 MB，预期作答时间上限为一天。[设计稿第 2–3 页](../notes/20261210物理发现基准集讨论.pdf)
+
+### 使用本地下载经验恢复数据
+
+`datasets` 和 `construct` 均接受可重复的 `--recovery-skills DIR`。首次获取时该选项同时启用模型阅读全文。每个目录下按 `*/SKILL.md` 读取本地经验，按论文、失效地址及缺失材料匹配，最多提供四份流程节选。程序不执行其中的脚本，也不会修改经验库。
+
+```sh
+physics-bench datasets -i research.json -o data/my-batch/recovery-01 \
+  --private-data-mb 2000 --recovery-skills "$FALLBACK_SKILLS" --recovery-skills "$SOURCE_SKILLS"
+physics-bench datasets --retry -o data/my-batch/recovery-01 --recovery-skills "$FALLBACK_SKILLS"
+```
+
+通过已配置的网关最多做三轮决策，每轮最多四个动作。模型按资源编号查看论文出版页、仓库或其链接，下载需有原文引句。所有新文件均计入私有预算，保留在 `private_data/`，不进入公开候选。下载后另一次审核结合论文和文件预览区分研究数据、模型选择、代码及不确定材料。研究结果仅可作私下核查。完整的混合表格可能包含目标列，不能直接交给求解者。
+
+`recovery.json` 记录技能摘要、来源链、失败原因、文件校验和及审核结果；`attachments.json` 汇总文件。重试保留成功文件，并按其大小预扣预算。原地址的失败记录保持原样，恢复了其他文件也不能证明原始数据完整。该流程不会申请受限数据、执行任意命令或自动补全缺测值。需要额外模型调用，默认关闭。
 
 ### 理论物理题的 Harbor 目录
 
@@ -218,3 +261,17 @@ physics-bench analysis irt-fixed -i output/grades.jsonl --eci-file data/eci_scor
 ```
 
 检查模式要求至少三个不同能力锚点。理论题评分报告的 `metadata.run_status` 必须为 `finished` 且 `metadata.submission_ready` 必须为真。缺交、超时、旧报告无状态或缺测时不计算验收均值。合法零分保留。所有题等权平均 EDI 严格大于 160，且至少一道 EDI 严格大于 175 才通过。未通过时写出报告并返回非零退出码。不可凭少量锚点的点估计保证未来批次难度，仍应检查逐题分数、区分度和独立复测。普通 `irt-fixed` 不受影响。
+
+### 按独立再发现所需的材料预筛和拆表
+
+以下步骤均为可选，会调用当前配置的网关。筛选发送带页码的论文全文，拆表还发送列名和表格样本。仅在材料允许发送时使用。
+
+```sh
+physics-bench collect screen -i research.jsonl -o data/my-batch/screen > screened.jsonl
+physics-bench datasets --separate-from data/my-batch/recovery-01 -o data/my-batch/columns-01
+physics-bench construct experimental_physics --dataset-discovery model --separate-columns -i research.json
+```
+
+预筛仅查看论文和元数据。计算研究重点检查物理设定、独立计算成本和必要外部输入，实验研究检查观测、标定和覆盖范围。默认按输入顺序输出全部元数据，私有判断另存。可重复指定 `--priority` 过滤。建议优先构造的 `first` 要有至少两段可核对的引文，且另一次不看初判的模型复核也认可普通 CPU 一天内的可行性。这个预算只用于排序。`fetch` 表示有待核实的补数线索，`blocked` 表示有具体缺口，证据不足、题型冲突或复核不通过均归 `review`。引文核对只能证明文字出现过。预筛不替代验证器。
+
+单独拆表读取已有目录中的 `reference.pdf` 和 `private_data/`，结果写入新的空目录。构造时加 `--separate-columns` 会在获取数据后执行相同步骤。支持单文件不超过 10 MB、有表头的 CSV、TSV、空白分隔表和常见 AAS 定宽表。两轮判断都认可的先验、观测或标定列须全列为数值，原样保留全部行。若行选择或排序存疑，投影仅存入 `private_projections/`。其余候选写入 `data/columns/`，私有 `columns.json` 记录原文件、摘要、列映射和两轮判断。构造时仍须检查量纲、误差、覆盖范围与泄题风险。程序只允许通过公开计划且摘要匹配的投影进入题包。
