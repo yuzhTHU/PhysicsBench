@@ -1,0 +1,65 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from physicsbench.constructor import TheoreticalPhysicsConstructor
+from physicsbench.constructor.theory_revision import Revision, calibrated, check_review
+
+
+class AnalyticTests(unittest.TestCase):
+    def test_explicit_mode(self):
+        parser = TheoreticalPhysicsConstructor.get_parser()
+        self.assertFalse(parser.parse_args([]).analytic_revisions)
+        self.assertTrue(parser.parse_args(["--analytic-revisions"]).analytic_revisions)
+        c = TheoreticalPhysicsConstructor(analytic_revisions=True)
+        self.assertFalse(c.include_data or c.include_code or c.supplements)
+        with self.assertRaises(ValueError):
+            TheoreticalPhysicsConstructor(analytic_revisions=True, local_materials=Path("."))
+
+    def test_replay_thresholds(self):
+        self.assertTrue(calibrated(dict(reference=80, alternative=80, shortcut=40)))
+        for key, value in (("alternative", 79), ("reference", 79), ("shortcut", 41)):
+            scores = dict(reference=100, alternative=100, shortcut=0)
+            scores[key] = value
+            self.assertFalse(calibrated(scores))
+        with self.assertRaises(ValueError):
+            check_review({"stage": "pass"})
+
+    @patch("physicsbench.constructor.theory_revision.GatewayAPI")
+    def test_cache_rechecks_and_rejects_input_changes(self, api):
+        with tempfile.TemporaryDirectory() as name:
+            r = Revision(Mock(), Path(name))
+            r.api.chat_json.side_effect = [({}, {}), ({"x": 1}, {})]
+            self.assertEqual(r.ask("test", "p", {}, lambda v: v["x"]), 1)
+            self.assertEqual(r.ask("test", "p", {}, lambda v: v["x"] + 1), 2)
+            self.assertEqual(r.api.chat_json.call_count, 2)
+            with self.assertRaisesRegex(ValueError, "inputs changed"):
+                r.ask("test", "p", {"different": 1})
+
+    @patch("physicsbench.constructor.theory_revision.GatewayAPI")
+    def test_failed_calibration_keeps_same_submission_and_reuses_answer(self, api):
+        with tempfile.TemporaryDirectory() as name:
+            from physicsbench.core.task_path import TaskPath
+            task = TaskPath(name)
+            folder = task / "task/environment/public"
+            folder.mkdir(parents=True)
+            (task / "task/instruction.md").write_text("question")
+            (folder / "requirements.json").write_text("[]")
+            r = Revision(Mock(), Path(name))
+            r.paper = {}
+            r.problem = Mock(return_value={})
+            r.derive = Mock(return_value=[])
+            r.answer = Mock(return_value="answer")
+            r.grading = Mock(return_value={})
+            r.ask = Mock(side_effect=[{}, {"stage": "accept"}, {"stage": "accept"}])
+            examples = {"alternative": "reasoned", "shortcut": "guess"}
+            r.replay = Mock(side_effect=[
+                dict(submissions=examples, totals=dict(reference=100, alternative=100, shortcut=score))
+                for score in (72, 30)])
+            with patch.object(TaskPath, "validate"):
+                r.complete(task, Mock())
+            self.assertEqual(r.replay.call_args.args[-1], examples)
+            self.assertEqual(r.grading.call_count, 2)
+            r.answer.assert_called_once()
+            r.problem.assert_called_once()

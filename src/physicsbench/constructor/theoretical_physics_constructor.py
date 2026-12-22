@@ -9,6 +9,63 @@ class TheoreticalPhysicsConstructor(StagedConstructor):
     discipline = "theoretical_physics"
     graph_type = TheoreticalResearchGraph
     judgment_kind = "research_judgment"
+
+    def __init__(self, *, private_criteria: bool = False,
+                 analytic_revisions: bool = False, **options):
+        self.analytic_revisions = analytic_revisions
+        if analytic_revisions:
+            if options.get("local_materials") or options.get("separate_columns"):
+                raise ValueError("Analytic revisions use the paper alone without attachment or prerequisite stages")
+            options.update(include_data=False, include_code=False, supplements=False)
+        super().__init__(**options)
+        self.private_criteria = private_criteria
+        if private_criteria:
+            self.rubric_guide += self.private_criteria_guide
+
+    @classmethod
+    def get_parser(cls):
+        parser = super().get_parser()
+        parser.add_argument("--private-criteria", action="store_true",
+                            help="Split the integrated report into private, independently scored criteria")
+        parser.add_argument("--analytic-revisions", action="store_true",
+                            help="Use structured, checkpointed revisions for self-contained theory PDFs only")
+        return parser
+
+    def construct(self, research):
+        if not self.analytic_revisions:
+            return super().construct(research)
+        from .theory_revision import Revision, checkpoint_dir
+
+        return Revision(self, checkpoint_dir(self, research)).build(research)
+
+    private_criteria_guide = """
+    Use separate private criteria with unique IDs. Each has the six common fields plus
+    requirement_id="response" and decision="binary" or "judgment". For binary criteria only,
+    add four strings: pass_if, fail_if, public_anchor (exact continuous quote of the public
+    observable or condition, at least four characters from problem/instruction.md), and verification
+    (an executable-by-hand comparison using public inputs or the submission's own predictions).
+    First inventory what the solver actually receives. Treat every constant only in the reference
+    as private. Never require a paper-specific closure, fitted number, lifetime, calibration or
+    parameter unless independently determined by explicit public data. For conditional predictions,
+    recompute under the solver's justified assumptions. For example, check a diffusion length
+    against the solver's own diffusivity, dimension and lifetime rather than a private length.
+    If no model-independent verification is possible, use judgment. Split unrelated checks.
+    Prefer small, independent checks of a single physical consequence, e.g. a residual on
+    substitution into a governing equation, a boundary value, units, a derivative checked by
+    a finite difference, a normalization or a symmetry. Test what follows from the answer
+    under its declared assumptions. Allow a demonstrably valid generalization that lacks
+    a special symmetry or factorization of the reference. Explicitly try a competing model
+    before writing fail_if. Do not copy the weighting or grouping of draft scoring cases.
+    A single failure must not erase unrelated achievements. Never reward trivial restatements.
+    Specify a decisive equation, limiting case, sign, conservation test or comparison, applicable
+    assumptions, equivalent forms and a concrete failing case. Justify tolerances from public
+    precision or uncertainty. Set partial_credit to all or nothing for these checks.
+    Aim for more than 50 points on such checks where scientifically justified. Never invent
+    a threshold, expose a route, score a hidden subproblem or relabel judgment to meet this aim.
+    Use judgment for modeling choices or qualitative reasoning with explicit partial credit.
+    Guard against duplicate credit: a joint limit must test new uniformity beyond the individual
+    limits. Verify the total still rewards the central discovery more than routine checks.
+    """
     research_guide = """
     A research_judgment is a model, choice of method or approximation to be justified by the solver.
     Record why the authors could make that choice and what evidence was available before making it.

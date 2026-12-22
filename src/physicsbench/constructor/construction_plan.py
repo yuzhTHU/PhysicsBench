@@ -137,6 +137,18 @@ def read_public(work: Path, graph, sources: Path, measured: bool, *, numeric: bo
     return result
 
 
+def check_theory_brief(plan: dict) -> None:
+    """Catch overt numbered subquestions before the semantic disclosure review."""
+    question = plan["question"]
+    # Require list boundaries so terms like O(1), U(1) and SU(2) are unaffected.
+    labels = re.findall(r"(?:^|[：:；;。？！?!\n])[ \t]*(?:[（(]([12一二])[）)]|([12一二])[、.](?!\d))",
+                        question)
+    marks = [a or b for a, b in labels]
+    if ("①" in question and "②" in question) or any(first in marks and second in marks for first, second in (("1", "2"), ("一", "二"))):
+        raise ValueError("Frame one integrated research question. Move the numbered research steps to "
+                         "private objectives. Retain all independent physical settings and quantitative scope.")
+
+
 def render_public(task: Path, plan: dict, material_dir: str, numeric: bool, *, sources: Path | None = None,
                   harbor: bool = False) -> None:
     sources = task / "sources" if sources is None else sources
@@ -296,13 +308,33 @@ def check_rubric(work: Path, plan: dict, method: str) -> dict:
     expected = {row["id"]: row for row in plan["objectives"]}
     if any(not isinstance(c, dict) or "id" not in c for c in criteria):
         raise ValueError("Every rubric criterion must be an object with an ID")
-    if set(_ids([c["id"] for c in criteria])) != expected.keys():
+    ids = _ids([c["id"] for c in criteria])
+    split = method == "scientific_rediscovery" and any("requirement_id" in c for c in criteria)
+    if split:
+        if {text(c.get("requirement_id")) for c in criteria} != expected.keys():
+            raise ValueError("Cover each public requirement with at least one private criterion")
+    elif set(ids) != expected.keys():
         raise ValueError("Use exactly one rubric criterion per public deliverable")
     fields = ("id", "points", "description", "evidence", "partial_credit", "alternatives")
     numeric = method == "numeric_rediscovery"
     total = 0
     for c in criteria:
         optional = ("probes",) if numeric and "probes" in c else ()
+        if split:
+            optional = ("requirement_id", "decision")
+            if c.get("decision") == "binary":
+                optional += ("pass_if", "fail_if", "public_anchor", "verification")
+                anchor = text(c.get("public_anchor"))
+                instruction = (work / "problem/instruction.md").read_text(encoding="utf-8")
+                if len(anchor) < 4 or anchor not in instruction:
+                    raise ValueError("Quote an exact observable or condition from problem/instruction.md")
+                text(c.get("verification"))
+                for name in ("pass_if", "fail_if"):
+                    text(c.get(name))
+                if c["pass_if"].strip() == c["fail_if"].strip():
+                    raise ValueError("Supply distinct pass and fail conditions")
+            elif c.get("decision") != "judgment":
+                raise ValueError("Use binary or judgment for decision")
         record(c, *fields, *(("atol", "rtol", "role") if numeric else ()), *optional)
         points = c["points"]
         if type(points) is not int or points <= 0:
