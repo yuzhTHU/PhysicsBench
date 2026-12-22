@@ -4,10 +4,18 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from physicsbench.constructor import TheoreticalPhysicsConstructor
-from physicsbench.constructor.theory_revision import Revision, calibrated, check_review
+from physicsbench.constructor.theory_revision import Revision, calibrated, check_review, normalize_private_ids
 
 
 class AnalyticTests(unittest.TestCase):
+    def test_private_ids(self):
+        rows = [dict(id="wkB_limit", requirement_id="response"), dict(id="threshold_H1")]
+        normalize_private_ids(rows)
+        self.assertEqual(rows, [dict(id="wkb_limit", requirement_id="response"), dict(id="threshold_h1")])
+        for bad in ("WKB_limit", "1abc", "bad-key", None):
+            with self.assertRaises(ValueError):
+                normalize_private_ids([rows[0], dict(id=bad)])
+
     def test_explicit_mode(self):
         parser = TheoreticalPhysicsConstructor.get_parser()
         self.assertFalse(parser.parse_args([]).analytic_revisions)

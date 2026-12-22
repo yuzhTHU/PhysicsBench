@@ -21,6 +21,20 @@ def checkpoint_dir(constructor, research):
     return constructor.output / ".analytic" / digest
 
 
+def normalize_private_ids(criteria):
+    """Canonicalize private keys before validation, scoring and checkpoint replay."""
+    seen = set()
+    for item in criteria:
+        key = item["id"]
+        if not isinstance(key, str) or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*", key):
+            raise ValueError(f"Invalid private criterion ID: {key}")
+        key = key.lower()
+        if key in seen:
+            raise ValueError(f"Duplicate private criterion ID after lowercasing: {key}")
+        seen.add(key)
+        item["id"] = key
+
+
 class Revision:
     def __init__(self, constructor, directory):
         self.c = constructor
@@ -196,6 +210,8 @@ class Revision:
         Return the cases object directly.""", dict(packet, revision=feedback), cases)
 
         def rubric(value):
+            if self.c.private_criteria:
+                normalize_private_ids(value["criteria"])
             with TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 write_file(work / "problem/instruction.md", packet["instruction"])
