@@ -277,3 +277,5 @@ physics-bench construct experimental_physics --dataset-discovery model --separat
 单独拆表读取已有目录中的 `reference.pdf` 和 `private_data/`，结果写入新的空目录。构造时加 `--separate-columns` 会在获取数据后执行相同步骤。支持单文件不超过 10 MB、有表头的 CSV、TSV、空白分隔表和常见 AAS 定宽表。两轮判断都认可的先验、观测或标定列须全列为数值，原样保留全部行。若行选择或排序存疑，投影仅存入 `private_projections/`。其余候选写入 `data/columns/`，私有 `columns.json` 记录原文件、摘要、列映射和两轮判断。构造时仍须检查量纲、误差、覆盖范围与泄题风险。程序只允许通过公开计划且摘要匹配的投影进入题包。
 
 使用 `--analytic-revisions --reselect-derivation` 时，若推导检查明确返回 `missing_open_data`，构造器可在剩余轮次内重新选择一次独立、核心且可定量推导的理论贡献。此功能默认关闭。新目标必须有原文页码、引文和输入充分性说明。原研究图、拒绝原因、排除的验证任务和新目标保存在私有 `construct/reselection.json`。改选后的题目应与完整原目标分别统计。其他拒绝、格式错误和网络异常不会触发改选。
+
+解析流程会从同一请求的完整 JSON 草稿中识别缺失目标，为每个遗漏目标单独补写推导，再对合并后的推导做完整校验。使用 `--analytic-revisions --extra-cycles 5` 可在默认 12 轮后继续最多 5 轮，保留审查反馈供参考解与评分修订。默认额外轮次为 0。额外轮次的成题率应单列，明确拒绝不会因增加预算而自动撤销。

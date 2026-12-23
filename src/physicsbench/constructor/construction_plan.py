@@ -215,6 +215,10 @@ def render_public(task: Path, plan: dict, material_dir: str, numeric: bool, *, s
     check_public_materials(problem)
 
 
+class MissingTargetDerivations(ValueError):
+    """The partial derivation can be extended without replacing verified steps."""
+
+
 def read_derivation(work: Path, graph, plan: dict, judgment_kind: str) -> list[dict] | dict:
     draft = read_json(work / DERIVATION)
     if isinstance(draft, dict) and "unsuitable" in draft:
@@ -261,7 +265,7 @@ def read_derivation(work: Path, graph, plan: dict, judgment_kind: str) -> list[d
         text(step["derivation"])
         text(step["source_locator"])
     if graph.targets - covered:
-        raise ValueError(f"Missing target derivations: {sorted(graph.targets - covered)}")
+        raise MissingTargetDerivations(f"Missing target derivations: {sorted(graph.targets - covered)}")
     deliveries = [_strings(row, "id", "answer", "support") for row in array(value["deliverables"])]
     expected = {row["id"] for row in plan["objectives"]}
     if set(_ids([row["id"] for row in deliveries])) != expected:

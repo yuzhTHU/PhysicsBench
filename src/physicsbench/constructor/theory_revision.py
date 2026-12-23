@@ -38,7 +38,10 @@ def normalize_private_ids(criteria):
 
 
 class Revision:
-    def __init__(self, constructor, directory):
+    def __init__(self, constructor, directory, *, extra_cycles=0):
+        if not isinstance(extra_cycles, int) or extra_cycles < 0:
+            raise ValueError("Expected a nonnegative extra cycle count")
+        self.extra_cycles = extra_cycles
         self.c = constructor
         self.root = directory
         self.api = GatewayAPI(constructor.model, provider=constructor.provider)
@@ -64,6 +67,8 @@ class Revision:
                     material, timeout=self.c.timeout, reasoning_effort=self.c.reasoning_effort, max_tokens=65536)
                 write_json(path, dict(reply=reply, usage=usage))
                 value = check(reply)
+            except plan.MissingTargetDerivations:
+                raise
             except TaskRejection:
                 write_json(cache, reply)
                 raise
@@ -172,7 +177,9 @@ class Revision:
             write_json(task / plan.DERIVATION, value)
             return plan.read_derivation(task, graph, public, self.c.judgment_kind)
 
-        return self.ask(name, prompts.DERIVATION + self.c.derivation_guide +
+        material = dict(paper=self.paper, graph=graph.to_dict(), public=public,
+                        instruction=instruction, revision=feedback)
+        prompt = (prompts.DERIVATION + self.c.derivation_guide +
                         """
         Only instruction is public. Paper, research graph and prior review notes are PRIVATE.
         For each source_mismatch quote an exact offending substring of instruction within problem.
@@ -180,9 +187,52 @@ class Revision:
         Instead derive the correct relation from public premises, independently cross-check it,
         and record it in errata with distinct locators. Reject if a required conclusion cannot be
         established independently. Never drop a target. Return derivation.json directly.
-        Use compact equations, avoid redundant prose.""",
-                        dict(paper=self.paper, graph=graph.to_dict(), public=public,
-                             instruction=instruction, revision=feedback), check)
+        Use compact equations, avoid redundant prose.""")
+        folder = self.root / name
+        signature = folder / "request.json"
+        digest = hashlib.sha256(json.dumps([prompt, material], sort_keys=True).encode()).hexdigest()
+        if signature.exists() and read_json(signature)["digest"] == digest and not (folder / "accepted.json").exists():
+            # Reuse a complete JSON response from a failed run, never a truncated response.
+            replies = (p for p in folder.glob("call_*.json") if p.stem[5:].isdigit())
+            for path in sorted(replies, key=lambda p: int(p.stem[5:]), reverse=True):
+                draft = read_json(path)["reply"]
+                try:
+                    check(draft)
+                except plan.MissingTargetDerivations:
+                    return self.complete_steps(name, material, graph, draft, check)
+                except (ValueError, KeyError, TypeError):
+                    continue
+        try:
+            return self.ask(name, prompt, material, check)
+        except plan.MissingTargetDerivations:
+            draft = read_json(task / plan.DERIVATION)
+            return self.complete_steps(name, material, graph, draft, check)
+
+    def complete_steps(self, name, material, graph, draft, check):
+        covered = {key for step in draft["steps"] for key in step["result_ids"]}
+        missing = sorted(graph.targets - covered)
+        if not missing:
+            raise ValueError("No missing targets to repair")
+
+        def verify(reply):
+            if "unsuitable" in reply:
+                return check(reply)
+            plan.record(reply, "steps")
+            steps = plan.array(reply["steps"])
+            if len(steps) != len(missing) or any(
+                    row["result_ids"] != [key] for row, key in zip(steps, missing)):
+                raise ValueError(f"Supply one independent step in order for each of {missing}")
+            return check(dict(draft, steps=draft["steps"] + steps))
+
+        return self.ask(name + "_completion", """
+        Audit the existing private derivation against the paper. Derive each missing result,
+        including the logical bridge from intermediate calculations to the family or overall
+        claim. Give explicit calculations, scope and limitations. Do not merely retag, repeat
+        conclusions, or treat finite checks as proofs. Return only
+        {"steps":[{"result_ids":["one missing ID"],"derivation":"...","source_locator":"..."}]}
+        in missing order. If inconsistent or unsupported return
+        {"unsuitable":"insufficient_evidence","reason":"...","source_locator":"..."}.
+        """, dict(material, draft=draft, missing=missing), verify)
 
     def answer(self, task, public, instruction, name, feedback):
 
@@ -301,7 +351,7 @@ class Revision:
         stage = "public"
         frozen = None
         version = {"public": 0, "answer": 0, "grading": 0}
-        for cycle in range(1, 13):
+        for cycle in range(1, 13 + self.extra_cycles):
             version[stage] += 1
             if stage == "public":
                 i = version[stage]
@@ -309,7 +359,7 @@ class Revision:
                 instruction = (task / "task/instruction.md").read_text()
                 issues = self.derive(task, graph, public, instruction, f"derive{i}", feedback)
                 if isinstance(issues, dict):
-                    if (self.c.reselect_derivation and selection is None and cycle < 12
+                    if (self.c.reselect_derivation and selection is None and cycle < 12 + self.extra_cycles
                             and issues.get("unsuitable") == "missing_open_data"):
                         graph, selection = self.reselect(task, graph, issues)
                         write_json(task / plan.RESEARCH, graph.to_dict())
@@ -331,7 +381,8 @@ class Revision:
                 packet["answer"] = self.answer(task, public, instruction, f"answer{version[stage]}", feedback)
                 stage = "grading"
                 version[stage] += 1
-                feedback = {}
+                feedback = (dict(findings=feedback["findings"])
+                            if "findings" in feedback and cycle > 12 else {})
             scoring = self.grading(task, public, packet, f"grading{version[stage]}", feedback)
             task.validate()
             replay = self.replay(packet, scoring, f"grading{version[stage]}", frozen)
@@ -359,6 +410,12 @@ class Revision:
                 raise TaskRejection(review["reason"])
             old = {"public": public, "answer": packet["answer"], "grading": scoring}
             feedback = dict(previous=old[stage], findings=review["reason"])
+            if stage == "answer" and cycle >= 12 and self.extra_cycles:
+                feedback.update(referee=review, paper=self.paper,
+                                checks="Recompute disputed identities independently, including boundary "
+                                       "conditions, domain restrictions and counterexamples. Resolve "
+                                       "contradictions explicitly. Treat reviewer claims as hypotheses.")
+
         raise TaskRejection(f"Unresolved scientific review: {feedback['findings']}")
 
 

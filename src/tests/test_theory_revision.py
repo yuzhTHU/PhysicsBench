@@ -16,6 +16,41 @@ class AnalyticTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 normalize_private_ids([rows[0], dict(id=bad)])
 
+    @patch("physicsbench.constructor.theory_revision.GatewayAPI")
+    def test_recover_missing_derivation_and_replay(self, api):
+        from physicsbench.constructor import construction_plan as plan
+        from physicsbench.store import read_json
+
+        with tempfile.TemporaryDirectory() as name:
+            task = Path(name)
+            r = Revision(Mock(derivation_guide="", judgment_kind="research_judgment"), task)
+            r.paper = {}
+            graph = Mock(targets={"a", "b"})
+            graph.to_dict.return_value = {}
+            draft = {"steps": [{"result_ids": ["a"]}]}
+            extra = {"steps": [{"result_ids": ["b"]}]}
+
+            def check(*args):
+                steps = read_json(task / plan.DERIVATION)["steps"]
+                if len(steps) < 2:
+                    raise plan.MissingTargetDerivations("b")
+                self.assertEqual(steps, draft["steps"] + extra["steps"])
+                return []
+
+            r.api.chat_json.side_effect = [(draft, {}), (draft, {}), (extra, {})]
+            with patch.object(plan, "read_derivation", side_effect=check):
+                for _ in range(2):
+                    self.assertEqual(r.derive(task, graph, {}, "question", "derive1", {}), [])
+            self.assertEqual(r.api.chat_json.call_count, 3)
+
+    def test_extra_cycles(self):
+        for options in (dict(extra_cycles=1), dict(extra_cycles=-1, analytic_revisions=True)):
+            with self.assertRaises(ValueError):
+                TheoreticalPhysicsConstructor(**options)
+        c = TheoreticalPhysicsConstructor(analytic_revisions=True, extra_cycles=5)
+        self.assertEqual(c.extra_cycles, 5)
+        self.assertEqual(TheoreticalPhysicsConstructor.get_parser().parse_args([]).extra_cycles, 0)
+
     def test_explicit_mode(self):
         parser = TheoreticalPhysicsConstructor.get_parser()
         self.assertFalse(parser.parse_args([]).analytic_revisions)

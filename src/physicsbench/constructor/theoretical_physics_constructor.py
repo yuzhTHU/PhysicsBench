@@ -11,7 +11,11 @@ class TheoreticalPhysicsConstructor(StagedConstructor):
     judgment_kind = "research_judgment"
 
     def __init__(self, *, private_criteria: bool = False,
-                 analytic_revisions: bool = False, reselect_derivation: bool = False, **options):
+                 analytic_revisions: bool = False, reselect_derivation: bool = False,
+                 extra_cycles: int = 0, **options):
+        if extra_cycles < 0 or (extra_cycles and not analytic_revisions):
+            raise ValueError("Extra cycles require analytic revisions and a nonnegative count")
+        self.extra_cycles = extra_cycles
         if reselect_derivation and not analytic_revisions:
             raise ValueError("Derivation reselection requires analytic revisions")
         self.reselect_derivation = reselect_derivation
@@ -30,6 +34,8 @@ class TheoreticalPhysicsConstructor(StagedConstructor):
         parser = super().get_parser()
         parser.add_argument("--private-criteria", action="store_true",
                             help="Split the integrated report into private, independently scored criteria")
+        parser.add_argument("--extra-cycles", type=int, default=0,
+                            help="Additional analytic cycles after the standard 12, retaining review feedback")
         parser.add_argument("--reselect-derivation", action="store_true",
                             help="On missing data, try one independent primary theoretical contribution")
         parser.add_argument("--analytic-revisions", action="store_true",
@@ -41,7 +47,7 @@ class TheoreticalPhysicsConstructor(StagedConstructor):
             return super().construct(research)
         from .theory_revision import Revision, checkpoint_dir
 
-        return Revision(self, checkpoint_dir(self, research)).build(research)
+        return Revision(self, checkpoint_dir(self, research), extra_cycles=self.extra_cycles).build(research)
 
     private_criteria_guide = """
     Use separate private criteria with unique IDs. Each has the six common fields plus
