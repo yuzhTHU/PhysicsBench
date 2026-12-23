@@ -25,6 +25,39 @@ class AnalyticTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             TheoreticalPhysicsConstructor(analytic_revisions=True, local_materials=Path("."))
 
+    def test_reselection_is_opt_in(self):
+        with self.assertRaises(ValueError):
+            TheoreticalPhysicsConstructor(reselect_derivation=True)
+        parser = TheoreticalPhysicsConstructor.get_parser()
+        self.assertFalse(parser.parse_args([]).reselect_derivation)
+        self.assertTrue(parser.parse_args(["--analytic-revisions", "--reselect-derivation"]).reselect_derivation)
+
+    @patch("physicsbench.constructor.theory_revision.GatewayAPI")
+    def test_reselect_once_on_missing_data(self, api):
+        from physicsbench.constructor.theory_revision import TaskRejection
+        with tempfile.TemporaryDirectory() as name:
+            task = Path(name)
+            (task / "task").mkdir()
+            (task / "task/instruction.md").write_text("question")
+            c = Mock(reselect_derivation=True)
+            r = Revision(c, task)
+            r.problem = Mock(return_value={})
+            r.derive = Mock(return_value={"unsuitable": "missing_open_data", "reason": "missing"})
+            graph = Mock()
+            graph.to_dict.return_value = {"id": "new"}
+            r.reselect = Mock(return_value=(graph, {"target": "model"}))
+            with self.assertRaisesRegex(TaskRejection, "missing"):
+                r.complete(task, Mock())
+            r.reselect.assert_called_once()
+            self.assertEqual(r.problem.call_count, 2)
+            self.assertIs(r.problem.call_args.args[1], graph)
+            for enabled, kind in [(False, "missing_open_data"), (True, "unsolvable")]:
+                c.reselect_derivation = enabled
+                r.derive.return_value["unsuitable"] = kind
+                with self.assertRaises(TaskRejection):
+                    r.complete(task, Mock())
+            r.reselect.assert_called_once()
+
     def test_replay_thresholds(self):
         self.assertTrue(calibrated(dict(reference=80, alternative=80, shortcut=40)))
         for key, value in (("alternative", 79), ("reference", 79), ("shortcut", 41)):

@@ -275,3 +275,5 @@ physics-bench construct experimental_physics --dataset-discovery model --separat
 预筛仅查看论文和元数据。计算研究重点检查物理设定、独立计算成本和必要外部输入，实验研究检查观测、标定和覆盖范围。默认按输入顺序输出全部元数据，私有判断另存。可重复指定 `--priority` 过滤。建议优先构造的 `first` 要有至少两段可核对的引文，且另一次不看初判的模型复核也认可普通 CPU 一天内的可行性。这个预算只用于排序。`fetch` 表示有待核实的补数线索，`blocked` 表示有具体缺口，证据不足、题型冲突或复核不通过均归 `review`。引文核对只能证明文字出现过。预筛不替代验证器。
 
 单独拆表读取已有目录中的 `reference.pdf` 和 `private_data/`，结果写入新的空目录。构造时加 `--separate-columns` 会在获取数据后执行相同步骤。支持单文件不超过 10 MB、有表头的 CSV、TSV、空白分隔表和常见 AAS 定宽表。两轮判断都认可的先验、观测或标定列须全列为数值，原样保留全部行。若行选择或排序存疑，投影仅存入 `private_projections/`。其余候选写入 `data/columns/`，私有 `columns.json` 记录原文件、摘要、列映射和两轮判断。构造时仍须检查量纲、误差、覆盖范围与泄题风险。程序只允许通过公开计划且摘要匹配的投影进入题包。
+
+使用 `--analytic-revisions --reselect-derivation` 时，若推导检查明确返回 `missing_open_data`，构造器可在剩余轮次内重新选择一次独立、核心且可定量推导的理论贡献。此功能默认关闭。新目标必须有原文页码、引文和输入充分性说明。原研究图、拒绝原因、排除的验证任务和新目标保存在私有 `construct/reselection.json`。改选后的题目应与完整原目标分别统计。其他拒绝、格式错误和网络异常不会触发改选。

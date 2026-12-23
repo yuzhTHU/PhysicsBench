@@ -17,6 +17,8 @@ from .rediscovery_grade import REDISCOVERY, check_scores
 def checkpoint_dir(constructor, research):
     config = [research.id, research.version, constructor.model, constructor.provider,
               constructor.reasoning_effort, constructor.rubric_guide, constructor.prompt]
+    if constructor.reselect_derivation:
+        config.append("reselect-derivation")
     digest = hashlib.sha256(json.dumps(config).encode()).hexdigest()[:24]
     return constructor.output / ".analytic" / digest
 
@@ -257,7 +259,43 @@ class Revision:
         totals = {key: sum(row["score"] for row in entries) for key, entries in scores.items()}
         return dict(submissions=examples, scores=scores, totals=totals)
 
+    def reselect(self, task, graph, rejection):
+        def check(value):
+            if "unsuitable" in value:
+                raise TaskRejection(plan.text(value["reason"]))
+            plan.record(value, "target", "excluded", "independence", "evidence", "page")
+            for key in ("target", "excluded", "independence", "evidence", "page"):
+                plan.text(value[key])
+            page = self.paper.get(value["page"], "")
+            quote = "".join(value["evidence"].split())
+            if len(quote) < 30 or quote not in "".join(page.split()):
+                raise ValueError("Quote a verbatim supporting passage from one PDF page")
+            return value
+
+        original = graph.to_dict()
+        selection = self.ask("selection", """
+        Find a standalone, substantial original theoretical discovery central to this paper
+        whose complete quantitative derivation needs only the supplied text and standard physics.
+        Distinguish the paper's novel model or law from downstream numerical demonstrations.
+        Never turn a prediction into qualitative discussion, select a routine intermediate step,
+        assume a key result, invent inputs or remove a case essential to the chosen discovery.
+        Require a closed, checkable mathematical result, domain, and independent physical checks.
+        If impossible return {"unsuitable":"missing_open_data","reason":"why"}.
+        Otherwise return {"target":"precise full theoretical contribution with equation locators",
+        "excluded":"unsupported separate claims and why","independence":"input audit and why central",
+        "page":"PDF page key as string","evidence":"exact source quote of at least 30 characters"}.
+        """, dict(paper=self.paper, original=original, rejection=rejection), check)
+        write_json(task / "construct/reselection.json",
+                   dict(original=original, rejection=rejection, selection=selection))
+        replacement = self.ask("selected_graph", prompts.RESEARCH + self.c.research_guide +
+                               self.c.prompt + SELECTED + " Return research.json directly.",
+                               dict(paper=self.paper, selection=selection), self.read_graph)
+        if replacement.to_dict() == original:
+            raise TaskRejection("No distinct derivation selected")
+        return replacement, selection
+
     def complete(self, task, graph):
+        selection = None
         feedback = {}
         packet = {}
         stage = "public"
@@ -271,6 +309,12 @@ class Revision:
                 instruction = (task / "task/instruction.md").read_text()
                 issues = self.derive(task, graph, public, instruction, f"derive{i}", feedback)
                 if isinstance(issues, dict):
+                    if (self.c.reselect_derivation and selection is None and cycle < 12
+                            and issues.get("unsuitable") == "missing_open_data"):
+                        graph, selection = self.reselect(task, graph, issues)
+                        write_json(task / plan.RESEARCH, graph.to_dict())
+                        feedback = dict(selection=selection, scope=SELECTED)
+                        continue
                     raise TaskRejection(issues["reason"])
                 if issues:
                     if any(x["kind"] == "source_mismatch" for x in issues):
@@ -292,8 +336,12 @@ class Revision:
             task.validate()
             replay = self.replay(packet, scoring, f"grading{version[stage]}", frozen)
             frozen = None
-            review = self.ask(f"review{cycle}", REVIEW, dict(packet, **scoring, paper=self.paper,
-                              graph=graph.to_dict(), blind=blind, replay=replay), check_review)
+            material = dict(packet, **scoring, paper=self.paper, graph=graph.to_dict(),
+                            blind=blind, replay=replay)
+            if selection:
+                material["selection"] = selection
+            review = self.ask(f"review{cycle}", REVIEW + (SELECTED if selection else ""),
+                              material, check_review)
             stage = review["stage"]
             scores = replay["totals"]
             if stage == "accept" and not calibrated(scores):
@@ -313,6 +361,14 @@ class Revision:
             feedback = dict(previous=old[stage], findings=review["reason"])
         raise TaskRejection(f"Unresolved scientific review: {feedback['findings']}")
 
+
+SELECTED = """
+For this explicitly reselected task, primary scope means the complete independent theoretical
+discovery in selection, including all its quantitative cases, not separate data-dependent
+applications. Independently verify its centrality, originality and closure against the paper.
+Reject an arbitrary fragment, a trivial reduction or an unsupported generalization. Keep all
+methods, target formulas, conclusions and selection notes private.
+"""
 
 CALIBRATION = """
 Keep the same submissions. Repair point allocation by scientific evidence. Repeated premises,

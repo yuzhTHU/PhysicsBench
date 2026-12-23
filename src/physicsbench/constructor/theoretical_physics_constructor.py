@@ -11,7 +11,10 @@ class TheoreticalPhysicsConstructor(StagedConstructor):
     judgment_kind = "research_judgment"
 
     def __init__(self, *, private_criteria: bool = False,
-                 analytic_revisions: bool = False, **options):
+                 analytic_revisions: bool = False, reselect_derivation: bool = False, **options):
+        if reselect_derivation and not analytic_revisions:
+            raise ValueError("Derivation reselection requires analytic revisions")
+        self.reselect_derivation = reselect_derivation
         self.analytic_revisions = analytic_revisions
         if analytic_revisions:
             if options.get("local_materials") or options.get("separate_columns"):
@@ -27,6 +30,8 @@ class TheoreticalPhysicsConstructor(StagedConstructor):
         parser = super().get_parser()
         parser.add_argument("--private-criteria", action="store_true",
                             help="Split the integrated report into private, independently scored criteria")
+        parser.add_argument("--reselect-derivation", action="store_true",
+                            help="On missing data, try one independent primary theoretical contribution")
         parser.add_argument("--analytic-revisions", action="store_true",
                             help="Use structured, checkpointed revisions for self-contained theory PDFs only")
         return parser
