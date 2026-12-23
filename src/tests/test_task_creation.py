@@ -122,7 +122,9 @@ class ConstructionTests(unittest.TestCase):
         post_revision_finding=False,
         discovery_failures=(),
         shortcut_score=50,
+        reference_score=100,
         incomplete_solution=False,
+        misquoted_once=False,
         final_decision="ACCEPT",
         audit_decisions=None,
     ):
@@ -289,9 +291,10 @@ class ConstructionTests(unittest.TestCase):
                     else:
                         (dest / "submission.md").write_text(f"## response\n\nCase {item['id']}", encoding="utf-8")
                 if "shortcut_id" in schema["properties"]:
-                    return dict(expectations, shortcut_id="partial")
+                    return dict(expectations, shortcut_id="partial", alternative_id="right",
+                                alternative_change="use conservation", alternative_check="small amplitude")
                 return expectations
-            if log.name == "review.jsonl":
+            if log.name in {"review.jsonl", "review_retry.jsonl"}:
                 scope_dir = log.parent.parent.name
                 attempt_name = log.parent.parent.parent.name
                 findings = []
@@ -304,12 +307,25 @@ class ConstructionTests(unittest.TestCase):
                         "evidence": [{"file": "problem/instruction.md" if constructor.harbor else "problem/statement.md", "start_line": 1, "end_line": 1}],
                     }]
                 result = {"review": f"Checked {scope_dir} ({attempt_name}).", "findings": findings}
+                if "alternative" in schema["properties"]:
+                    result["alternative"] = dict(valid=True, fair=True, derivation="independent", deductions="none")
                 if "judgments" in schema["properties"]:
                     self.assertTrue((work / "problem/instruction.md").is_file())
                     self.assertTrue((work / "construct/research.json").is_file())
+                    self.assertTrue((work / "blind.json").is_file())
+                    self.assertFalse((work / "construct/public.json").exists())
+                    self.assertNotIn("Measured previously", (work / "public_map.json").read_text())
+                    result.update(deletion_tests=[dict(id=k, necessary=True, removable_hint=False, effect="changes input",
+                                                      faithful=True, source_check="verified page 1")
+                                                  for k in ("input:initial", "question")],
+                                  target_checks=[dict(id="law", motivated=True, disclosed=False, evidence="response", anchor="Characterize")],
+                                  solvability=dict(anchor="amplitude", inference="square", alternative="linear", discriminator="scaling",
+                                                   underdetermined=False))
                     result.update(judgments=[{"id": "closure", "public_effect": "Unspecified", "disclosure": "open"}],
                                   independent_step="Find a closure", preserves_target=True,
                                   preserves_discovery=True, rationale="Checked public scope and closure.")
+                    if misquoted_once and log.name == "review.jsonl":
+                        result["solvability"]["anchor"] = "Private closure"
                     for attempt, flag in discovery_failures:
                         if attempt == attempt_name:
                             result[flag] = False
@@ -317,6 +333,7 @@ class ConstructionTests(unittest.TestCase):
                     self.assertTrue((work / "problem/instruction.md").is_file())
                     self.assertTrue((work / "solution/answer.md").is_file())
                     self.assertIn("deliverables", schema["properties"])
+                    result["targets"] = [dict(id="law", complete=True, support="square")]
                     result["deliverables"] = [dict(id="response", support="Check table in response",
                                                    complete=not incomplete_solution or attempt_name == "attempt_2")]
                 return result
@@ -342,7 +359,25 @@ class ConstructionTests(unittest.TestCase):
             sub = work / "run/submission.md"
             text = sub.read_text(encoding="utf-8") if sub.is_file() else ""
             score = 100 if "right" in text else (shortcut_score if "partial" in text else 0)
+            if text == "## response\n\nThe squared amplitude is nine.":
+                score = reference_score
             return {"criteria": [{"id": "response", "score": score, "comment": f"Scored {score}"}]}
+
+        def blind_call(prompt, material, **kwargs):
+            if set(material) == {"question"}:
+                return {"edits": []}, {}
+            if "targets" in material:
+                self.assertEqual(set(material), {"instruction", "targets"})
+                self.assertEqual(set(material["targets"][0]), {"id", "claim"})
+                return dict(targets=[dict(id="law", link_given=False, outcome_given=False, anchor="Characterize", counterfactual="value still unknown")]), {}
+            if "instruction" in material:
+                self.assertEqual(set(material), {"instruction"})
+                self.assertNotIn("Private law", material["instruction"])
+                return dict(target="response", first_inference="square", competitor="linear",
+                            test="compare scaling", limits="small amplitudes"), {}
+            self.assertEqual(material, {"question": public["question"], "inputs": ["Known amplitude is 3."],
+                                        "materials": []})
+            return dict(question_audit="Neutral", inputs=[dict(index=0, keep=True, reason="sets scale")]), {}
 
         stage.calls = 0
         review_agent.calls = []
@@ -350,8 +385,10 @@ class ConstructionTests(unittest.TestCase):
         with (patch("physicsbench.constructor.staged_constructor.GatewayRoute") as route,
               patch("physicsbench.constructor.staged_constructor.invoke", side_effect=stage) as invoke_mock,
               patch("physicsbench.constructor._review.run_agent", side_effect=review_agent) as review_mock,
+              patch("physicsbench.constructor._exploration.GatewayAPI") as gateway,
               patch("physicsbench.grade.base_grader.run_agent", side_effect=grader_agent)):
             route.return_value.configure_mock(provider="test", model="test")
+            gateway.return_value.chat_json.side_effect = blind_call
             invoke_mock.review_agent = review_agent
             invoke_mock.review_mock = review_mock
             yield invoke_mock
@@ -428,11 +465,11 @@ class ConstructionTests(unittest.TestCase):
         self.assertFalse(checks["remaining_findings"])
 
     def test_shortcut_must_be_compared_and_score_below_full_answer(self):
-        from physicsbench.constructor._review import _shortcut_pairs
+        from physicsbench.constructor._review import _require_shortcut_pairs
 
         cases = [{"id": "right", "kind": "correct"}, {"id": "partial", "kind": "partial"}]
         with self.assertRaisesRegex(ValueError, "fully justified"):
-            _shortcut_pairs(dict(cases=cases, shortcut_id="partial", comparisons=[]))
+            _require_shortcut_pairs(dict(cases=cases, shortcut_id="partial", comparisons=[]))
         with self.scripted(TheoreticalPhysicsConstructor, shortcut_score=100), self.assertRaisesRegex(
             TaskRejection, "未超过"
         ):
@@ -441,6 +478,12 @@ class ConstructionTests(unittest.TestCase):
     def test_shortcut_above_predeclared_ceiling_blocks_even_if_ranked_second(self):
         with self.scripted(TheoreticalPhysicsConstructor, shortcut_score=99), self.assertRaisesRegex(
             TaskRejection, "超过预设上限"
+        ):
+            TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+
+    def test_reference_replay_below_positive_floor_blocks_publication(self):
+        with self.scripted(TheoreticalPhysicsConstructor, reference_score=81), self.assertRaisesRegex(
+            TaskRejection, "参考解回放"
         ):
             TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
 
@@ -459,6 +502,15 @@ class ConstructionTests(unittest.TestCase):
             findings = _discovery_check(review, self.theory_graph(), self.output)
             self.assertEqual(bool(findings), classification == "avoidable_hint")
 
+    def test_recheck_bad_quote_without_rewriting_problem(self):
+        with self.scripted(TheoreticalPhysicsConstructor, misquoted_once=True) as calls:
+            task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+        self.assertEqual(calls.call_count, 6)
+        self.assertEqual(calls.review_agent.calls.count("review_retry.jsonl"), 1)
+        evidence = task / "construct/validation/problem/attempt_1/problem_consistency"
+        self.assertTrue((evidence / "invalid_review.json").is_file())
+        self.assertEqual(json.loads((evidence / "findings.json").read_text()), [])
+
     def test_revise_leaked_route_or_weakened_target_despite_accept(self):
         for flag in ("preserves_discovery", "preserves_target"):
             with self.subTest(flag=flag), self.scripted(
@@ -470,10 +522,19 @@ class ConstructionTests(unittest.TestCase):
                 self.assertFalse(checks["remaining_findings"])
                 shutil.rmtree(task)
 
-    def test_unresolved_discovery_blocker_requires_specific_refutation(self):
+    def test_second_problem_repair_is_checked_again(self):
+        with self.scripted(TheoreticalPhysicsConstructor, discovery_failures=[
+                ("attempt_1", "preserves_target"), ("attempt_2", "preserves_discovery")]):
+            task = TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
+        checks = json.loads((task / "construct/checks.json").read_text())
+        self.assertEqual(checks["problem"]["remaining_findings"], [])
+        self.assertIn("attempt_3", checks["problem"]["post_revision_checks"][0]["evidence_dir"])
+
+    def test_unresolved_discovery_blocker_cannot_be_overruled(self):
         with self.scripted(TheoreticalPhysicsConstructor, audit_decisions=["OVERRULE"],
                            discovery_failures=[("attempt_1", "preserves_target"),
-                                               ("attempt_2", "preserves_discovery")]):
+                                               ("attempt_2", "preserves_discovery"),
+                                               ("attempt_3", "preserves_discovery")]):
             with self.assertRaisesRegex(TaskRejection, "Unresolved blocking"):
                 TheoreticalPhysicsConstructor(output=self.output).construct(self.record)
             self.assertFalse(list(self.output.iterdir()))

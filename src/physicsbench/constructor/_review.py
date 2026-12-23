@@ -14,7 +14,9 @@ from typing import Literal
 
 from ..core.task_path import TaskPath
 from ..store import read_json, write_file, write_json
+from . import _exploration
 from . import _review_prompts as prompts
+from .research_graph import array, record, text
 from ._agent import copy_material, copy_nonempty_task, run_agent
 from ._grading import check_cases, compare_scores, replay_bundled_lean, score_record
 
@@ -92,6 +94,58 @@ def _evidence_location(citation: dict, inputs: dict[str, Path]) -> str:
 _DISCOVERY_BLOCK = "[blocking] 独立再发现检查未通过"
 
 
+def _disclosure_ids(plan: dict) -> list[str]:
+    return ["question", *("input:" + r["id"] for r in plan["inputs"]),
+            *("asset:" + r["filename"] for r in plan["assets"])]
+
+
+def _exploration_check(result: dict, graph: dict, plan: dict, directory: Path, instruction: str) -> list[str]:
+    failures = []
+    for key, ids, flag, detail in (
+        ("deletion_tests", _disclosure_ids(plan), "necessary", "effect"),
+        ("target_checks", graph["target_result_ids"], "motivated", "evidence"),
+    ):
+        rows = array(result[key])
+        for row in rows:
+            if key == "target_checks":
+                record(row, "id", flag, detail, "anchor", "disclosed")
+                if type(row["disclosed"]) is not bool:
+                    raise ValueError("disclosed must be boolean")
+                if row["disclosed"]:
+                    failures.append(f"问题预设了研究结果 {row['id']}：{row[detail]}")
+                if text(row["anchor"]) not in instruction:
+                    raise ValueError(f"{row['id']} anchor absent from instruction.md: {row['anchor']}")
+            else:
+                record(row, "id", flag, detail, "removable_hint", "faithful", "source_check")
+                text(row["source_check"])
+                if type(row["faithful"]) is not bool:
+                    raise ValueError("faithful must be boolean")
+                if not row["faithful"]:
+                    failures.append(f"公开条件与原文不符 {row['id']}：{row['source_check']}")
+                if type(row["removable_hint"]) is not bool:
+                    raise ValueError("removable_hint must be boolean")
+            text(row["id"])
+            text(row[detail])
+            if type(row[flag]) is not bool:
+                raise ValueError(f"{flag} must be boolean")
+            if not row[flag] or row.get("removable_hint"):
+                failures.append(f"{key} {row['id']}：{row[detail]}")
+        if sorted(row["id"] for row in rows) != sorted(ids):
+            raise ValueError(f"{key} must cover exactly once: {ids}")
+    check = record(result["solvability"], "anchor", "inference", "alternative", "discriminator", "underdetermined")
+    for key in ("inference", "alternative", "discriminator"):
+        text(check[key])
+    if text(check["anchor"]) not in instruction:
+        raise ValueError(f"Solvability anchor absent from instruction.md: {check['anchor']}")
+    if type(check["underdetermined"]) is not bool:
+        raise ValueError("underdetermined must be boolean")
+    if check["underdetermined"]:
+        failures.append(f"必要信息不足：{check['alternative']}；{check['discriminator']}")
+    write_json(directory / "exploration.json", {k: result[k] for k in
+               ("deletion_tests", "target_checks", "solvability")})
+    return [f"{_DISCOVERY_BLOCK}：{detail}" for detail in failures]
+
+
 def _discovery_check(result: dict, graph: dict, directory: Path) -> list[str]:
     expected = sorted(n["id"] for n in graph["nodes"] if n["kind"] == "research_judgment")
     rows = result["judgments"]
@@ -112,24 +166,51 @@ def _discovery_check(result: dict, graph: dict, directory: Path) -> list[str]:
     return findings
 
 
-def _solution_check(result: dict, requirements: list[dict], directory: Path) -> list[str]:
-    rows = result["deliverables"]
+def _solution_check(result: dict, requirements: list[dict], directory: Path, key="deliverables") -> list[str]:
+    rows = result[key]
     expected = sorted(item["id"] for item in requirements)
     if sorted(row["id"] for row in rows) != expected or any(
         type(row["complete"]) is not bool or not row["support"].strip() for row in rows
     ):
         raise ValueError(f"Review must assess each required deliverable exactly once: {expected}")
-    write_json(directory / "deliverables.json", rows)
+    write_json(directory / f"{key}.json", rows)
     return [f"{row['id']}：{row['support']}" for row in rows if not row["complete"]]
 
 
-def _shortcut_pairs(expectations: dict) -> list[dict]:
+def _alternative_check(reply: dict, directory: Path) -> list[str]:
+    review = record(reply, "valid", "fair", "derivation", "deductions")
+    for key in ("valid", "fair"):
+        if type(review[key]) is not bool:
+            raise ValueError(f"Expected boolean {key} in alternative review")
+    text(review["derivation"])
+    text(review["deductions"])
+    write_json(directory / "alternative.json", review)
+    failures = []
+    if not review["valid"]:
+        failures.append(f"替代解未独立验证主要发现：{review['derivation']}")
+    if not review["fair"]:
+        failures.append(f"替代解评分依据不足：{review['deductions']}")
+    return failures
+
+
+def _require_shortcut_pairs(expectations: dict) -> list[dict]:
     kinds = {case["id"]: case["kind"] for case in expectations["cases"]}
     shortcut = expectations["shortcut_id"]
+    if kinds.get(shortcut) not in ("partial", "incorrect"):
+        raise ValueError("The shortcut must be a partial or incorrect case")
+    alternative = expectations.get("alternative_id")
+    if kinds.get(alternative) != "correct":
+        raise ValueError("Compare a fully justified correct submission against the declared shortcut")
+    text(expectations["alternative_change"])
+    text(expectations["alternative_check"])
     pairs = [pair for pair in expectations["comparisons"]
              if pair["lower"] == shortcut and kinds[pair["higher"]] == "correct"]
-    if kinds.get(shortcut) not in ("partial", "incorrect") or not pairs:
-        raise ValueError("Compare a fully justified correct submission against the declared shortcut")
+    # Fix the required ordering before scoring, even if the agent compared only adjacent ranks.
+    if not any(pair["higher"] == alternative for pair in pairs):
+        mandatory = dict(higher=alternative, lower=shortcut,
+                         rationale="The independent alternative must outperform the shortcut.")
+        expectations["comparisons"].append(mandatory)
+        pairs.append(mandatory)
     return pairs
 
 
@@ -179,22 +260,60 @@ class TaskReviewer:
     def _review(self, scope: CheckScope, directory: Path, prompt: str,
                 inputs: dict[str, Path], *, citation_inputs: dict[str, Path] | None = None,
                 shortcut_failures: tuple[str, ...] = ()) -> ValidationEvidence:
+        allowed_citations = inputs if citation_inputs is None else citation_inputs
         with _staged(inputs) as work:
             if "sources" in inputs:
                 _index_sources_pdfs(work / "sources")
             theory = self.theory and scope == "Problem Consistency"
             schema = prompts.THEORY_REVIEW_SCHEMA if theory else prompts.REVIEW_SCHEMA
             solution = self.theory and scope == "Solution Consistency"
+            grading = self.theory and scope == "Grading Correctness"
+            if grading:
+                schema = prompts.THEORY_GRADING_SCHEMA
             if solution:
                 schema = prompts.THEORY_SOLUTION_SCHEMA
             if theory:
                 prompt += prompts.THEORY_REVIEW
-            result = self._call(work, prompt, schema, directory / "logs/review.jsonl")
+                plan = read_json(inputs["public_map.json"])
+                graph = read_json(inputs["construct/research.json"])
+                prompt += "\nRequired review IDs: " + json.dumps({
+                    "deletion_tests": _disclosure_ids(plan),
+                    "target_checks": graph["target_result_ids"],
+                    "judgments": [n["id"] for n in graph["nodes"] if n["kind"] == "research_judgment"],
+                })
+                instruction = (inputs["problem"] / "instruction.md").read_text(encoding="utf-8")
+                challenges = _exploration.check_targets(instruction, graph, directory, model=self.model,
+                                                        provider=self.provider, timeout=self.timeout,
+                                                        reasoning_effort=self.reasoning_effort)
+                prompt += "\nIndependent proposed disclosures (untrusted): " + json.dumps(
+                    [row for row in challenges if row["link_given"] or row["outcome_given"]], ensure_ascii=False)
+            prompt += ("\nOnly cite files from these inputs, with verified line numbers: "
+                       + ", ".join(allowed_citations) + ". Do not cite temporary PDF indexes.")
+            for attempt in (1, 2):
+                log = "review.jsonl" if attempt == 1 else "review_retry.jsonl"
+                result = self._call(work, prompt, schema, directory / "logs" / log)
+                try:
+                    for finding in result["findings"]:
+                        for cite in finding["evidence"]:
+                            _evidence_location(cite, allowed_citations)
+                    if grading:
+                        alternative_failures = _alternative_check(result["alternative"], directory)
+                    if not theory:
+                        break
+                    exploration = _exploration_check(result, graph, plan, directory, instruction)
+                    discovery = _discovery_check(result, graph, directory)
+                    break
+                except (KeyError, TypeError, ValueError) as error:
+                    # An invalid review is not evidence that the author should change the problem.
+                    if attempt == 2:
+                        raise
+                    write_json(directory / "invalid_review.json", {"error": str(error), "response": result})
+                    prompt += ("\nRecheck the same artifacts. Correct this evidence error in your review, "
+                               "returning all fields and IDs. Do not change any files: " + str(error))
         report = result["review"].strip()
         if not report:
             raise ValueError(f"Codex returned an empty review for {directory}")
         write_file(directory / "review.md", report + "\n")
-        allowed_citations = inputs if citation_inputs is None else citation_inputs
         findings = []
         structured = []
         for item in result["findings"]:
@@ -211,17 +330,33 @@ class TaskReviewer:
                 "details": details, "locations": locations, "text": text,
             })
         if theory:
-            for finding in _discovery_check(result, read_json(inputs["construct/research.json"]), directory):
+            for finding in exploration:
+                findings.append(finding)
+                structured.append(dict(severity="blocking", area="problem", risk="探索空间与可解性",
+                                       details=finding, locations=["exploration.json"], text=finding))
+            for finding in discovery:
                 findings.append(finding)
                 structured.append(dict(severity="blocking", area="problem", risk="独立再发现",
                                        details=finding, locations=["rediscovery.json"], text=finding))
         if solution:
             requirements = read_json(inputs["problem"] / "requirements.json")
+            targets = read_json(inputs["construct/research.json"])["target_result_ids"]
+            for detail in _solution_check(result, [{"id": k} for k in targets], directory, "targets"):
+                message = f"[blocking] 参考解未覆盖研究目标 {detail}"
+                findings.append(message)
+                structured.append(dict(severity="blocking", area="answer", risk="遗漏研究目标",
+                                       details=detail, locations=["targets.json"], text=message))
             for detail in _solution_check(result, requirements, directory):
                 text = f"[blocking] 参考解未完整支持交付项 {detail}"
                 findings.append(text)
                 structured.append(dict(severity="blocking", area="answer", risk="交付项不完整",
                                        details=detail, locations=["deliverables.json"], text=text))
+        if grading:
+            for detail in alternative_failures:
+                message = f"[blocking] {detail}（证据：alternative.json）"
+                findings.append(message)
+                structured.append(dict(severity="blocking", area="grading", risk="替代解核验",
+                                       details=detail, locations=["alternative.json"], text=message))
         for detail in shortcut_failures:
             text = f"[blocking] {detail}（证据：checks.json）"
             findings.append(text)
@@ -262,7 +397,27 @@ class TaskReviewer:
         citation_inputs = {"source.md": source, "problem.md": candidate}
         graph = task / "construct/research.json"
         if self.theory:
-            citation_inputs.update({"problem": task.artifact("problem"), "construct/research.json": graph})
+            problem = task.artifact("problem")
+            if (problem / "materials").is_dir():
+                fields = _exploration.PROBE_FIELDS
+                schema = prompts.object_schema(**dict.fromkeys(fields, prompts.TEXT))
+                with _staged({"problem": problem}) as work:
+                    reply = self._call(work, _exploration.PROBE + "\nRead problem/ including materials.",
+                                       schema, directory / "logs/blind.jsonl", read_only=True)
+                blind = _exploration.read_probe(reply)
+            else:
+                blind = _exploration.probe((problem / "instruction.md").read_text(encoding="utf-8"),
+                                           directory / "probe", model=self.model, provider=self.provider,
+                                           timeout=self.timeout, reasoning_effort=self.reasoning_effort)
+            write_json(directory / "blind.json", blind)
+            plan = read_json(task / "construct/public.json")
+            write_json(directory / "public_map.json", {
+                "inputs": [{k: row[k] for k in ("id", "content")} for row in plan["inputs"]],
+                "assets": [{"filename": row["filename"]} for row in plan["assets"]],
+            })
+            citation_inputs.update({"problem": problem, "construct/research.json": graph,
+                                    "public_map.json": directory / "public_map.json",
+                                    "blind.json": directory / "blind.json"})
         review_inputs = {**citation_inputs, "sources": task / "sources"}
         return self._review("Problem Consistency", directory, prompts.REVIEW_PROBLEM_CONSISTENCY,
                             review_inputs, citation_inputs=citation_inputs)
@@ -291,6 +446,7 @@ class TaskReviewer:
         prompt = prompts.REVIEW_SOLUTION_CONSISTENCY
         if self.theory:
             citation_inputs.update({"problem": task.artifact("problem"),
+                                    "construct/research.json": task / "construct/research.json",
                                     "solution/answer.md": task.artifact("solution/answer.md")})
             prompt += prompts.THEORY_SOLUTION
         review_inputs = {**citation_inputs, "sources": task / "sources"}
@@ -339,8 +495,26 @@ class TaskReviewer:
             expectations = self._call(work, prompt, schema,
                                       directory / "logs/generate_cases.jsonl")
             case_ids = check_cases(generated, expectations)
-            pairs = _shortcut_pairs(expectations) if self.theory else []
+            pairs = _require_shortcut_pairs(expectations) if self.theory else []
             copy_material(generated, submissions)
+        if self.theory:
+            # Replay exactly what solve.sh submits, independently of the generated positive case.
+            oracle = "reference"
+            while oracle in case_ids:
+                oracle += "_answer"
+            path = submissions / oracle
+            path.mkdir()
+            write_file(path / "submission.md", task.artifact("solution/answer.md").read_text())
+            case_ids.append(oracle)
+            alt = expectations["alternative_id"]
+            floor = next(case["min_score"] for case in expectations["cases"] if case["id"] == alt)
+            reference = dict(id=oracle, kind="correct", min_score=floor, max_score=100,
+                             rationale="Reference answer under the independent positive-case floor.")
+            pair = dict(higher=oracle, lower=expectations["shortcut_id"],
+                        rationale="The reference must also outperform the shortcut.")
+            expectations = {**expectations, "cases": [*expectations["cases"], reference],
+                            "comparisons": [*expectations["comparisons"], pair]}
+            pairs.append(pair)
         expectations_file = directory / "expectations.json"
         write_json(expectations_file, expectations)
 
@@ -357,16 +531,20 @@ class TaskReviewer:
             if scores[high]["score_on_100"] <= scores[low]["score_on_100"]
         )
         if self.theory:
+            if scores[oracle]["score_on_100"] < floor:
+                failures += (f"参考解回放得分低于正例预设下限 {floor}，需核对参考解和评分依据。",)
             for row in checks["ranges"]:
                 if row["case"] == expectations["shortcut_id"] and row["observed"] > row["expected"][1]:
                     failures += (
                         f"缺少关键推断的 {row['case']} 得分 {row['observed']} 超过预设上限 {row['expected'][1]}，"
                         "需核对样例实际完成的推断和评分依据。",
                     )
-        return self._review("Grading Correctness", directory, prompts.REVIEW_GRADING,
+        prompt = prompts.REVIEW_GRADING + (prompts.THEORY_GRADING if self.theory else "")
+        return self._review("Grading Correctness", directory, prompt,
                             {"expectations.json": expectations_file, "checks.json": checks_file,
                              "scores": directory / "scores", "submissions": submissions,
-                             "grading": task.artifact("grading"), "solution": task.artifact("solution")},
+                             "grading": task.artifact("grading"), "solution": task.artifact("solution"),
+                             **({"problem": task.artifact("problem")} if self.theory else {})},
                             shortcut_failures=failures)
 
     def decide_stage(self, task: TaskPath, stage_name: str, evidence: list[ValidationEvidence],
@@ -447,8 +625,20 @@ class TaskReviewer:
                   + f"\n\nProposed rejection from `{step_name}`:\n{rejection_msg}\n")
         final = self.theory and step_name == "final_review"
         schema = prompts.REJECTION_AUDIT_SCHEMA
+        if self.theory and step_name in ("build_solution", "build_grading"):
+            prompt += prompts.LOCKED_STAGE_AUDIT
+        if self.theory:
+            stage = step_name.removeprefix("build_")
+            blockers = [issue for issue in _blocking_issues(collect_post_revision_issues(task))
+                        if final or issue["stage"] == stage]
+            if blockers:
+                # A rebuttal cannot change artifacts that still fail their last review.
+                audit = {"step": step_name, "rejection": rejection_msg, "decision": "UPHOLD",
+                         "reason": "Revised artifacts still have blocking findings.",
+                         "already_valid": False, "refutations": [], "blockers": blockers}
+                write_json(audits_path, [*existing, audit])
+                return audit
         if final:
-            blockers = _blocking_issues(collect_post_revision_issues(task))
             prompt += prompts.FINAL_AUDIT + json.dumps(blockers, ensure_ascii=False)
             schema = prompts.FINAL_AUDIT_SCHEMA
         log = task / f"construct/validation/logs/rejection_audit_{index}.jsonl"

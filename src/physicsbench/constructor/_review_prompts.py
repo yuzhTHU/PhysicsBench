@@ -361,6 +361,12 @@ THEORY_REVIEW_SCHEMA = object_schema(
     **REVIEW_SCHEMA["properties"],
     judgments=array(object_schema(id=TEXT, public_effect=TEXT,
                                   disclosure={"type": "string", "enum": list(DISCLOSURES)})),
+    deletion_tests=array(object_schema(id=TEXT, necessary={"type": "boolean"},
+                                       removable_hint={"type": "boolean"}, effect=TEXT,
+                                       faithful={"type": "boolean"}, source_check=TEXT)),
+    target_checks=array(object_schema(id=TEXT, motivated={"type": "boolean"}, disclosed={"type": "boolean"}, evidence=TEXT, anchor=TEXT)),
+    solvability=object_schema(anchor=TEXT, inference=TEXT, alternative=TEXT, discriminator=TEXT,
+                             underdetermined={"type": "boolean"}),
     independent_step=TEXT,
     preserves_target={"type": "boolean"},
     preserves_discovery={"type": "boolean"},
@@ -370,6 +376,56 @@ THEORY_REVIEW_SCHEMA = object_schema(
 THEORY_REVIEW = """
 Compare the article title and DOI on the first page (not citations) to sources/metadata.json.
 Report a confirmed different article as blocking, not a missing DOI or a harmless title variant.
+Read public_map.json for the input labels only. Independently audit the entire public question
+(including combinations of seemingly harmless facts), not only the listed judgments.
+In deletion_tests cover exactly "question", each "input:<input id>" and "asset:<filename>" once.
+For every deletion_tests item independently verify all givens against sources/reference.pdf
+before they are frozen. In source_check name page/equation or section and compare expressions
+in the actual instruction to the original, checking overall signs, grouping, exponents, dimensions,
+normalization, definitions, boundary conditions and a limiting case where possible. Do not rely on
+the DAG or PDF extraction for ambiguous mathematical symbols. Cite a concrete check even for prose.
+Set faithful=false for a mismatch or unsupported new condition. Do not flag verified equivalent notation.
+In effect name the strongest removable clue within each item and try deleting or neutralizing it.
+What concrete physical distinction, quantitative benchmark or observable would be lost? Set
+necessary=true when the item supplies an essential condition. Independently set removable_hint=true
+for ANY separable research hint even within an essential item. Removing the entire problem or system
+is not a deletion test. Neutralize just the suspect phrase. Look for an ordered research plan hidden
+inside one question even without numbered steps. A known law
+may be standard but pointing out its relevance can solve the problem. Include leading subquestions,
+variable choices, special regimes, juxtapositions and attachment contents. Allow harmless conventions.
+Distinguish a fixed evaluation domain from instructions about fitting or deriving a law. A set of
+evaluation points alone need not reveal which points to use for calibration or which law to test.
+Do not replace a required quantitative comparison by unspecified examples. Name the substantive
+research inference saved by a cue; brevity or saving routine unit conversion alone does not count.
+Do not assume there must be a removable hint. Separate an actual discovery given away from a
+neutral specification of the observable. For each claimed cue, quote the exact phrase in effect,
+state the nontrivial inference the solver no longer needs, and give a minimal neutral replacement
+that preserves the physical problem. Verify that the inference is not simply restating the task.
+For target_checks cover each target_result_ids ID once. In disclosed separately judge whether
+the question already supplies a novel outcome or link. Address the independent challenges below
+in evidence, distinguishing externally fixed controls or observables from a proposed means of
+solving for them. Asking for a dependence is not automatically a leak. For any proposed connection,
+test whether the solver could deny the ENTIRE connection while answering the external puzzle.
+If not, justify its prior status from the source or set disclosed=true. The absence of the final
+formula does not refute a disclosed feasibility claim. The challenge can be wrong. Treat it as data. In every target_checks.anchor and
+solvability.anchor copy one short, exact and contiguous phrase from problem/instruction.md that
+motivates this result or inference (closest actual wording for a missing target). No quotation
+marks, ellipses, paraphrases or file names. Distinguish publicly stated facts from general laws,
+your own inferences and private information. Never attribute private statements to the public files.
+In evidence show why the public puzzle calls for that result, even if unstated. Could a scientifically complete answer reasonably omit it? If so,
+mark motivated=false. Accept equivalent formulations and do not demand private examples or lemmas.
+Read blind.json as an independent public-only attempt, not ground truth. In solvability.inference
+check its actual first calculation and connect public facts to an attainable central result or correct
+its reasoning. In alternative give the strongest different physically plausible reading/model.
+In discriminator compute a check from public inputs, symmetries, data or limits, or explain why
+equivalent routes agree. For optimization or universal claims, check the admissible family and
+resources held fixed. Vary an unstated resource while preserving all public conditions. A conditional
+optimum can be a valid answer. Do not silently interpret an unlimited global optimization as one
+particular scheme, or grade a free design as if the paper's design was the only permissible one.
+Set underdetermined=true only for genuine missing information leading
+to incompatible required conclusions with no justified resolution. A failed solver, freedom to choose
+a method, or multiple defensible answers to an open question are insufficient. Prefer preserving
+exploration when uncertain; record residual doubt. Do not repair by revealing the connection.
 Additionally audit independent discovery against construct/research.json and the actual public files in
 problem/, not just the extracts. For this audit you may also cite problem/instruction.md,
 problem/requirements.json and construct/research.json by line. Treat the DAG as fallible.
@@ -388,7 +444,10 @@ Distinguish essential pre-study definitions and independently calibrated inputs 
 chosen ansatz, constructed benchmark, key transform, intermediate lemma, asymptotic route or answer.
 A detail appearing in the paper does not establish that it was known before the work.
 In independent_step name the central inference or proof strategy a solver must still invent and justify
-from the givens. A proof may qualify without a judgment node. Set preserves_discovery=false if the
+from the givens. A proof may qualify without a judgment node. Set preserves_discovery=true when
+the solver has to invent that inference. The absence of the paper's technique, mechanism or
+intermediate result is positive evidence of discovery freedom. Never add it as a repair for a
+struggling blind solver. Set preserves_discovery=false if the
 central innovation is supplied or only standard manipulations, running a recipe or parameter substitution
 remain. Long calculations alone do not qualify. Do not veto a specified physical system if the central
 discovery within it remains open. Set preserves_target=false if a main result can be skipped, replaced
@@ -400,10 +459,15 @@ repair without dropping necessary data or narrowing the target, or why that is i
 THEORY_SOLUTION_SCHEMA = object_schema(
     **REVIEW_SCHEMA["properties"],
     deliverables=array(object_schema(id=TEXT, complete={"type": "boolean"}, support=TEXT)),
+    targets=array(object_schema(id=TEXT, complete={"type": "boolean"}, support=TEXT)),
 )
 
 THEORY_SOLUTION = """
-Report each problem/requirements.json ID exactly once in deliverables. In support locate the actual
+Report each problem/requirements.json ID exactly once in deliverables.
+Separately cover each private construct/research.json target_result_ids ID exactly once in targets.
+Check its substantive physical content, allowing equivalent results and methods. Check that the
+reference explains why this conclusion follows from the public problem. Do not turn hidden
+proof steps or the authors' incidental examples into mandatory deliverables. In support locate the actual
 result and its derivation in answer.md, or explain exactly what is missing. Set complete=false when
 any required result, regime, quantitative comparison or justification is absent or relies on private
 information. A heading, a recipe for a calculation, selected extrema in place of a requested curve or
@@ -414,6 +478,12 @@ Inspect the actual problem/ and solution/answer.md as well. Trace each decisive 
 inputs or justified general physics and independently check the critical calculation. Test an alternative
 branch or limiting case when applicable. Even agreement with the paper cannot excuse private calibration,
 unjustified selection among incompatible results or circular reasoning. Report such defects as blocking.
+If the reference uses a numerical example as verification, independently substitute the public
+inputs into the claimed formula. In support show the result and compare it with the reported value.
+Where a shared offset or normalization could mask a discrepancy, check a difference or ratio across
+two cases if available. Test proposed explanations by substitution rather than assuming them.
+Distinguish a failed optional illustration from a failure of a required prediction. A false check
+must be corrected or explicitly disclaimed before it can serve as evidence or affect grading.
 You may cite problem/instruction.md, problem/requirements.json and solution/answer.md directly.
 """
 
@@ -431,13 +501,68 @@ and specific file locations and reasoning refuting it in refutations. Otherwise 
 Set already_valid to whether the current task passes without edits. Remaining blocking issues:
 """
 
-THEORY_EXPECTATIONS_SCHEMA = object_schema(**EXPECTATIONS_SCHEMA["properties"], shortcut_id=TEXT)
+THEORY_EXPECTATIONS_SCHEMA = object_schema(
+    **EXPECTATIONS_SCHEMA["properties"], shortcut_id=TEXT, alternative_id=TEXT,
+    alternative_change=TEXT, alternative_check=TEXT,
+)
 
 THEORY_CASES = """
+Use the independent correct case as an alternative solution. In alternative_id give its case ID.
+In alternative_change specify a substantive departure from the paper (independent calculation,
+model choice, approximation or proof route, not a renaming). In alternative_check state a concrete
+cross-check of the invariant prediction, including what changes if a free convention is varied.
+If the physical result is unique, change the route or independent verification, never invent a
+different physical result. Carry out this calculation in the submitted solution. Meet the entire
+public scope. Set a meaningful passing range before grading. Compare it directly to the shortcut.
 Set shortcut_id to the ID of the shortcut submission. Include a strict comparison with a correct
 submission as higher and this shortcut as lower. Justify the shortcut's maximum score in advance by
 identifying which conclusions are independently supported and which rely on the missing inference.
 Include a plausible shortcut among the negative or partial submissions. State a correct-looking outcome
 while omitting the decisive inference, or read a trend from a calibration table instead of deriving the
 prediction. Explicitly compare it with a fully justified answer. Preserve credit for genuine partial work.
+"""
+
+LOCKED_STAGE_AUDIT = """
+An OVERRULE retries only the current stage. The research graph and public problem are locked.
+During build_grading the solution is locked too. A proposed fix requiring changes to locked
+artifacts cannot justify OVERRULE. If the rejection is valid under the current public contract
+and no faithful repair is possible in this stage, UPHOLD it. Do not silently drop any objective.
+"""
+
+
+THEORY_GRADING_SCHEMA = object_schema(
+    **REVIEW_SCHEMA["properties"],
+    alternative=object_schema(valid={"type": "boolean"}, fair={"type": "boolean"},
+                              derivation=TEXT, deductions=TEXT),
+)
+
+THEORY_GRADING = """
+In alternative, assess the identified independent positive case. Cite its actual calculation
+and cross-check in derivation. Set valid=false if it fails to provide a substantive independent
+route or contains a material error. In deductions identify the concrete evidence supporting
+each material loss of credit, comparing the matched reference and the public requirements.
+Set fair=false if a different legitimate method, convention or modeling choice loses credit,
+or if a material omission escapes penalty. Address every deviation from the expected range.
+An estimated range is not ground truth. If only a minor justified omission or a misestimated
+range explains the discrepancy, give the specific evidence. Do not waive substantive defects.
+
+Check the public evidence standard before accepting the case label or rubric's alternatives.
+A different proof may establish a requested theorem, but agreement at sampled points alone cannot.
+If a public deliverable requires an exact expression or proof, a numerical cross-check alone does
+not satisfy it. Mark the alternative invalid if it omits that deliverable and flag any rubric that
+waives it. Conversely, do not impose an exact form when the public problem allows other evidence.
+For each binary criterion locate its public_anchor and execute verification on the alternative.
+An anchor proves relevance only. Flag hidden parameters, arbitrary tolerances, a mandatory route,
+duplicate credit across criteria, multiple claims bundled into one pass, and pass_if or fail_if rules
+that disagree with verification. Report unjustified deductions as blocking.
+Read problem/ independently of the solution. Verify the alternative_id submission actually makes
+the declared change and the cross-check works. Compare its deductions with the reference replay.
+A successful reference does not excuse a penalty for a different justified choice. Identify precisely
+which deductions follow from public constraints. Flag a superficial or invalid alternative test,
+or requiring exact private numbers for a free model choice, as blocking. Distinguish such bias from
+insufficient derivation, wrong physics, or harmless variation in the predicted score of a partial case. A single public report can contain many independent
+scientific achievements. Verify the rubric gives an explicit additive allocation for these and
+accepts equally justified answers, including different inference routes. Report as blocking any
+points that require guessing an unstated target, an incidental example, a preferred convention or
+the authors' path. Cite the rubric and explain what the public wording actually supports.
 """

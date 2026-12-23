@@ -112,6 +112,14 @@ physics-bench analysis summary -i grades.jsonl
 
 不打印或写入密钥，也不使用 Codex 订阅登录作为后备。汇总与 IRT 分析均在本地执行。
 
+# Harbor Hub 使用约定
+
+- 默认组织为 `yumeow`。CLI 调用时从 `~/.api_keys` 单独读取 `HARBOR_API_KEY`，仅传给本次 Harbor 进程。不要加载整个凭据文件、打印密钥或将密钥写入项目。检查 `harbor auth status` 时隐藏密钥片段。
+- `HARBOR_API_KEY` 优先于 CLI 登录。若密钥被拒绝，提醒用户从当前 shell 移除该变量，后续命令使用 `env -u HARBOR_API_KEY harbor ...`，重新检查登录状态。不要要求用户在聊天中粘贴密钥。模型密钥由组织在 Hub 设置中管理，按名称选用。
+- MCP 未连接时可使用 CLI 访问 Hub。MCP 使用浏览器 OAuth，保留空的 API Key、Bearer Token 和自定义请求头。连接后用 `harbor_whoami` 核对组织，读取 Hub 数据使用 MCP，先按条件搜索，再按 ID 查看任务、试验或包。
+- 托管任务消耗额度。每次启动前用 `harbor run ... --launch --org yumeow --dry-run` 或不带 `confirm` 的 `harbor_start_job` 展示计划，等待用户明确批准后再启动。取消前也须征得同意。上传默认私有，仅在用户明确要求时添加 `--public` 或 `--share`。
+- 不确定命令或参数时先查阅 [官方文档索引](https://docs.harborframework.com/llms.txt)，再查看 `harbor <command> --help`。开始编写任务、验证器或发布时，向用户推荐[对应的 Harbor 技能](https://docs.harborframework.com/ai-agents)，经同意后再安装。
+
 # 绘图约定
 
 - 使用 jupyter notebook 绘图

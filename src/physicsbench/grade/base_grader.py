@@ -11,7 +11,7 @@ from ..api.gateways import PROVIDER_HELP
 from ..collector.utils import positive_int
 from ..constructor.numeric_grade import grade as score_numeric
 from ..constructor.rediscovery_grade import (PROMPT as _PROMPT, REDISCOVERY as _REDISCOVERY,
-                                              check_scores, check_submission)
+                                              check_scores, check_submission, criterion_ids)
 from ..core import TaskPath
 from ..core.codex_usage import read_codex_usage
 from ..store import now, read_json
@@ -103,7 +103,7 @@ class BaseGrader:
             else:
                 lean = not rediscovery and replay_bundled_lean(work, env, self.timeout, submission=submission)
                 if rediscovery:
-                    instructions = _REDISCOVERY
+                    instructions = _REDISCOVERY + criterion_ids(points, rubric)
                 else:
                     instructions = _LEAN_REPLAY if lean else _REPLAY.format(submission=submission)
                 replay = score_record(work) if lean else None
@@ -118,7 +118,7 @@ class BaseGrader:
                     raise RuntimeError(f"Codex grading failed. {diagnostic.strip()}") from error
                 if replay is None:
                     replay = {"grade": None} if rediscovery else score_record(work)
-                criteria = self._check_scores(result.get("criteria"), points, replay)
+                criteria = self._check_scores(result.get("criteria"), points, replay, rubric)
                 usage = read_codex_usage(log)
 
         metadata_path = run / "metadata.json"

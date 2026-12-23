@@ -55,6 +55,8 @@ def check(work: Path, config: dict) -> dict:
                 if "unsuitable" in public:
                     reply["unsuitable"] = public["unsuitable"]
                     return reply
+                if config.get("judgment_kind") == "research_judgment":
+                    plan.check_theory_brief(public)
                 with TemporaryDirectory(prefix="pb-check-public-") as tmp:
                     plan.render_public(Path(tmp), public, config["material_dir"], config["numeric"], sources=sources,
                                        harbor=config.get("harbor", False))

@@ -20,7 +20,7 @@ from ._review import (CHECKS_FILE, ValidationEvidence, read_rebuttals, read_stag
 from .author_checks import CHECK_COMMAND, CHECKED_ARTIFACTS, package_author_check
 from .base_constructor import BaseConstructor, TaskRejection, UnsuitableResearch, install_grader
 from .construction_plan import (CASES, DERIVATION, PUBLIC, REQUIREMENTS, RESEARCH, RUBRIC,
-                                check_answer, check_cases, check_rubric, read_derivation,
+                                check_answer, check_cases, check_rubric, check_theory_brief, read_derivation,
                                 read_public, read_research, render_public)
 from .research_graph import ResearchGraph
 
@@ -101,6 +101,7 @@ class StagedConstructor(BaseConstructor):
     judgment_kind: str
     research_guide: str
     public_guide = ""
+    public_specifics = prompts.PUBLIC_SPECIFICS
     derivation_guide = ""
     answer_guide = ""
     numeric = False
@@ -309,6 +310,8 @@ class StagedConstructor(BaseConstructor):
         plan = read_public(work, graph, sources, self.measured, numeric=self.numeric)
         if "unsuitable" in plan:
             raise TaskRejection(f"{plan['reason']} ({plan['source_locator']})")
+        if self.judgment_kind == "research_judgment":
+            check_theory_brief(plan)
         render_public(work, plan, self.material_dir, self.numeric, sources=sources, harbor=self.harbor)
         return plan
 
@@ -333,11 +336,15 @@ class StagedConstructor(BaseConstructor):
         write_json(task / RESEARCH, graph.to_dict())
         return graph
 
+    def _prepare_public(self, task: TaskPath, plan: dict, graph: ResearchGraph) -> dict:
+        return plan
+
     def _author_problem(self, task: TaskPath, *, directions: str = "",
                         seed_drafts: dict[str, str] | None = None) -> dict:
         route = self._route()
         graph = self._load_graph(task)
-        public_prompt = prompts.PUBLIC + (prompts.MEASURED_PUBLIC if self.measured else "") + self.public_guide
+        public_prompt = prompts.PUBLIC + self.public_specifics
+        public_prompt += (prompts.MEASURED_PUBLIC if self.measured else "") + self.public_guide
         if self.numeric:
             public_prompt += prompts.NUMERIC_PUBLIC
         plan = self._stage(
@@ -346,6 +353,7 @@ class StagedConstructor(BaseConstructor):
             directions=directions, seed_drafts=seed_drafts,
             check=lambda work: self._public(work, graph, task / "sources"),
         )
+        plan = self._prepare_public(task, plan, graph)
         write_json(task / PUBLIC, plan)
         render_public(task, plan, self.material_dir, self.numeric, harbor=self.harbor)
         if self.harbor:
@@ -405,7 +413,7 @@ class StagedConstructor(BaseConstructor):
         requirements = {row["id"]: row for row in read_json(task.artifact(REQUIREMENTS))}
         rubric = read_json(task.artifact(RUBRIC))
         for criterion in rubric["criteria"]:
-            criterion["deliverable"] = requirements[criterion["id"]]
+            criterion["deliverable"] = requirements[criterion.get("requirement_id", criterion["id"])]
         write_json(task.artifact(RUBRIC), rubric)
         if self.harbor:
             harbor_task.verifier(task)
@@ -432,6 +440,17 @@ class StagedConstructor(BaseConstructor):
         author_fn,
         check_fn,
     ) -> TaskPath:
+        def check_revision():
+            evidence = check_fn(val_root / "attempt_2")
+            if self.judgment_kind == "research_judgment" and stage_key == "problem" and any(
+                not f.startswith("[minor]") for item in evidence for f in item.findings
+            ):
+                # Give the author one last repair before freezing the public contract.
+                feedback = _revision_feedback(stage_key, evidence, "Resolve remaining public contract defects.")
+                author_fn(directions=feedback, seed_drafts=_existing_drafts(task, draft_paths))
+                evidence = check_fn(val_root / "attempt_3")
+            return evidence
+
         prior = read_stage_checks(task).get(stage_key)
         rebuttals = read_rebuttals(task, step_name)
         if isinstance(prior, dict) and prior.get("decision") == "DISCARD" and rebuttals:
@@ -440,7 +459,7 @@ class StagedConstructor(BaseConstructor):
             reason = prior.get("decision_reason", "")
             feedback = _revision_feedback(stage_key, initial_evidence, reason, latest_rebuttal)
             author_fn(directions=feedback, seed_drafts=_existing_drafts(task, draft_paths))
-            post_evidence = check_fn(val_root / "attempt_2")
+            post_evidence = check_revision()
             record_stage_checks(
                 task, stage_key,
                 initial_evidence=initial_evidence,
@@ -479,7 +498,7 @@ class StagedConstructor(BaseConstructor):
         if decision == "REVISE":
             feedback = _revision_feedback(stage_key, initial_evidence, reason)
             author_fn(directions=feedback, seed_drafts=_existing_drafts(task, draft_paths))
-            post_evidence = check_fn(val_root / "attempt_2")
+            post_evidence = check_revision()
             record_stage_checks(
                 task, stage_key,
                 initial_evidence=initial_evidence,

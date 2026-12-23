@@ -86,7 +86,9 @@ to create in sources/. Read each selected attachment to verify what was availabl
 the file contains computed columns or solved outputs. A mixed workbook may also reveal the result; withhold it
 if the solver would see those outputs. Preserve all essential regimes and evidence.
 Never regenerate, interpolate or invent missing measurements, or silently replace them with calculated outputs.
+"""
 
+PUBLIC_SPECIFICS = """
 Before finalizing construct/public.json, run this self-check on every input and objective so the first draft is
 already self-contained and unambiguous:
 1. Reference scales, conventions, and normalizations: for every formula, dimensionless number, empirical relation,
@@ -182,8 +184,9 @@ error. Do not reward repeating a given equation, value, or known trend.
 """
 
 RUBRIC = """
-Read problem/, solution/ and construct/scoring_cases.json. Write grading/rubric.json with one criterion for each
-public requirement ID from problem/requirements.json and positive integer points totaling exactly 100.
+Read problem/, solution/ and construct/scoring_cases.json. Write grading/rubric.json covering each
+public requirement ID from problem/requirements.json with positive integer points totaling exactly 100.
+Use one criterion per requirement unless the discipline specifies private criteria.
 Each criterion has id, points, description, evidence, partial_credit and alternatives. Describe observable
 full and partial credit and accept defensible alternative methods. Preserve the required cases, accuracy and order.
 Do not score copied premises or give full credit to a leading term when a higher-order effect was requested.
