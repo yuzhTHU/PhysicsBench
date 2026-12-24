@@ -1,24 +1,61 @@
-"""Exercise real task packaging, checks and routing. Only the model boundary is scripted."""
+"""Offline workflow tests. Patch only the CLI transport, never the production scoring path."""
+from collections import Counter
 from contextlib import redirect_stdout, redirect_stderr
+from dataclasses import replace
 from io import StringIO
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
 from physicsbench.cli.main import main
-from physicsbench.constructor.constructor_261224 import Constructor, WORKFLOW, artifacts, grading, prompts
-from physicsbench.constructor.constructor_261224.pipeline import STAGES
+from physicsbench.constructor.constructor_261224 import Constructor, WORKFLOW, artifacts, evaluation, grading, prompts
+from physicsbench.constructor.constructor_261224.sessions import Session
 from physicsbench.core import ResearchMetadata, TaskPath
 from physicsbench.store import read_json, write_file, write_json
 
 
-def research():
-    def node(name, role, parents):
-        return dict(id=name, kind=role, depends_on=parents, claim="private discovery", locator="p. 2")
-    return dict(question="Determine response", targets=["t1"], nodes=[
-        node("a", "observation", []), node("b", "decision", ["a"]), node("t1", "result", ["b"])])
+class Scores(unittest.TestCase):
+    def test_session_must_keep_the_same_thread(self):
+        with Session(prompts.HIGH, "high", 30, persistent=True) as session:
+            session.thread = str(uuid4())
+            with patch("subprocess.Popen") as run:
+                process = run.return_value.__enter__.return_value
+                process.returncode = 0
+                data = dict(type="thread.started", thread_id=str(uuid4()))
+                process.communicate.return_value = (json.dumps(data).encode(), b"")
+                with self.assertRaisesRegex(ValueError, "different thread"):
+                    session.execute("test")
+
+    def test_codes_and_cases(self):
+        for code, value in [("22222", 100), ("22000", 40), ("22100", 50), ("12000", 32.5), ("00000", 0)]:
+            self.assertEqual(grading.score(code), value)
+        for bad in ["22220\n", 22100, "11300", "11", "", "12000 "]:
+            with self.assertRaises(ValueError):
+                grading.score(bad)
+        for i in range(39):
+            descriptions, codes = grading.cases(dict(alternative="反号", wrong="混淆"), i)
+            self.assertEqual(len(set(descriptions)), 5)
+            self.assertEqual(sorted(map(grading.score, codes)), [0, 0, 40, 100, 100])
+
+    def test_historical_fits(self):
+        for means, edi, slope, info in [
+            ([16.602564, 40.256410, 80.448718, 96.987179], 164.226502, .273220, .006618),
+            ([13.615385, 24.884615, 54.807692, 77.884615], 168.426545, .184588, .007339),
+            ([8.5, 7.5, 20, 86.5], 171.17, .29297, .019879),
+        ]:
+            fit = evaluation.fit(means)
+            self.assertAlmostEqual(fit["edi"], edi, places=2)
+            self.assertAlmostEqual(fit["slope"], slope, places=5)
+            self.assertAlmostEqual(fit["info"], info, places=5)
+            self.assertEqual(fit["passed"], edi > 170)
+        self.assertEqual(evaluation.fit([0, 0, 100, 100])["status"], "separated")
+        self.assertEqual(evaluation.fit([27.5, 100, 100, 100])["status"], "separated")
+        self.assertEqual(evaluation.fit([50]*4)["status"], "flat")
+        self.assertEqual(evaluation.order(list(range(39)))[:4], [0, 17, 34, 12])
+        self.assertEqual(len(set(evaluation.order(list(range(34))))), 34)
 
 
 class WorkflowTests(unittest.TestCase):
@@ -27,209 +64,185 @@ class WorkflowTests(unittest.TestCase):
         pdf = self.root / "paper.pdf"
         pdf.write_bytes(b"%PDF-1.7\nprivate discovery\n%%EOF")
         self.meta = ResearchMetadata(id="test:1", title="Private", source="local", pdf_path=pdf)
-        self.workspaces = set()
         self.calls = []
-        self.returns = []
-        self.batches = 0
-        self.complete = True
+        self.reject = set()
+        self.reject_problem = set()
+        self.reject_answer = set()
+        self.incomplete = False
+        self.repair = False
         self.bad_guess = False
-        self.decline_answer = False
-        self.enterContext(patch.object(Constructor, "_run_agent", side_effect=self.agent))
+        self.enterContext(patch.object(Session, "execute", autospec=True, side_effect=self.transport))
 
-    def agent(self, work, rules, message, *, extra_args):
-        self.assertNotIn(work, self.workspaces)
-        self.workspaces.add(work)
-        self.assertIn("--no-read-memories", extra_args)
-        names = {p.name for p in work.iterdir()}
-        if message in (prompts.READ, prompts.SOLVE):
-            self.assertEqual(names, {"problem"})
-            self.assertNotIn("private discovery", "".join(p.read_text() for p in work.rglob("*") if p.is_file()))
-            self.assertNotIn("private directions", message)
-        if message.startswith(prompts.EXTRACT):
-            self.assertEqual(names, {"sources"})
-            self.calls.append("extract")
-            reply = dict.fromkeys(("question", "finding", "decision", "inputs"), "independent")
-        elif message == prompts.READ:
-            self.calls.append("read")
-            reply = dict.fromkeys(prompts.READING_FIELDS, "interpretation")
-        elif message == prompts.SOLVE:
-            self.calls.append("solve")
-            reply = dict(complete=self.complete, solution="independent", checks="limit")
-        elif message == prompts.CASES:
-            self.assertEqual(names, {"sources", "problem"})
-            self.calls.append("cases")
-            self.batches += 1
-            reply = {}
-            for key, total in zip(grading.KINDS, (100, 100, 50, 0, 20), strict=True):
-                reply[key] = dict(submission=f"report {self.batches} {key} {total}",
-                                  minimum=total, maximum=total, reason="evidence")
-        elif message == prompts.JUDGE:
-            self.assertEqual(names, {"submission.md", "problem", "solution", "rubric.json"})
-            report = (work / "submission.md").read_text()
-            self.calls.append(report)
-            fraction = int(report.split()[-1]) / 100
-            if self.bad_guess and "guess" in report:
-                fraction = 1
-            reply = dict(criteria=[dict(id=k, score=v*fraction, reason="observed")
-                                   for k, v in prompts.WEIGHTS.items()])
-        elif message.startswith("Independently audit the answer"):
-            self.calls.append("audit rejection")
-            reply = dict(return_to="problem", evidence="r1 needs units", fix="repair evidence")
-        elif message.startswith(prompts.REVIEW):
-            stage = message.split("Stage: ")[1].split(".")[0]
-            self.calls.append("audit " + stage)
-            checks = json.loads(message.split("\nHost checks:")[0].splitlines()[-1])
-            reply = {key: dict(passed=True, return_to=stage, evidence="p. 2", fix="none") for key in checks}
-            if self.returns and self.returns[0][0] == stage:
-                _, target = self.returns.pop(0)
-                reply[next(iter(checks))].update(passed=False, return_to=target, fix="repair evidence")
+    def test_formula_is_not_a_link_and_unavailable_inputs_are_still_blocked(self):
+        task = self.root / "draft"
+        text = artifacts.problem(task, dict(statement="𝒵=exp[−W/(k_BT)](∑_{j,n}exp[−ε/(k_BT)])^N"))
+        self.assertIn("] (∑", text)
+        self.assertEqual((task / "problem/statement.md").read_text().strip(), text)
+        for statement in ["Use solution/answer.md", "exp[file](missing.md)", "[link](https://example.org)"]:
+            with self.assertRaises(ValueError):
+                artifacts.problem(task, dict(statement=statement))
+
+    def transport(self, session, message):
+        args = session.command()
+        if session.turn == 1:
+            self.assertNotIn("resume", args)
+            self.assertIn("--no-read-memories", args)
+            self.assertIn("--no-subagents", args)
+            session.thread = str(uuid4())
         else:
-            stage = next(k for k in STAGES if message.startswith(prompts.AUTHOR[k]))
-            self.calls.append(stage)
-            if "repair evidence" in message:
-                self.assertIn("previous.json", names)
-            if stage == "source":
-                reply = research()
-            elif stage == "problem":
-                write_file(work / "data/obs.csv", "x\n3\n")
-                reply = dict(statement="Use data/obs.csv", disclosure=[dict(node="a", basis="private discovery")],
-                             mapping={"r1": ["t1"]}, requirements=[dict(id="r1", request="Find the response")])
-            elif stage == "answer":
-                if self.decline_answer:
-                    self.decline_answer = False
-                    return dict(status="unsuitable", msg="Missing units")
-                write_file(work / "replay.py", "print(3**2)")
-                reply = dict(items=[dict(id="r1", derivation="square", result="9", verification="test",
-                                         limits="small", locator="page 2")])
+            self.assertEqual(args[-3:], ["resume", session.thread, "-"])
+            self.assertNotIn("--no-subagents", args)
+        path = session.work / f"turn_{session.turn}"
+        ids, prompt = message.split("本轮题号 ")[1].split("\n", 1)
+        ids = ids.split(", ")
+        ctx = read_json(path / "context.json") if (path / "context.json").exists() else {}
+        role = next(r for r in ["SCREEN", "DRAFT", "READ", "EDIT", "SOLVE", "REFERENCE", "EXPERIMENT",
+                                "ADJUDICATE", "RUBRIC", "AUDIT", "CASES", "JUDGE", "EXAM"]
+                    if prompt.startswith(getattr(prompts, r)))
+        self.calls.append((role, session.model, session.effort, session.thread, ids))
+        if role in ("READ", "SOLVE", "EXAM"):
+            self.assertEqual({f.name for f in path.iterdir()}, set(ids))
+            self.assertNotIn("private discovery", "".join(f.read_text() for f in path.rglob("*") if f.is_file()))
+            self.assertNotIn("private directions", prompt)
+        result = {}
+        for k in ids:
+            if role == "SCREEN":
+                self.assertTrue((path / k / "sources/reference.pdf").exists())
+                row = dict(decision="keep", evidence="p. 1", task="question")
+            elif role == "DRAFT":
+                row = dict(action="drop" if k in self.reject else "keep",
+                           statement="Known observations x=3. Find response", evidence="p. 2")
+            elif role == "READ":
+                row = dict(ok=True, reading="interpretation", evidence="yes")
+            elif role == "EDIT":
+                row = dict(action="drop" if k in self.reject_problem else "keep", evidence="yes")
+                if self.repair and k == "C01":
+                    row.update(action="revise", statement="Revised question")
+                    self.repair = False
+            elif role == "SOLVE":
+                row = dict(complete=not self.incomplete, solution="work", checks="numerical")
+            elif role == "REFERENCE":
+                row = dict(answer="9", checks="limit")
+            elif role in ("AUDIT", "EXPERIMENT"):
+                row = dict(ok=True, evidence="checked")
+            elif role == "ADJUDICATE":
+                row = dict(action="drop" if k in self.reject_answer else "keep",
+                           answer="3 squared is 9", evidence="limit")
+            elif role == "RUBRIC":
+                row = dict(criteria={k: k for k in prompts.WEIGHTS}, alternative="反号", wrong="混淆")
+            elif role == "CASES":
+                self.assertEqual(ctx[k].keys(), {"statement", "cases"})
+                codes = []
+                for s in ctx[k]["cases"]:
+                    if s.startswith("原解"):
+                        codes.append("22222")
+                    elif s.startswith("只保留"):
+                        codes.append("22000")
+                    else:
+                        codes.append("11111" if self.bad_guess else "00000")
+                row = dict(codes=codes, evidence="summary only")
+            elif role == "EXAM":
+                row = dict(answer=("10000", "01000", "22000", "22212")[list(evaluation.ECI).index(session.model)])
             else:
-                reply = dict(criteria=[dict(id=k, points=v, requirements=["r1"], description=k,
-                                            full="correct", partial="some", zero="absent", alternatives="valid")
-                                       for k, v in prompts.WEIGHTS.items()])
-        write_json(work / "result.json", reply)
-        return {"status": "ready", "msg": "ok"}
+                code = ctx[k]["submission"] if ctx else (path / "submission.md").read_text()
+                row = dict(code=code, reason="observed")
+            result[k] = row
+        write_json(path / "result.json", result)
+        return "OK"
 
-    def build(self, **options):
-        return Constructor("theoretical_physics", output=self.root / "tasks",
-                           prompt="private directions", **options).construct(self.meta)
+    def build(self, counts=(1, 0, 0), **kwargs):
+        papers = [replace(self.meta, id=f"{label}{i}", task_types=(label,))
+                  for label, count in zip(prompts.LABELS, counts, strict=True) for i in range(count)]
+        agent = Constructor("mixed", output=self.root / "tasks", prompt="private directions", **kwargs)
+        results = agent.construct_many(papers)
+        self.run_dir = agent.last_run
+        return results
 
-    def test_cli_all_disciplines_and_calibrated_grader(self):
-        path = self.root / "meta.json"
-        write_json(path, dict(self.meta.to_dict(), pdf_path="paper.pdf"))
-        for kind in prompts.DISCIPLINES:
-            with redirect_stdout(StringIO()) as out:
-                self.assertEqual(main(["construct", kind, "--workflow", WORKFLOW, "-i", str(path),
-                                       "-o", str(self.root / "tasks")]), 0)
-            task = TaskPath(out.getvalue().strip())
+    def test_full_historical_batch_shape_and_isolation(self):
+        self.repair = True
+        self.reject = {f"{p}{n:02d}" for p, first, last in (("T", 30, 34), ("C", 13, 33), ("E", 6, 33))
+                       for n in range(first, last+1)}
+        self.reject_problem = {f"T{n}" for n in range(24, 30)}
+        self.reject_answer = {"T02"}
+        batch_results = self.build((34, 33, 33))
+        results = [item for item in batch_results if not isinstance(item, dict)]
+        self.assertEqual(len(results), 39)
+        for task in results:
             self.assertEqual(len(task.validate()), 5)
-            history = read_json(task / "construct/workflow.json")["history"]
-            self.assertEqual([r["stage"] for r in history], list(STAGES))
-            self.assertEqual((task / "solution/replay.py").exists(), kind != "theoretical_physics")
-            submission = self.root / "submission.md"
-            write_file(submission, "report actual 50")
-            with patch("sys.argv", ["grade.py", str(submission)]), redirect_stdout(StringIO()) as result:
-                grading.main(task)
-            self.assertEqual(json.loads(result.getvalue())["score"], 50)
+        child = [r for r in self.calls if r[2] == "medium"]
+        self.assertEqual(len(set(r[3] for r in child)), 19)
+        self.assertEqual(Counter(r[0] for r in child),
+                         dict(SCREEN=3, READ=7, SOLVE=6, EXPERIMENT=1, AUDIT=1, CASES=1))
+        self.assertEqual([len(r[4]) for r in child if r[0] == "SOLVE"], [8, 8, 6, 6, 6, 6])
+        self.assertEqual([len(r[4]) for r in child if r[0] == "READ"], [29]*3 + [40]*3 + [1])
+        self.assertEqual([r[4] for r in child if r[0] == "READ"][-1], ["C01"])
+        self.assertEqual(Counter(r[1] for r in child if r[0] == "READ"),
+                         {prompts.ASTRA: 3, prompts.SOL: 2, prompts.HIGH: 2})
+        self.assertEqual(len({r[3] for r in self.calls if r[2] == "high"}), 1)
+        summary = read_json(self.run_dir / "summary.json")
+        self.assertEqual(summary["counts"], dict(input=100, source=46, problem=40, answer=39, grading=39))
+        self.assertEqual(summary["by_domain"]["grading"], dict(T=22, C=12, E=5))
+
+    def test_cli_published_grader_and_freeze(self):
+        meta = self.root / "meta.json"
+        write_json(meta, dict(self.meta.to_dict(), pdf_path="paper.pdf"))
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(main(["construct", "theoretical_physics", "--workflow", WORKFLOW,
+                                   "-i", str(meta), "-o", str(self.root / "batch")]), 0)
+        task = TaskPath(out.getvalue().strip())
+        self.assertEqual(read_json(task / "construct/workflow.json")["reasoning_effort"], "high")
+        submission = self.root / "submission.md"
+        write_file(submission, "12000")
+        with patch("sys.argv", ["grade.py", str(submission)]), redirect_stdout(StringIO()) as result:
+            grading.main(task)
+            self.assertEqual(json.loads(result.getvalue())["score"], 32.5)
             write_file(task / "grading/rubric.json", "{}")
-            with patch("sys.argv", ["grade.py", str(submission)]), self.assertRaisesRegex(ValueError, "Frozen"):
+            with self.assertRaisesRegex(ValueError, "Frozen"):
                 grading.main(task)
-        self.assertEqual(self.calls.count("read"), 9)
-        self.assertEqual(self.calls.count("solve"), 3)
 
-    def test_return_to_source_and_problem_reblind(self):
-        self.returns = [("problem", "source"), ("answer", "problem")]
-        task = self.build()
-        self.assertTrue(task.is_dir())
-        self.assertEqual(self.calls.count("extract"), 2)
-        self.assertEqual(self.calls.count("read"), 9)
-        self.assertEqual(self.calls.count("solve"), 2)
-        self.assertEqual(self.calls.count("grading"), 1)
-
-    def test_replay_before_new_cases(self):
-        self.returns = [("grading", "grading")]
-        task = self.build()
-        self.assertTrue(task.is_dir())
-        self.assertEqual(self.calls.count("report 1 full 100"), 2)
-        self.assertEqual(self.calls[-7], "cases")
-        self.assertEqual(self.calls[-8], "report 1 guess 20")
-        self.assertEqual(self.batches, 2)
-
-    def test_changed_problem_invalidates_banks(self):
-        self.returns = [("grading", "problem")]
-        self.assertTrue(self.build().is_dir())
-        self.assertEqual(self.calls.count("report 1 full 100"), 1)
-        self.assertEqual(self.calls.count("solve"), 2)
-        self.assertEqual(self.calls.count("read"), 6)
-
-    def test_incomplete_blind_solution_cannot_pass(self):
-        self.complete = False
-        result = self.build(max_revisions=1)
-        self.assertIn("incomplete", result["msg"])
-        self.assertEqual(self.calls.count("solve"), 2)
-        self.assertNotIn("grading", self.calls)
-        self.assertFalse(list((self.root / "tasks").iterdir()))
-
-    def test_lucky_guess_blocks_even_when_reviewer_passes(self):
-        self.bad_guess = True
-        rejection = self.build(max_revisions=0)
-        self.assertIn("must outrank guess", rejection["msg"])
-        self.assertFalse(list((self.root / "tasks").iterdir()))
-
-    def test_tool_failure_aborts_and_no_draft_is_published(self):
-        with patch.object(Constructor, "_run_agent", side_effect=TimeoutError("timeout")):
-            with self.assertRaises(TimeoutError):
-                self.build()
-        self.assertFalse(list((self.root / "tasks").iterdir()))
-
-    def test_rejects_bad_graph_and_leaks(self):
-        graph = research()
-        graph["nodes"][1]["depends_on"] = ["t1"]
-        with self.assertRaises(ValueError):
-            artifacts.graph(graph, "theoretical_physics")
-        plan = dict(statement="Use solution/answer.md", requirements=[dict(id="r1", request="test")],
-                    mapping={"r1": ["t1"]}, disclosure=[dict(node="a", basis="input")])
-        with self.assertRaisesRegex(ValueError, "outside"):
-            artifacts.problem(plan, research(), self.root, "theoretical_physics")
-        plan["disclosure"][0]["node"] = "b"
-        with self.assertRaisesRegex(ValueError, "disclose"):
-            artifacts.problem(plan, research(), self.root, "theoretical_physics")
-
-    def test_defaults_and_invalid_options(self):
-        agent = Constructor("theoretical_physics")
-        self.assertEqual(agent.output, Path("output", WORKFLOW).resolve())
-        self.assertEqual((agent.model, agent.reasoning_effort), ("gpt-6.3-astra", "medium"))
-        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
-            main(["construct", "experimental_physics", "--max-revisions", "3"])
-
-    def test_author_rejection_audited_and_repaired(self):
-        self.decline_answer = True
-        task = self.build()
-        self.assertTrue(task.is_dir())
-        self.assertIn("audit rejection", self.calls)
-        self.assertEqual(self.calls.count("read"), 6)
-        self.assertEqual(self.calls.count("answer"), 2)
-
-    def test_missing_experimental_measurements(self):
-        plan = dict(statement="Measure response", requirements=[dict(id="r1", request="test")],
-                    mapping={"r1": ["t1"]}, disclosure=[dict(node="a", basis="input")])
-        with self.assertRaisesRegex(ValueError, "measurements"):
-            artifacts.problem(plan, research(), self.root, "experimental_physics")
-
-    def test_rejects_unavailable_and_unscored_requirements(self):
-        draft = dict(criteria=[dict(id=k, points=v, requirements=["r1"], description=k, full="full",
-                                   partial="partial", zero="zero", alternatives="other")
-                               for k, v in prompts.WEIGHTS.items()])
-        with self.assertRaisesRegex(ValueError, "Unscored"):
-            artifacts.rubric(draft, {"r1", "r2"})
-        draft["criteria"][0]["requirements"] = ["hidden"]
-        with self.assertRaisesRegex(ValueError, "public"):
-            artifacts.rubric(draft, {"r1"})
-
-    def test_cli_rejection_then_success(self):
-        self.returns = [("source", "discard")]
-        stream = "\n".join(json.dumps(dict(self.meta.to_dict(), id=k)) for k in ("first", "second"))
+    def test_mixed_cli_rejection_and_success(self):
+        self.reject = {"T01"}
+        stream = "\n".join(json.dumps(dict(self.meta.to_dict(), id=k, task_types=[k]))
+                           for k in prompts.LABELS)
         with (patch("sys.stdin", StringIO(stream)), redirect_stdout(StringIO()) as out,
               redirect_stderr(StringIO()) as err):
-            main(["construct", "theoretical_physics", "--workflow", WORKFLOW, "-o", str(self.root / "batch")])
+            main(["construct", "mixed", "-o", str(self.root / "batch")])
         self.assertFalse(json.loads(err.getvalue())["ok"])
-        self.assertIn("second", out.getvalue())
-        self.assertEqual(len(list((self.root / "batch").iterdir())), 1)
+        self.assertEqual(len(out.getvalue().splitlines()), 2)
+        self.assertEqual(sum(r[0] == "READ" for r in self.calls), 3)
+
+    def test_incomplete_retried_only_at_answer(self):
+        self.incomplete = True
+        result, = self.build(max_revisions=1)
+        self.assertEqual(result["stage"], "answer")
+        self.assertEqual(sum(r[0] == "SOLVE" for r in self.calls), 2)
+        self.assertFalse(any(r[0] == "RUBRIC" for r in self.calls))
+
+    def test_guess_rejected_and_no_publication(self):
+        self.bad_guess = True
+        result, = self.build(max_revisions=1)
+        self.assertEqual(result["stage"], "grading")
+        self.assertEqual(sum(r[0] == "CASES" for r in self.calls), 2)
+        self.assertEqual([d.name for d in (self.root / "tasks").iterdir()], ["_runs"])
+
+    def test_timeout_is_not_scientific_rejection(self):
+        with patch.object(Session, "execute", side_effect=TimeoutError("timeout")):
+            with self.assertRaises(TimeoutError):
+                self.build()
+        self.assertEqual([d.name for d in (self.root / "tasks").iterdir()], ["_runs"])
+
+    def test_optional_exam_context_and_fresh_retests(self):
+        self.build((0, 14, 0), evaluate=True)
+        items = [r for r in self.calls if r[0] == "EXAM"]
+        self.assertEqual(len({r[3] for r in items}), 24)
+        self.assertEqual(sum(len(r[4]) for r in items), 14*4 + 13*20)
+        result = read_json(self.run_dir / "irt.json")
+        self.assertEqual(len(result["selected"]), 13)
+        self.assertEqual(len(result["confirmation"]["items"]), 13)
+        self.assertEqual(len({r[3] for r in self.calls if r[0] in ("DRAFT", "JUDGE")}), 1)
+
+    def test_invalid_options(self):
+        with self.assertRaisesRegex(ValueError, "task_types"):
+            Constructor("mixed").construct(self.meta)
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            main(["construct", "experimental_physics", "--evaluate"])

@@ -46,7 +46,7 @@ arXiv 通过项目的 `OpenRouterAPI` 调用 `qwen/qwen3.6-flash`，可用 `phys
 
 ## Step 2 · Task Construction
 
-使用四步构造、独立盲解和五维评分时，加入 `--workflow constructor_261224`。见[精简运行说明](physicsbench/constructor/constructor_261224/README.md)。以下为原有默认工作流。
+用同一主控批量制题、分组盲解和五维三级评分时，单学科加入 `--workflow constructor_261224`，跨学科用 `physics-bench construct mixed -i papers.jsonl`。四模型评测通过 `--evaluate` 开启。见[精简运行说明](physicsbench/constructor/constructor_261224/README.md)。以下为原有默认工作流。
 
 `construct` 使用一个出题 Agent 将一条 `ResearchMetadata` 写成候选题包 `TaskPath`。从仓库根目录激活 `venv/`，使用已登录的 Codex CLI。默认制题模型为 `gpt-6.2-sol`，思考强度为 `max`。每次制题的默认时限为 40 分钟，可用 `--timeout 秒数` 调整。
 

@@ -12,36 +12,48 @@ from ._jsonl import open_input, read_articles
 def register(commands):
     parser = commands.add_parser("construct", help=__doc__)
     kinds = parser.add_subparsers(dest="kind", required=True)
-    for name, cls in CONSTRUCTORS.items():
+    for name, cls in {**CONSTRUCTORS, "mixed": Constructor}.items():
+        if name == "mixed":
+            kind = kinds.add_parser(name, parents=[cls.get_parser()])
+            kind.add_argument("--workflow", choices=(WORKFLOW,), default=WORKFLOW)
+            kind.add_argument("--no-supplements", dest="supplements", action="store_false")
+            continue
         kind = kinds.add_parser(name, parents=[cls.get_parser()])
         kind.set_defaults(output=None, model=None, reasoning_effort=None, include_data=None,
                           supplements=None)
         kind.add_argument("--no-supplements", dest="supplements", action="store_false", default=None)
         kind.add_argument("--workflow", choices=("default", WORKFLOW), default="default")
+        kind.add_argument("--evaluate", action="store_true", help="Run four-model IRT-Fixed and independent confirmation")
         kind.add_argument("--max-revisions", type=int, help=f"Total feedback returns for {WORKFLOW} (default 3)")
 
 
 def run(kind: str, input: Path | None, no_print_path: bool, workflow="default",
-        max_revisions=None, **options) -> None:
+        max_revisions=None, evaluate=False, **options) -> None:
     options = {k: v for k, v in options.items() if v is not None}
     if workflow == WORKFLOW:
-        constructor = Constructor(kind, max_revisions=3 if max_revisions is None else max_revisions, **options)
+        constructor = Constructor(kind, max_revisions=3 if max_revisions is None else max_revisions,
+                                  evaluate=evaluate, **options)
     else:
-        if max_revisions is not None:
-            raise ValueError(f"--max-revisions requires --workflow {WORKFLOW}")
+        if max_revisions is not None or evaluate:
+            raise ValueError(f"--max-revisions and --evaluate require --workflow {WORKFLOW}")
         constructor = CONSTRUCTORS[kind](**options)
-    count = 0
-    with open_input(input) as stream:
+
+    def records(stream):
         for record in read_articles(stream):
             if input and input != Path("-"):
                 relative = {name: input.resolve().parent / p for name in ("pdf_path", "source_path")
                             if (p := getattr(record, name)) and not p.is_absolute()}
                 record = replace(record, **relative)
-            result = constructor.construct(record)
+            yield record
+
+    count = 0
+    with open_input(input) as stream:
+        articles = records(stream)
+        results = (constructor.construct_many(articles) if workflow == WORKFLOW
+                   else map(constructor.construct, articles))
+        for result in results:
             count += 1
             if isinstance(result, dict):
-                if workflow == WORKFLOW:
-                    result = {"id": record.id, **result}
                 print(json.dumps(result, ensure_ascii=False), flush=True,
                       file=sys.stderr if workflow == WORKFLOW else sys.stdout)
             elif not no_print_path:

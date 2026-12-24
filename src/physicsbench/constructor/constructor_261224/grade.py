@@ -1,4 +1,4 @@
-"""Run this task's calibrated judge with the installed PhysicsBench package."""
+"""Score one response using the five-dimension, three-level rule."""
 from pathlib import Path
 
 from physicsbench.constructor.constructor_261224.grading import main
