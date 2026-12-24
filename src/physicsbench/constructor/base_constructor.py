@@ -103,10 +103,10 @@ class BaseConstructor(ABC):
             finally:
                 os.close(fd)
 
-    def _run_agent(self, task, instructions, message, *, env=None):
+    def _run_agent(self, task, instructions, message, *, env=None, extra_args=()):
         statuses = ["ready", "unsuitable", "error"]
         command = ["codex", "-a", "never", "exec", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
-                   "--sandbox", "workspace-write",
+                   "--sandbox", "workspace-write", *extra_args,
                    "--disable", "apps", "--disable", "browser_use", "--color", "never",
                    "-C", str(task), "-m", self.model, "-c", "model_reasoning_effort=" + json.dumps(self.reasoning_effort),
                    "-c", "developer_instructions=" + json.dumps(instructions, ensure_ascii=False)]
