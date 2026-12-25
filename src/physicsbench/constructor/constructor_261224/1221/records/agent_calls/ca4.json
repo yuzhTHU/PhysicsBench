@@ -1,0 +1,22 @@
+[
+  {
+    "line": 15,
+    "redacted": true,
+    "input": "text(await tools.exec_command({cmd:`python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'`,sandbox_permissions:\"require_escalated\",justification:\"只读公开题面盲答\",max_output_tokens:7000}));\n"
+  },
+  {
+    "line": 23,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B - <<'PY'\\nimport numpy as np\\nfrom math import comb\\nfrom scipy.integrate import solve_bvp\\nN=7;p=.7;b=-.5;th=.37;F=0\\nfor k in range(N+1):\\n P=p**(N-k)*(1-p)**k;Q=p**k*(1-p)**(N-k);w=P+Q;a=N-k+b*k;c=k+b*(N-k)\\n r=(P*np.exp(1j*a*th)+Q*np.exp(-1j*c*th))/w;d=(1j*a*P*np.exp(1j*a*th)-1j*c*Q*np.exp(-1j*c*th))/w\\n F+=comb(N,k)*w*(abs(d)**2+(np.real(r.conjugate()*d))**2/(1-abs(r)**2))/2\\nprint('QFI',F)\\nfor q in [.01,.02,.1,.18]:\\n vals=[]\\n for N in [8,16,32]:\\n  th=np.arange(8192)*2*np.pi/8192;z=np.exp(1j*th)+q*np.exp(-1j*th);w=abs(1-q*np.exp(-2j*th));B=[np.ones_like(z)]\\n  for j in range(1,N):B.append(np.exp(1j*j*th)+q**j*np.exp(-1j*j*th))\\n  B=np.array(B);G=(B*w)@B.conj().T/len(th);vals.append(np.linalg.slogdet(G)[1])\\n print('ellipse',q,vals)\\ndef fun(t,Y):\\n x,y,vx,vy=Y;D=np.cosh(y)-.5*np.cos(x);bx=np.sinh(y)/D;by=-.5*np.sin(x)/D\\n bxx=-.5*np.sinh(y)*np.sin(x)/D**2;bxy=(1-.5*np.cosh(y)*np.cos(x))/D**2\\n byx=(-.5*np.cos(x)*D+.25*np.sin(x)**2)/D**2;byy=.5*np.sin(x)*np.sinh(y)/D**2\\n # acceleration=(J-JT)v+JT*b\\n return np.array([vx,vy,(bxx*bx+byx*by)+(bxy-byx)*vy,(bxy*bx+byy*by)+(byx-bxy)*vx])\\nfor T in [.01,.1,.5,1.]:\\n ts=np.linspace(0,T,1001);Y=np.array([2*np.pi*ts/T,np.zeros_like(ts),np.full_like(ts,2*np.pi/T),np.zeros_like(ts)])\\n sol=solve_bvp(fun,lambda a,b:np.array([a[0],a[1],b[0]-2*np.pi,b[1]]),ts,Y,tol=1e-8,max_nodes=20000)\\n ts=np.linspace(0,T,20001);x,y,vx,vy=sol.sol(ts);D=np.cosh(y)-.5*np.cos(x);cost=np.trapz((vx-np.sinh(y)/D)**2+(vy+.5*np.sin(x)/D)**2,ts);length=np.trapz(np.hypot(vx,vy),ts)\\n print('path',T,sol.status,sol.sol(T/2)[1],length,cost,sol.rms_residuals.max())\\nPY\",\"max_output_tokens\":1500,\"yield_time_ms\":1000}));\n"
+  },
+  {
+    "line": 30,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B - <<'PY'\\nimport numpy as np\\nfrom scipy.integrate import solve_bvp,quad\\n\\ndef fun(t,Y):\\n x,y,vx,vy=Y;D=np.cosh(y)-.5*np.cos(x);bx=np.sinh(y)/D;by=-.5*np.sin(x)/D\\n bxx=-.5*np.sinh(y)*np.sin(x)/D**2;bxy=(1-.5*np.cosh(y)*np.cos(x))/D**2;byx=(-.5*np.cos(x)*D+.25*np.sin(x)**2)/D**2;byy=.5*np.sin(x)*np.sinh(y)/D**2\\n return np.array([vx,vy,bxx*bx+byx*by+(bxy-byx)*vy,bxy*bx+byy*by+(byx-bxy)*vx])\\nfor T in [.01,.1,.5,1.]:\\n ts=np.linspace(0,T,501);Y=np.array([2*np.pi*ts/T,np.zeros_like(ts),np.full_like(ts,2*np.pi/T),np.zeros_like(ts)])\\n sol=solve_bvp(fun,lambda a,b:np.array([a[0],a[1],b[0]-2*np.pi,b[1]]),ts,Y,tol=1e-8,max_nodes=20000)\\n ts=np.linspace(0,T,20001);x,y,vx,vy=sol.sol(ts);D=np.cosh(y)-.5*np.cos(x)\\n print(T,sol.status,sol.sol(T/2)[1],np.trapezoid(np.hypot(vx,vy),ts),np.trapezoid((vx-np.sinh(y)/D)**2+(vy+.5*np.sin(x)/D)**2,ts),sol.rms_residuals.max())\\nfor l in [2,4,6]:\\n r2=(lambda r:2*r*r-1) if l==2 else (lambda r:r*r) if l==4 else lambda r:0\\n r4=(lambda r:6*r**4-6*r*r+1) if l==4 else lambda r:4*r**4-3*r*r\\n print('leak',l,2*quad(lambda r:r*(.15**2/4*r2(r)**2+.1**2/4*r4(r)**2),0,.85)[0]/(1+.15**2/6+.1**2/10))\\nPY\",\"max_output_tokens\":1200,\"yield_time_ms\":1000}));\n"
+  },
+  {
+    "line": 39,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B - <<'PY'\\nimport numpy as np\\nfrom numpy.polynomial import Polynomial as P\\nx=P([0,1])\\nfor m in [1,-1]:\\n n=m-2;D=(x+2)**2-n*n;E=x*x-n*n;poly=30*(m*(x+2)-D)*(E+m*x)-D*E\\n print(m,poly.roots())\\nPY\",\"max_output_tokens\":1000}));\n"
+  }
+]

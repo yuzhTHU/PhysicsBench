@@ -1,0 +1,57 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "text((await tools.exec_command({cmd:`python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'`,sandbox_permissions:\"require_escalated\",justification:\"允许只读公开题面盲答吗？\",max_output_tokens:7000})).output)\n"
+  },
+  {
+    "line": 23,
+    "redacted": false,
+    "input": "store(\"\",\"async (src)=>text(await tools.exec_command({cmd:`python3 -B <<'PY'\\nimport numpy as np\\n${src}\\nPY`,yield_time_ms:1000}))\")\nawait eval(load(\"\"))(`from scipy.stats import rankdata\nfor L in (64,128):\n for seed in (41,42,43):\n  E=np.random.default_rng(seed).random((L+1,2048+L))\n  D=E[0,None,L//2:-L//2].T; B=[]; t=np.arange(2048)\n  for i in range(1,L+1):\n   m=min(i,L-i); a=np.pad(D,((0,0),(2,2)),constant_values=np.inf); j=D.shape[1]//2+2-m\n   z=np.stack([a[:,k:k+2*m+1] for k in range(j-1,j+2)])\n   B.append(z.argmin(0).astype('i1')-1);D=z.min(0)+E[i,t[:,None]+L//2+np.arange(-m,m+1)]\n  H=[0*t]\n  for i in range(L,0,-1):H.append(H[-1]+B[i-1][t,H[-1]+min(i,L-i)])\n  H=np.array(H[::-1]); y=np.convolve((np.diff(H.sum(0))+L>=L**(5/3)/2),np.ones(5),'valid')>0\n  print(L,seed,y.sum(),*[(rankdata(x[:-5])[y].mean()-(y.sum()+1)/2)/(~y).sum() for x in (H.std(0),-H[L//8]-H[-1-L//8])],flush=True)`)\n"
+  },
+  {
+    "line": 30,
+    "redacted": false,
+    "input": "await eval(load(\"\"))(`from scipy.integrate import solve_bvp\nfor T in [.01,.1,1,.5]:\n def f(t,z):\n  x,y,a,b=z; d=np.cosh(y)-.5*np.cos(x); X=np.sinh(y)/d;Y=-.5*np.sin(x)/d\n  curl=1-X*X-Y*Y+.0 # lap log d = (cosh+.5cos)/d - ...\n  curl=.75/d**2\n  return np.array([a,b,T*T*.5*np.sin(x)*curl/d-T*b*curl,T*T*np.sinh(y)*curl/d+T*a*curl])\n for n in [201,801]:\n  t=np.linspace(0,1,n);s=solve_bvp(f,lambda l,r:[l[0],l[1],r[0]-2*np.pi,r[1]],t,[2*np.pi*t,t*0,t*0+2*np.pi,t*0],tol=1e-8)\n  x,y,a,b=s.sol(t);d=np.cosh(y)-.5*np.cos(x)\n  from scipy.integrate import simpson\n  print(T,y[n//2],simpson(np.hypot(a,b),x=t),simpson((a-T*np.sinh(y)/d)**2+(b+T*.5*np.sin(x)/d)**2,x=t)/T,s.rms_residuals.max(),s.sol(0)[:2])\nimport sympy as S\nr=S.symbols('r')\nfor m in [1,-1]:\n l=2-m;D=r**2-l*l;F=(r+2)**2-l*l\n print(S.nroots(D*F-30*(m*(r+2)-F)*(D+m*r)))\nfrom math import comb\nfor p,b in [(.6,-1),(.6,-1.5),(.7,-.5)]:\n n=7;ans=0\n for j in range(4):\n  a=p**j*(1-p)**(n-j);c=p**(n-j)*(1-p)**j;u=j+b*(n-j);v=n-j+b*j\n  z=a*np.exp(.37j*u)+c*np.exp(-.37j*v);h=1j*(a*u*np.exp(.37j*u)-c*v*np.exp(-.37j*v))\n  ans+=comb(n,j)*(abs(h)**2+(0 if b==-1 else (h*z.conjugate()).real**2/((a+c)**2-abs(z)**2)))/(a+c)\n print(ans)\nfor l in [2,4,6]:\n print(sum(a*a/4*__import__('scipy').integrate.quad(lambda x:__import__('scipy').special.eval_jacobi((m-abs(l-m))//2,0,abs(l-m),2*x-1)**2*x**abs(l-m),0,.85**2)[0] for a,m in [(.15,2),(.1,4)] if l<=2*m)/(1+.15**2/6+.01/10))\nfor A in [[0,1,3],range(5)]:\n print([tuple(i for i in range(3) if (q-i)%7 in A) for q in range(7)])`)\n"
+  },
+  {
+    "line": 37,
+    "redacted": false,
+    "input": "await eval(load(\"\"))(`from scipy.integrate import solve_bvp,simpson\nfor T in [.01,.1,1,.5]:\n def f(t,z):\n  x,y,a,b=z; d=np.cosh(y)-.5*np.cos(x);c=.75/d**2\n  return np.array([a,b,T*T*.5*np.sin(x)*c/d+T*b*c,T*T*np.sinh(y)*c/d-T*a*c])\n for n in [201,801]:\n  t=np.linspace(0,1,n);s=solve_bvp(f,lambda l,r:[l[0],l[1],r[0]-2*np.pi,r[1]],t,[2*np.pi*t,t*0,t*0+2*np.pi,t*0],tol=1e-8,max_nodes=20000)\n  x,y,a,b=s.sol(t);d=np.cosh(y)-.5*np.cos(x)\n  print(T,y[n//2],simpson(np.hypot(a,b),x=t),simpson((a-T*np.sinh(y)/d)**2+(b+T*.5*np.sin(x)/d)**2,x=t)/T,s.sol(0)[:2])\nfor q in [.01,.05,.1,.18]:\n w=np.exp(2j*np.pi*np.arange(1024)/1024)\n for n in [8,16,32,64]:\n  k=np.arange(n)[:,None];B=(w**k+(q/w)**k)/(1+(k==0))*np.sqrt(abs(1-q/w**2))\n  print(q,n,np.linalg.slogdet(B@B.conj().T/1024)[1])\nfrom scipy.linalg import expm\nfrom scipy.optimize import minimize_scalar\nfor K in [1,4,10000]:\n def J(t,eta):\n  G=np.array([[0,-K**.5/2],[K**.5/2,-K/2]])\n  M=expm(t*np.block([[G,G*0],[np.diag([-1,0]),G]]));e,c,d,h=M[:,0]\n  # emission derivatives squared total via integrated ODE, d'= -e-g*h ; (d²+h²)'=-2de-Kh²\n  from scipy.integrate import quad\n  I=quad(lambda x: -2*np.prod(expm(x*np.block([[G,G*0],[np.diag([-1,0]),G]]))[[0,2],0]),0,t)[0]-d*d-h*h\n  return 4*eta*(d*d*(1-e*e-c*c)+e*e*I+2*d*e*(d*e+c*h))/t\n r=minimize_scalar(lambda t:-J(t,1),bounds=(.01,8),method='bounded');print(K,r.x,-r.fun)`)\n"
+  },
+  {
+    "line": 44,
+    "redacted": false,
+    "input": "await eval(load(\"\"))(`from scipy.optimize import minimize_scalar,brentq\nfrom scipy.integrate import solve_ivp,simpson\nfor K in [1,4,1000]:\n g=K**.5/2\n for tol in [1e-8,1e-11]:\n  def f(t,z):\n   a,c,b,d,u,v,w=z\n   return [-g*c,g*a-K*c/2,-a-g*d,g*b-K*d/2,K*c*c,K*c*d,K*d*d]\n  s=solve_ivp(f,[0,12],[1,0,0,0,0,0,0],rtol=tol,atol=tol/100,dense_output=True)\n  def J(t):\n   a,c,b,d,u,v,w=s.sol(t)\n   return 4*(u*b*b-2*a*b*v+w*a*a)/t\n  t=np.arange(.01,12,.01);x=t[J(t).argmax()]; r=minimize_scalar(lambda t:-J(t),bounds=(x-.02,x+.02),method='bounded')\n  print(K,r.x,-r.fun)\nfor n,t in [(1,40),(1,80),(2,120)]:\n for N in [2001,4001]:\n  k=np.linspace(0,15,N); r=np.exp(-k); w=np.sqrt(1.9996)\n  def G(z):\n   return (np.expm1(z)-z-(z*z/2 if n==2 else 0))*n/z**(n+1)\n  def H(v):\n   return t*(G(1j*t*(w+v))-G(1j*t*(w-v)))/(2j*v)\n  A=r*r+r*(r*r-1)/2*(H(np.sqrt(w*w-r))-H(np.sqrt(w*w+r)))\n  F=lambda x:abs(simpson(A*np.cos(x*k),x=k))\n  print(n,t,np.interp(.5,abs(A)[::-1][:np.argmax(abs(A)[::-1])+1],k[::-1][:np.argmax(abs(A)[::-1])+1]),2*brentq(lambda x:F(x)-F(0)/2**.5,0,2),F(0))\n`)\n"
+  },
+  {
+    "line": 53,
+    "redacted": false,
+    "input": "await eval(load(\"\"))(`from scipy.optimize import minimize_scalar\nfrom scipy.integrate import quad\ndef F(k,t,tol):\n def f(p):\n  a=k*k+p*p;b=2*k*p\n  J=(2*a*np.log((k+p)**2/(k-p)**2)-4*b)/b**3 if b>.001*a else 4/3/a**2\n  W=(np.exp(-2*t*p*p)-np.exp(-2*t*k*k))/(2*(k*k-p*p))\n  return 8*k*k*p**4*J*W*np.exp(-.0002*p*p)*((np.sin(p)-p*np.cos(p))/p**3)**2\n return sum(quad(f,l,r,epsabs=tol,limit=500)[0] for l,r in [(0,k),(k,400)])\nfor t in [.01,1,.1]:\n for tol in [1e-7,1e-10]:\n  r=minimize_scalar(lambda k:-F(k,t,tol),bounds=(.01,8),method='bounded');print(t,r.x,-r.fun)\nr=minimize_scalar(lambda t:-4*np.exp(-t)*(t*t-2*t+2-2*np.exp(-t))/t,bounds=(.1,6),method='bounded');print(r.x,-r.fun)\n`)\n"
+  },
+  {
+    "line": 60,
+    "redacted": false,
+    "input": "store(\"c\",`from math import sin,cos\nimport itertools\ndef calc(i,j):\n V=[(a,b) for a in range(-2,3) for b in range(-2,3) if abs(a)+abs(b)<=2 and -i<=a<=4-i and -j<=b<=4-j]\n V.sort(key=lambda p:sum(map(abs,p)))\n E=[(l,m) for l,(a,b) in enumerate(V) for m,(c,d) in enumerate(V) if (c-a,d-b) in [(1,0),(0,1)]]\n def diag(P):\n  for l,m in E:\n   Q=[]\n   for x,z,w,h in P:\n    A=x>>l&1;B=x>>m&1\n    h=h-2*(2*A+B+1.1*(A^B))\n    if A==B: Q.append((x,z,w,h));continue\n    M=1<<l|1<<m\n    Q.extend([(x,z,w*cos(.3),h),(x,z^M,w*sin(.3)*(1 if x&z&M else -1),h)])\n   P=Q\n  return P\n c=cos(.35);s=sin(.35);a=cos(.15);b=sin(.15)\n # H Rz H -> post Rx X noise .2, post Rx Z .2; alternative Z .4\n def site(x,z,w,h):\n  P=[(0,0,w,h)]\n  for l in range(max(x,z).bit_length()):\n   M=1<<l;d=bool(x&M)+2*bool(z&M)\n   if not d:continue\n   R=[[],[(1,a),(3,-b*c),(2,b*s)],[(2,c),(3,s)],[(1,b),(3,a*c),(2,-a*s)]][d]\n   P=[(u|M*(r%2),v|M*(r//2),g*f,k+np.array([-.4*((d!=2)+(r!=1)),-.8*(d!=2)])) for u,v,g,k in P for r,f in R]\n  return P\n P=diag(site(0,1,1,np.zeros(2)))\n # first moments \n H=np.zeros(2)\n for p in P:\n  for x,z,w,h in diag(site(*p)):\n   for l,(u,v) in enumerate(V):\n    d=(x>>l&1)+2*(z>>l&1)\n    if d:\n     w*=(-1)**(i+j+u+v)*[1,b*s,c,-a*s][d]\n     h=h+np.array([-.4*(1+(d!=2)),-.8*(d!=2)])\n   H+=w*h\n return H*(-1)**(i+j)\nD=np.array([[calc(i,j) for j in range(5)] for i in range(5)])\nprint(D)\nfor L in [6,8,10,12]:\n w=np.array([1,1,L-4,1,1]); print(L,np.einsum('ijk,i,j->k',D,w,w)/L**2)\n`)\nawait eval(load(\"\"))(load(\"c\"))\n"
+  },
+  {
+    "line": 69,
+    "redacted": false,
+    "input": "text(await tools.write_stdin({session_id:87195,chars:\"\",yield_time_ms:1000}))\n"
+  },
+  {
+    "line": 77,
+    "redacted": false,
+    "input": "await eval(load(\"\"))(`from itertools import combinations\nfor t in [.02,.1]:\n for x in [[0,.17,.46,.79],[0,.17,.5,.79]]:\n  n=np.arange(1,30)\n  def H(d):return d+sum(2*(-1)**n*np.sin(n*np.pi*d)*np.exp(-2*t*(n*np.pi)**2)/(n*np.pi))\n  def A(y):return sum(H(d) for d in np.diff(y+[y[0]+1]))\n  a=A(x);b=sum(A(list(y)) for y in combinations(x,3))-4*a\n  def pf(z):return z[0]*z[5]-z[1]*z[4]+z[2]*z[3]\n  z=np.array([A(list(y)) for y in combinations(x,2)])\n  c=pf(z)-a;d=sum(z)-6*a-3*b-2*c;e=pf(1-z)\n  print(a,b,c,d,e,sum([a,b,c,d,e]))\n  def P(m):\n   u=(1-(-.4)**m)/1.4;return np.polynomial.Polynomial([1-u,u])\n  print((a*P(4)+b*P(3)*P(1)+c*P(2)**2+d*P(2)*P(1)**2+e*P(1)**4).coef)\nfrom scipy.integrate import quad\nM=2*np.pi\ndef v(x):return quad(lambda y:.75/(1-.5*np.cos(y))**2,x,np.pi)[0]\nprint(quad(lambda x:v(x)**2,0,M)[0]/(2*M**2))\n`)\n"
+  },
+  {
+    "line": 84,
+    "redacted": false,
+    "input": "text(await tools.clock__curr_time({}))\n"
+  },
+  {
+    "line": 90,
+    "redacted": false,
+    "input": "await eval(load(\"\"))(`for m in [4,8,16,24]:\n R=[]\n for T in [.9975,.99]:\n  d=3.06*np.sqrt(1-T)/T;h=d/m\n  N=int(14/h);r=np.arange(m,N);x=(r+.5)*h;y=np.sqrt((np.arange(m,N+1)*h)**2-d*d)\n  w=np.diff(y)/(2*np.cosh(x/2));c=h/np.diff(y);u=d/x\n  M=0\n  for s in [1,-1]:\n   a=w[:,None]*w*(1-s*u[:,None]*u)\n   j=r[:,None]+s*r+(s==1)+2*N\n   B=np.bincount(j.ravel(),a.ravel(),minlength=4*N+2)\n   if s==1:F=B+B[::-1] if False else B+np.roll(B[::-1],1)\n   else:F+=2*B\n  M=0\n  for s in [1,-1]:\n   a=w[:,None]*w*F[r[:,None]+s*r+(s==1)+2*N]/h\n   M+=np.diag((a*(1-s*u[:,None]*u)).sum(1))-a*c[:,None]*c\n  z=w*c/(2*np.cosh(x/2));R.append(z@np.linalg.solve(M,z)/T)\n print(m,R,R[0]/R[1],flush=True)\n`)\n"
+  }
+]

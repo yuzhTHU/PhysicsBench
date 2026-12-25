@@ -1,0 +1,7 @@
+[
+  {
+    "line": 15,
+    "redacted": true,
+    "input": "const r = await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'\",sandbox_permissions:\"require_escalated\",justification:\"May I read the public exam prompt from its provided shared-memory channel?\",max_output_tokens:7000});\ntext(r.output)\n"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(\\\"\\\\n\\\".join(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().splitlines()[0:13]))'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"只读公开题面盲答\",\"max_output_tokens\":7000});text(r.output)\n"
+  },
+  {
+    "line": 27,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import math; a=1.3;P=(2-math.sqrt(3.4))/.6;mu=1-a*P/2;B=P*(1-a)-3*mu;C=mu*P*(2*a-3);r=(-B+math.sqrt(B*B-4*C))/2; b=lambda R:(R+P)**a*R**(1-a)/math.sqrt(1-2*mu/R);bp=b(r); print(P,mu,r,bp);print([(R,math.degrees(math.asin(b p/b(R)))) for R in []]);print([(R,math.degrees(math.asin(bp/b(R)))) for R in (10,2)])'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 32,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import math; a=1.3;P=(2-math.sqrt(3.4))/.6;mu=1-a*P/2;B=P*(1-a)-3*mu;C=mu*P*(2*a-3);r=(-B+math.sqrt(B*B-4*C))/2; b=lambda R:(R+P)**a*R**(1-a)/math.sqrt(1-2*mu/R);bp=b(r); print(P,mu,r,bp);print([(R,math.degrees(math.asin(bp/b(R)))) for R in (10,2)])'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 41,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import math;Q=60e-6;r=.002;e=Q/(math.pi*r**3);print(e);[(lambda stress:print(K,n,stress,.5*.055/stress))(3**((1+n)/2)*K*e**n) for K,n in [(2.5,.553),(64.1,.258),(189.4,.150)]]'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 48,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import math\\nfor a in [.25,.5,1,1.3,1.5,2]:\\n P=.25 if a==1 else (-2+math.sqrt(4+2*(1-a)))/(2*(1-a));mu=1-a*P/2;B=P*(1-a)-3*mu;C=mu*P*(2*a-3);R=(-B+math.sqrt(B*B-4*C))/2;b=(R+P)**a*R**(1-a)/math.sqrt(1-2*mu/R);print(a,P,mu,R,b)'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 67,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(\\\"\\\\n\\\".join(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().splitlines()[13:26]))'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"只读公开题面盲答\",\"max_output_tokens\":7000});text(r.output)\n"
+  },
+  {
+    "line": 75,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import math\\nfor N,E in [(3,1),(3,4),(7,1),(7,4),(5,3)]:\\n d=N+1;a=d/2;b=45;mu=9*a/(a+b)+E/2;v=81*a*b/((a+b)**2*(a+b+1))+E*E/8;print(N,E,mu,v,mu*mu+v)\\nfor p in [2,3,20]:\\n pass'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 82,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'print(30.72/4.1764,5.88/4.1764)'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 89,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom numpy.polynomial.hermite import hermgauss\\nx,w=hermgauss(100);w=w/np.sqrt(np.pi)\\nfor th in [.2*np.pi,.3*np.pi,.25*np.pi]:\\n vals=[]\\n for m in [np.cos(th),np.sin(th)]:\\n  v=m+.1*np.sqrt(2)*x\\n  for fold in [False,True]:\\n   z=np.abs(v) if fold else v\\n   vals.append(np.sum(w*z**4)/np.sum(w*z**2)**2)\\n print(th/np.pi,vals)\\n for j in [5,6,20]:\\n  no=j-1;nodd=(no+1)//2;neven=no//2\\n  print(j,[(vals[2*c]**nodd*vals[2*s]**neven,vals[2*c+1]**nodd*vals[2*s+1]**neven) for c,s in [(0,1),(1,0)]])'\",\"max_output_tokens\":2000});text(r.output)\n"
+  },
+  {
+    "line": 96,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nx=np.array([.23376157,.23439815,.23525463,.23614583,.23734954,.23850694,.23974537,.24052083,.24129630,.24208333,.24318287,.24446759,.24550926,.24672454]);y=np.array([18.95,18.95,19.41,19.14,19.17,18.90,18.93,18.53,19.01,18.46,18.83,18.63,18.39,18.47]);e=np.array([.39,.19,.42,.33,.24,.25,.21,.20,.23,.16,.22,.30,.14,.17]);X=np.stack([np.ones(len(x)),x-.24],axis=1);cov=np.linalg.inv((X.T/e**2)@X);b=cov@((X.T/e**2)@y);print(b,np.sqrt(np.diag(cov)));print(np.sum(((y-X@b)/e)**2));print([(z,b[0]+b[1]*(z-.24),np.sqrt(np.array([1,z-.24])@cov@np.array([1,z-.24])+.23**2)) for z in [.24938657,.25077546,.25103009]])'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 103,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom scipy.linalg import expm\\nfrom scipy.optimize import minimize_scalar\\nN=30;P=2.67268;C=np.zeros((N,N));\\nfor j in range(0,N-1,2):\\n a=(j+1)/np.sqrt((2*j+1)*(2*j+3));C[j//2+1,j//2]=a;C[j//2,j//2+1]=a\\nA=C@C;J=np.arange(0,2*N,2);E=J*(J+1)/6\\nU=lambda p:expm(1j*p*A)\\ndef calc(fr,t):\\n V=U((1-fr)*P)@np.diag(np.exp(-2j*np.pi*E*t))@U(fr*P);W=V[:2,:2];leak=1-np.linalg.eigvalsh(W.conj().T@W)[0];prob=abs((W@np.array([1,1j])/np.sqrt(2))[0])**2;return leak,prob\\nprint(\\\"single\\\",1-np.linalg.eigvalsh((U(P)[:2,:2]).conj().T@U(P)[:2,:2])[0]);print(\\\"eq\\\",calc(.5,1.06));res=minimize_scalar(lambda t:calc(.5,t)[0],bounds=(1,1.12),method=\\\"bounded\\\");print(res.x,res.fun);print(\\\"40\\\",calc(.4,1.06),\\\"60\\\",calc(.6,1.06))'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 110,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\ns=2**-.5\\nfor th in [.2,.5,.8]:\\n dx=1j*np.sin(th)/s;dy=1j*np.sin(th);lx=-4*np.sin(th/2)**2;ly=lx;aa=lx/s+ly;cont=np.sqrt(1+4*((th/s)**2+th**2));print(\\\"theta\\\",th,\\\"cont\\\",cont)\\n for b in [0,1]:\\n  M=np.array([[aa,-2*dx+b*dy/2,-2*dy-b*dx/2],[-2*dx,aa,1+b*lx/4],[-2*dy,-1-b*ly/4,aa]],complex);ev=np.linalg.eigvals(M);slow=ev[np.argmin(abs(ev.imag))];fast=ev[np.argmax(ev.imag)];print(b,slow,fast, -1/slow.real,(fast.imag/cont-1)*100)'\",\"max_output_tokens\":1500});text(r.output)\n"
+  },
+  {
+    "line": 126,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(\\\"\\\\n\\\".join(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().splitlines()[26:39]))'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"只读公开题面盲答\",\"max_output_tokens\":7000});text(r.output)\n"
+  },
+  {
+    "line": 134,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfor p,b in [(.6,-1),(.6,-1.5),(.7,-.5)]:\\n t=.37;q=p*np.exp(1j*t)+(1-p)*np.exp(1j*b*t);d=1j*(p*np.exp(1j*t)+b*(1-p)*np.exp(1j*b*t));R=abs(q);rd=(q.conjugate()*d).real/R;ph=(d/q).imag\\n print(p,b,R,rd,ph,[(N,(N*R**(N-1)*rd)**2/(1-R**(2*N))+(N*ph*R**N)**2) for N in [1,7,10]])'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 141,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom scipy.optimize import brentq\\nj=np.arange(1,81)\\nfor a in [0,-.35,.2]:\\n q=j**a;q=q/q.sum();Q=np.cumsum(q);P=lambda s:(j+2.)**(-s)/np.sum((j+2.)**(-s))\\n def ll(s):\\n  p=P(s);z=p/q;return Q[:-1]*(z[:-1]-z[1:])/p[1:]\\n low=max(brentq(lambda s:ll(s).min(),.00001,2),0) if a<0 else 0\\n high=brentq(lambda s:ll(s).max()-1,1,3)\\n print(a,low,high,\\\"bind\\\",np.argmax(ll(high))+2,\\\"lowbind\\\",np.argmin(ll(low))+2)\\n if a==.2:\\n  z=ll(.85);print(z.min(),z.max(),np.argmax(z)+2)'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 148,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom scipy.linalg import eigh_tridiagonal\\nfor s in [.3,.5,.7]:\\n xs=[];ys=[]\\n for L in [400,600,800,1000,1200]:\\n  e,v=eigh_tridiagonal(np.arange(1,L+1,dtype=float)**s,-np.ones(L-1));I=np.sum(v**4,axis=0);u=np.sort(I);m=np.mean(u[int(.6*L):int(.8*L)]);xs.append(L);ys.append(m);print(s,L,m)\\n z=np.polyfit(np.log(xs[:4]),np.log(ys[:4]),1);print(\\\"fit\\\",z[0],\\\"pred\\\",np.exp(np.polyval(z,np.log(1200))),\\\"error\\\",(np.exp(np.polyval(z,np.log(1200)))/ys[-1]-1))'\",\"max_output_tokens\":1500});text(r.output)\n"
+  },
+  {
+    "line": 155,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom scipy.linalg import eigh_tridiagonal\\nfor N in [40,80,100,160,320]:\\n for g in ([.5] if N!=100 else [.4,.5,.6]):\\n  M=2*N;J=np.array([2 if k%2==0 else g for k in range(M-1)]);diag=np.r_[1,1+J**2];off=J;ev=eigh_tridiagonal(diag,off,select=\\\"i\\\",select_range=(0,0),eigvals_only=True)[0];print(N,g,2*np.sqrt(ev))'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 162,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom scipy.linalg import svdvals\\nfor g in [.4,.5,.6]:\\n N=100;M=2*N;B=np.eye(M);B[np.arange(1,M),np.arange(M-1)]=[2 if k%2==0 else g for k in range(M-1)];z=svdvals(B);print(g,2*z[-1])\\nx=np.log([40,80,160,320]);y=np.log([.031057393885397116,.015617986660742636,.007831444481572927,.003921351149836718]);print(np.polyfit(x,y,1))'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 169,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nv=np.array([850,740,900,1070,930,850,950,980,980,880,1000,980,930,650,760,810,1000,1000,960,960,960,940,960,940,880,800,850,880,900,840,830,790,810,880,880,830,800,790,760,800,880,880,880,860,720,720,620,860,970,950,880,910,850,870,840,840,850,840,840,840,890,810,810,820,800,770,760,740,750,760,910,920,890,860,880,720,840,850,850,780,890,840,780,810,760,810,790,810,820,850,870,870,810,740,810,940]);print(len(v),v.mean(),np.median(v),v.std(ddof=1)/np.sqrt(len(v)),v[:48].mean(),v[48:].mean());print(np.polyfit(np.arange(1,len(v)+1),v,1));print(v[[3,4,88,89,90,91]].mean(),v[~np.isin(np.arange(1,97),[4,5,89,90,91,92])].mean())'\",\"max_output_tokens\":1000});text(r.output)\n"
+  },
+  {
+    "line": 176,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np\\nfrom scipy.integrate import solve_ivp\\nfrom scipy.optimize import brentq\\nc0=2*np.pi*.001*np.exp(-.05)\\ne0=np.exp(-.2)/(2+np.exp(-.2));et=lambda T:np.exp(-1/T)/(2+np.exp(-1/T))\\ndef rates(T):d=c0/(1-np.exp(-1/T));return d,d*np.exp(-1/T)\\nfor kap in [0,.5,.95,.8]:\\n def fun(T):\\n  d,u=rates(T)\\n  return lambda t,y:[-2*d*y[0]+u*(1-y[0]+2*kap*y[1]),kap*d*y[0]-u*(y[1]+kap*(1-y[0])/2)]\\n sol=solve_ivp(fun(1),(0,5000),[e0,0],rtol=1e-10,atol=1e-12,dense_output=True);f=lambda t:sol.sol(t)[0]-et(2.5);ts=brentq(f,0,5000);ini=sol.sol(ts);so=solve_ivp(fun(2.5),(0,10000),ini,rtol=1e-10,atol=1e-12,dense_output=True);d,u=rates(2.5);der=lambda t:fun(2.5)(t,so.sol(t))[0];grid=np.linspace(0,10000,1001);roots=[brentq(der,grid[i],grid[i+1]) for i in range(1000) if der(grid[i])*der(grid[i+1])<0];print(kap,ts,ini,[(r,so.sol(r)[0]-et(2.5)) for r in roots[:3]])'\",\"max_output_tokens\":1000});text(r.output)\n"
+  }
+]

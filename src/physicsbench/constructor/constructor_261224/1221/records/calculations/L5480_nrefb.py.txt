@@ -1,0 +1,29 @@
+for a in [.0001,.5,1.,1.3,1.99,2]:
+ P=1/(2+np.sqrt(4+2*(1-a)));mu=1-a*P/2
+ r=max(np.roots([1,(1-a)*P-3*mu,mu*P*(2*a-3)]))
+ b=lambda r:r*(1+P/r)**a/np.sqrt(1-2*mu/r)
+ print('T31',a,P,mu,r,b(r),[(np.arcsin(b(r)/b(x)) if x>=r else np.pi-np.arcsin(b(r)/b(x))) for x in [10,2]])
+for n,A in [(0,.5),(2,.5),(4,.5),(6,.5),(3,.4)]:
+ for N in [200,400,800]:
+  q=np.arange(N)
+  H=np.zeros((N,N));H[q,(q+1)%N]=-1-A*np.sin(2*np.pi*q*n/N)
+  E=sum(la.eigvalsh(H+H.T)[:N//2])
+  print('T33',n,N,round((E+2*N/np.pi)*N,7))
+for a,q in [(.8,.5),(.6,.8)]:
+ start=1+np.sqrt(max(0,1-a*a-q*q))
+ def per(x):return 2*np.pi*(a+x*x/(a+np.sqrt(max(0,x*x-2*x+a*a+q*q))))
+ r=opt.minimize_scalar(per,bounds=(start,6),method="bounded").x
+ print("T34",a,r,per(r),per(r)/(2*np.pi*np.sqrt(r*r+a*a+(2*r-q*q)*a*a/r**2)))
+x=np.array(${JSON.stringify(load("micr"))});m=x[:96];k=np.arange(1,97);corr=np.isin(k,[4,5,89,90,91,92]);A=np.c_[np.ones(96),k-48.5,corr];z=la.lstsq(A,m)[0];print("E23",m.mean(),m.std(ddof=1),z, np.sqrt(np.diag(la.inv(A.T@A))*np.sum((A@z-m)**2)/93),x[-4:])
+for u in [[4.75,5.7,6.5,10,28.6,68.9],[22.2,27.4,33,47.3,136,320,989,1760,5260]]:
+ q=np.sin(np.deg2rad([150,135,120,105,75,60,45,37.5,30][:len(u)])/2)
+ p=np.polyfit(np.log(q),np.log(u),1)
+ print("E30",p,np.array(u)*q**4,np.exp(np.polyval(p,np.log(np.sin(np.deg2rad([22.5,15])/2)))),np.mean(np.array(u)*q**4)/np.sin(np.deg2rad([22.5,15])/2)**4)
+t=np.array([.23376157,.23439815,.23525463,.23614583,.23734954,.23850694,.23974537,.24052083,.2412963,.24208333,.24318287,.24446759,.24550926,.24672454])
+v=np.array([18.95,18.95,19.41,19.14,19.17,18.90,18.93,18.53,19.01,18.46,18.83,18.63,18.39,18.47])
+sig=np.array([39,19,42,33,24,25,21,20,23,16,22,30,14,17])*.01
+x,c=np.polyfit(t,v,1,w=1/sig,cov="unscaled")
+print("E11",x,np.sqrt(np.diag(c)),np.polyval(x,[.24938657,.25077546,.25103009]))
+print("E06",np.polyval(np.polyfit([4.29,5.37,6.32,7.26],[14.77,14.9,15.03,15.15],1),[8.3,9.25]))
+for t,v in [([1001,1198,1400,1601],[15.60,13.71,12.27,11.18]),([1000,1205,1400,1599],[34.55,32.15,29.29,26.65])]:
+ print("E13",np.polyval(np.polyfit(t,v,1),1799),np.polyval(np.polyfit(t,v,2),1799),np.exp(np.polyval(np.polyfit(np.log(t),np.log(v),1),np.log(1799))))

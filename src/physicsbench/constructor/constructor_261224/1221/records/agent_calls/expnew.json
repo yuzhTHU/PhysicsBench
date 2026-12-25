@@ -1,0 +1,237 @@
+[
+  {
+    "line": 17,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:`curl -LsS 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+top+1+pl_name+from+ps&format=csv'`}))\n"
+  },
+  {
+    "line": 22,
+    "redacted": false,
+    "input": "store('run',`async(cmd,t=10000)=>text(await tools.exec_command({cmd,yield_time_ms:t,sandbox_permissions:\"require_escalated\",justification:\"可以只读访问公共数据档案和对应论文，核对观测表、测量误差和来源吗？\"}))`)\nawait eval(load('run'))(`curl -LsS 'https://cdsarc.cds.unistra.fr/ftp/J/A+A/600/' |head -20; curl -LsS 'https://www.astro.keele.ac.uk/jkt/tepcat/'|head`)\n"
+  },
+  {
+    "line": 28,
+    "redacted": false,
+    "input": "await eval(load('run'))(`for h in raw.githubusercontent.com api.github.com arxiv.org cdsarc.cds.unistra.fr www.aanda.org www.hepdata.net; do curl -IsS https://$h/ | head -1; done`)\n"
+  },
+  {
+    "line": 36,
+    "redacted": false,
+    "input": "await eval(load('run'))(`for h in gwosc.org zenodo.org api.datacite.org github.com www.openml.org cdn.jsdelivr.net vizier.cds.unistra.fr exoplanetarchive.ipac.caltech.edu;do echo $h; curl -IsS https://$h/|head -1;done; curl -LsS https://api.github.com/repos/astrocatalogs/sne-2005-2009/contents/ |head`)\n"
+  },
+  {
+    "line": 44,
+    "redacted": false,
+    "input": "await eval(load('run'))(`for h in 'https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/A%2BA/600/A30' 'https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20TOP%201%20*%20FROM%20TAP_SCHEMA.tables' 'https://zenodo.org/api/records?q=experimental%20physics&size=1' 'https://api.github.com/repos/astrocatalogs/sne-2005-2009/contents/SN2005cf.json';do curl -LsS \"$h\"|head -c 500;done;python3 -B -c 'import fitz'`)\n"
+  },
+  {
+    "line": 52,
+    "redacted": false,
+    "input": "await eval(load('run'))(`which pdftotext; curl -LsS 'https://api.github.com/repos/astrocatalogs/sne-2005-2009/contents/SN2005cf.json' -H 'Accept: application/vnd.github.raw+json' |head -c 2500;curl -LsS https://arxiv.org/pdf/0808.0900 |head -c 30; curl -LsS 'https://api.github.com/rate_limit' |head -c 300`,1000)\n"
+  },
+  {
+    "line": 62,
+    "redacted": false,
+    "input": "text(await tools.write_stdin({session_id:63952,chars:''}))\n"
+  },
+  {
+    "line": 68,
+    "redacted": false,
+    "input": "store('p',`import json, subprocess, collections, concurrent.futures\ndef check(name):\n y=int(name[:4]); repo=\"sne-%s-%s\"%(y-y%5,y-y%5+4)\n u=\"https://api.github.com/repos/astrocatalogs/%s/contents/SN%s.json\"%(repo,name)\n try:\n  data=subprocess.check_output([\"curl\",\"-Ls\",\"--max-time\",\"35\",u,\"-H\",\"Accept: application/vnd.github.raw+json\"])\n  d=json.loads(data)[\"SN\"+name]; refs={s[\"alias\"]:s.get(\"bibcode\",s[\"name\"]) for s in d[\"sources\"]}\n  m=collections.defaultdict(list)\n  for x in d[\"photometry\"]:\n   if \"e_magnitude\" in x and \"band\" in x and not x.get(\"upperlimit\"):m[x[\"source\"]].append(x)\n  print(name,[(refs.get(k,k),len(v),','.join(sorted({i['band'] for i in v})),v[0]['time'],v[0]['magnitude'],v[0]['e_magnitude']) for k,v in m.items() if len(v)>25],flush=True)\n except Exception as err:print(name,str(err)[:50],flush=True)\nwith concurrent.futures.ThreadPoolExecutor(4) as pool:list(pool.map(check,\"NAMES\".split()))`)\nstore('check',`async names=>await (${load(\"run\")})(\\`python3 -B - <<'PY'\n\\${load('p').replace('NAMES',names)}\nPY\\`,1000)`)\nawait eval(load('check'))('2005cf 2005cs 2006gy 2006aj 2006jc 2007gr 2007bi 2008D 2008ha 2009ip 2009bb 2010jl 2011fe 2011dh 2012aw 2012fr 2013ej 2013dy 2014J 2014C 2015bn 2016gkg 2017ein 2017eaw 2002ap 2003dh 2004et 2004dj 2003du 2002bo 1998bw 1999em 1999ee')\n"
+  },
+  {
+    "line": 75,
+    "redacted": false,
+    "input": "text(await tools.write_stdin({session_id:23255,chars:''}))\n"
+  },
+  {
+    "line": 80,
+    "redacted": false,
+    "input": "store('p',load('p').replace('refs.get(k,k)',`'+'.join(refs.get(j,j) for j in k.split(','))`).replace('\"-Ls\",','\"-Ls\",\"--retry\",\"3\",\"--retry-all-errors\",'))\nawait eval(load('check'))('2005cf 2005cs 2006gy 2006aj 2006jc 2007bi 2008D 2009bb 2011fe 2012fr 2013dy 2014J 2016gkg 2017ein 2002ap 2003dh 2004dj 2003du 2002bo 1998bw 1999em 1999ee 2004et 2007gr 2011dh 2013ej 2010jl 2008ha')\n"
+  },
+  {
+    "line": 94,
+    "redacted": false,
+    "input": "text((await tools.write_stdin({session_id:1409,chars:'',yield_time_ms:1000})).output)\n"
+  },
+  {
+    "line": 111,
+    "redacted": false,
+    "input": "text((await tools.web__run({search_query:[{q:'site:zenodo.org \"experimental data\" pendulum physics friction csv'},{q:'site:zenodo.org fluid mechanics experimental data csv droplets DOI dataset publications'},{q:'site:zenodo.org experimental superconductivity resistivity measurement data csv paper'}],response_length:'short'})).content)\n"
+  },
+  {
+    "line": 116,
+    "redacted": false,
+    "input": "store('s',`async q=>{let r=await tools.web__run({search_query:q.map(q=>({q})),response_length:'short'});text(JSON.stringify(r).slice(0,2000))}`)\nawait eval(load('s'))(['site:zenodo.org \"experimental data\" pendulum physics friction csv','site:zenodo.org fluid mechanics experimental data csv droplets DOI dataset publications','site:zenodo.org experimental superconductivity resistivity measurement data csv paper'])\n"
+  },
+  {
+    "line": 131,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nlet queries=['fluid mechanics experimental droplets','turbulence velocity measurements','friction mechanics measurements','rheology experiments','superconductivity measurements','thermal conductivity measurements','spectroscopy Raman measurements','laser spectroscopy measurements','quantum optics measurements','magnetic resonance experiments','ferroelectric experimental','semiconductor measurements','acoustic experiments','granular experiments','graphene transport measurements','flow experimental wind tunnel','pendulum physics experiments','cavitation measurements','plasma physics measurements','diffraction experimental data','microscopy experimental data']\nawait Promise.all(queries.map(async(q,i)=>{let r=await tools.web__run({search_query:[{q:`site:zenodo.org/records/ ${q} \"data\" \"paper\" before:2025-12-31`}],response_length:'short'});store('z'+i,r);text([i,[...r.matchAll(/^(.+?) \\(https:\\/\\/zenodo.org\\/records\\/(\\d+)\\)/gm)].map(m=>[m[2],m[1].slice(0,65)]).slice(0,3)])}))\n"
+  },
+  {
+    "line": 140,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nlet ids=['1803.10095','1611.06451','1801.00340'];await Promise.all(ids.map(async id=>{let r=await tools.web__run({open:[{ref_id:'https://arxiv.org/pdf/'+id}],response_length:'long'});store(id,r);text([id,r.slice(0,320),r.split('\\n').filter(l=>l.includes('calibrat')).slice(0,3)])}))\n"
+  },
+  {
+    "line": 179,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nstore('zs','15384569 5596453 14700381 14522812 17302724 5784663 14528906 5733740 10079791 5799133 13738018 17227174 13963050 10701014 14880512 16411232 14832453'.split(' '))\nawait Promise.all(load('zs').map(async id=>{let r=await tools.web__run({open:[{ref_id:'https://zenodo.org/records/'+id}],response_length:'short'});store(id,r);text([id,r.split('\\n').filter(l=>l.includes('md5')||l.includes('10.')&&!l.includes('zenodo')||l.includes('arxiv')||l.includes('L0:')).slice(0,6).map(l=>l.slice(0,150))])}))\n"
+  },
+  {
+    "line": 189,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nlet arr=['2012aw Dall Ora 787','2017ein Van Dyk 860','2013ej Huang 807','2010jl Fransson 797','2011dh Sahu 433','2007gr Bianco CfA 213','2008ha Friedman near infrared 220','2004et Faran 442','2005cf Pastorello 376','2016gkg Bersten nature'];await Promise.all(arr.map(async q=>{let r=await tools.web__run({search_query:[{q:'site:arxiv.org supernova '+q}],response_length:'short'});store(q,r);text([q,r.slice(0,180)])}))\n"
+  },
+  {
+    "line": 226,
+    "redacted": false,
+    "input": "for(let id of load('zs')) text([id,load(id)?.split('\\n').filter(l=>l.includes('L4: ')||l.includes('L5: ')||l.includes('L31: ')||l.includes('Journal article')||l.includes('Publication:')||l.includes('L26: ')).join(' ').slice(0,470)])\n"
+  },
+  {
+    "line": 230,
+    "redacted": false,
+    "input": "for(let id of ['14522812','5784663','13738018','16411232','17302724','10079791','5799133','14700381'])text([id,load(id).split('\\n').filter(l=>l.includes(' # ')||l.includes('.zip')||l.includes('.csv')||l.includes('.xlsx')||l.includes('.txt')||l.includes('arXiv')||l.includes('10.')&&l.includes('doi')&&!l.includes('zenodo')).slice(0,8)])\n"
+  },
+  {
+    "line": 236,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nlet qs=['\"Rock thermal conductivity\" \"martian atmospheric pressures\" doi','\"Measurement of the Casimir force between superconductors\" arxiv','\"Experimental phase diagram of zero-bias conductance peaks\" arxiv','\"Large tunable kinetic inductance\" arxiv','\"SN 2012aw\" \"Dall\" arxiv progenitor photometry','\"2017ein\" \"Van Dyk\" arxiv progenitor','\"SN 2011dh\" \"Sahu\" arxiv photometry','\"Bianco\" CfA stripped core collapse supernovae arxiv photometry 2014','Friedman 2015 CfAIR2 arxiv','Faran Type II-P arxiv sample 2014 photometry','Pastorello SN2005cf arxiv photometry'];await Promise.all(qs.map(async(q,i)=>{let r=await tools.web__run({search_query:[{q}],response_length:'short'});store('a'+i,r);text([i,r.slice(0,145),[...new Set(r.match(/(?:arxiv.org\\/(?:abs|pdf)\\/[^\\s#\\)]+|10\\.\\d{4,5}\\/[^\\s\\)]+)/gi))].slice(0,4)])}))\n"
+  },
+  {
+    "line": 244,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nstore('pdf',`async ids=>await Promise.all(ids.map(async id=>{let r=await tools.web__run({open:[{ref_id:'https://arxiv.org/pdf/'+id}],response_length:'long'});store(id,r);text([id,r.slice(245,450),r.split('\\\\n').filter(l=>l.toLowerCase().includes('calibrat')).slice(0,1)])}))`)\nawait eval(load('pdf'))(['1406.5531','1504.00446','1802.09360','2407.13011','2502.13307'])\n"
+  },
+  {
+    "line": 253,
+    "redacted": false,
+    "input": "text(load('10079791').slice(1100,2030));text(load('14522812').slice(540,1300));text(load('17302724').slice(930,1640));text(load('1801.00340').slice(1920,3150))\n"
+  },
+  {
+    "line": 270,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nawait eval(load('pdf'))(['1803.01050','1404.0378','2403.02320','astro-ph/0702566','1405.1428','2501.13759'])\n"
+  },
+  {
+    "line": 292,
+    "redacted": false,
+    "input": "text(load('zs').filter(id=>load(id).includes('md5')))\ntext(load('1801.00340').split('\\n').filter(l=>l.includes('Table')||l.includes('57887')||l.includes('887.97')||l.includes('13.32')).slice(0,15))\n"
+  },
+  {
+    "line": 302,
+    "redacted": false,
+    "input": "text(load('1801.00340').split('\\n').filter(l=>/^L(5\\d|6\\d|1[1234]\\d)@/.test(l)).join('\\n'))\n"
+  },
+  {
+    "line": 316,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nlet qs=['site:arxiv.org/abs \"2012aw\" \"Dall\" mass progenitor 2014','site:arxiv.org/abs \"SN 2010jl\" Fransson high density 2014','\"2013MNRAS.433....2S\" supernova SN 2011dh 433','site:arxiv.org/abs CfAIR2 Friedman 94','site:arxiv.org/abs SN2012fr Contreras 2018'];await Promise.all(qs.map(async(q,i)=>{let r=await tools.web__run({search_query:[{q}],response_length:'short'});store('b'+i,r);text([i,r.slice(0,260),[...new Set(r.match(/(?:arxiv.org\\/(?:abs|pdf)\\/[^\\s#\\)]+|10\\.\\d{4,5}\\/[^\\s\\)]+)/gi))].slice(0,5)])}))\n"
+  },
+  {
+    "line": 324,
+    "redacted": false,
+    "input": "for(let [id,kw] of [['1404.0378','2004et'],['1405.1428','2007gr'],['1803.01050','18.432'],['astro-ph/0702566','15.462'],['1802.09360','18.95'],['1504.00446','12.62']])text([id,load(id).split('\\n').filter(l=>l.includes(kw)).slice(0,3)])\n"
+  },
+  {
+    "line": 337,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nstore(\"gh\",`async q=>await (${load('run')})(\\`curl -LsS --retry 3 --retry-all-errors 'https://api.github.com/repos/RobStarek/mda-tomo/\\${q}' -H 'Accept: application/vnd.github.raw+json' |head -c 3000\\`)`)\nawait eval(load('gh'))('git/trees/v1.1?recursive=1')\n"
+  },
+  {
+    "line": 341,
+    "redacted": false,
+    "input": "text(load('1801.00340').split('\\n').filter(l=>/color|colour|declin|plateau|drop/.test(l)).slice(0,20));text(load('b2').slice(0,750))\n"
+  },
+  {
+    "line": 346,
+    "redacted": false,
+    "input": "text(load('1801.00340').split('\\n').filter(l=>/^L(16[89]|17\\d|8\\d)@/.test(l)))\n"
+  },
+  {
+    "line": 355,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nawait eval(load('pdf'))(['1312.6617','1305.7067'])\n"
+  },
+  {
+    "line": 371,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\":1}\nawait eval(load(\"run\"))(`curl -LsS --retry 2 --retry-all-errors 'https://api.github.com/repos/RobStarek/mda-tomo/git/trees/v1.1?recursive=1' |python3 -B -c 'import json,sys;print([(i[\"path\"][36:],i.get(\"size\")) for i in json.load(sys.stdin)[\"tree\"] if i[\"path\"].startswith(\"experiment\")][:38])'`)\n"
+  },
+  {
+    "line": 391,
+    "redacted": true,
+    "input": "text(await tools.exec_command({cmd:`python3 -B -c 'import h5py'; ls <home>/.cache/codex-runtimes/*/dependencies/python/bin/python*;find /opt/homebrew <home>/.cache/codex-runtimes -name h5py 2>/dev/null|head`}))\n"
+  },
+  {
+    "line": 398,
+    "redacted": true,
+    "input": "// @exec: {\"yield_time_ms\":1}\nawait eval(load('run'))(`curl -LsS --retry 3 --retry-all-errors 'https://zenodo.org/records/5799133/files/Dataset%20for%20paper%20Uncertainty%20assessment%20for%20very%20high%20temp.%20thermal%20diffusivity%20meas..xlsx?download=1' | <home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python -B -c 'import sys,io,openpyxl;w=openpyxl.load_workbook(io.BytesIO(sys.stdin.buffer.read()),data_only=True);print(w.sheetnames); print([r[:7] for r in list(w.active.values)[:20]])'`)\n"
+  },
+  {
+    "line": 404,
+    "redacted": false,
+    "input": "text(await tools.clock__curr_time({}));text(load('2407.13011').split('\\n').filter(l=>/intensit|photon count|power meter|voltage/.test(l)).slice(0,10))\n"
+  },
+  {
+    "line": 411,
+    "redacted": false,
+    "input": "text(load('1802.09360').split('\\n').filter(l=>/Table|57651|clear|mag h|rise/.test(l)).slice(0,22))\n"
+  },
+  {
+    "line": 420,
+    "redacted": true,
+    "input": "// @exec: {\"yield_time_ms\":1}\nawait eval(load('run'))(`curl -LsS --retry 4 --retry-all-errors 'https://zenodo.org/records/5799133/files/Dataset%20for%20paper%20Uncertainty%20assessment%20for%20very%20high%20temp.%20thermal%20diffusivity%20meas..xlsx?download=1' | <home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python -B -c 'import sys,io,openpyxl;w=openpyxl.load_workbook(io.BytesIO(sys.stdin.buffer.read()),data_only=True);[print(s.title,[[round(x,5) if type(x)==float else x for x in r if x!=None] for r in list(s.values)[1:30]]) for s in w]'`)\n"
+  },
+  {
+    "line": 426,
+    "redacted": false,
+    "input": "let r=await tools.web__run({open:[{ref_id:'https://link.springer.com/article/10.1007/s10765-021-02926-6'}],search_query:[{q:'\"Uncertainty assessment for very high temperature thermal diffusivity\" graphite PDF raw data Hay 2022'}],response_length:'long'});store('therm',r);text(r.slice(0,1500));text([...r.matchAll(/\\(https:[^)]+\\)/g)].map(m=>m[0]).slice(0,8))\n"
+  },
+  {
+    "line": 437,
+    "redacted": false,
+    "input": "text(load('therm').split('\\n').filter(l=>l.includes('%')||l.includes('uncertaint')&&l.includes('factor')).map(l=>l.slice(-320)).slice(0,10))\n"
+  },
+  {
+    "line": 441,
+    "redacted": false,
+    "input": "text(load('therm').split('\\n').filter(l=>/1601|1799|2001|1996|1598|1400|2000 \\|/.test(l)).slice(0,15))\n"
+  },
+  {
+    "line": 455,
+    "redacted": false,
+    "input": "text(load('therm').split('\\n').filter(l=>l.includes('Table 4')||l.includes('Table 3')||l.includes('24.29')).map(l=>l.slice(0,250)))\n"
+  },
+  {
+    "line": 461,
+    "redacted": false,
+    "input": "store('sn',load('p').split('  m=')[0]+`  print(name,refs)\n  print([(x.get('time'),x.get('source'),x.get('band'),x.get('magnitude'),x.get('e_magnitude'),x.get('upperlimit')) for x in d['photometry'][:27]])\n except Exception as err:print(err)\ncheck('2016gkg')`)\nawait eval(load('run'))(`python3 -B - <<'PY'\n${load('sn')}\nPY`)\n"
+  },
+  {
+    "line": 467,
+    "redacted": false,
+    "input": "await eval(load('run'))(`python3 -B - <<'PY'\n${load('sn').replace(\"[:27]\",\" if x['source']=='1' and 57651.215<float(x['time'])<57652.9\")}\nPY`)\n"
+  },
+  {
+    "line": 475,
+    "redacted": false,
+    "input": "text(load('1802.09360').split('\\n').filter(l=>/^L(26\\d|27\\d|28\\d)@/.test(l)))\n"
+  },
+  {
+    "line": 479,
+    "redacted": false,
+    "input": "text(load('1802.09360').split('\\n').filter(l=>/^L(29\\d|30\\d)@/.test(l)||l.includes(\"19.11\")).slice(0,24))\n"
+  },
+  {
+    "line": 493,
+    "redacted": false,
+    "input": "text((await tools.write_stdin({session_id:23255,chars:''})).output)\n"
+  },
+  {
+    "line": 501,
+    "redacted": false,
+    "input": "text('2005cf 2005cs 2006gy 2006aj 2006jc 2007gr 2007bi 2008D 2008ha 2009ip 2009bb 2010jl 2011fe 2011dh 2012aw 2012fr 2013ej 2013dy 2014J 2014C 2015bn 2016gkg 2017ein 2017eaw 2002ap 2003dh 2004et 2004dj 2003du 2002bo 1998bw 1999em 1999ee'.split(' ').length)\n"
+  }
+]

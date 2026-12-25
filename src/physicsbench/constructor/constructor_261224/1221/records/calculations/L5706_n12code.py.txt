@@ -1,0 +1,17 @@
+from scipy.special import k1
+for n in [7,9]:
+ i,j=np.indices((n,n)).reshape(2,-1)
+ for f in [j%2==0,(i+j)%2==0]:
+  x=(np.c_[i,j]*42.).copy(); idx=np.triu_indices(n*n,1);a,b=idx
+  last=x.copy();rg=np.random.default_rng(41);C=4*np.pi*1e-7*580000*1e-9/221100;dt=1e-14
+  def inn(x):return f&(x>x[~f].min(axis=0)).all(axis=1)&(x<x[~f].max(axis=0)).all(axis=1)
+  m=inn(x);m0=m.sum()
+  for it in range(5000):
+   d=x[a]-x[b];d-=1000*np.rint(d/1000);r=np.hypot(*d.T)
+   V=d*(5.52e-12*k1(np.maximum(r,3)/30)/np.maximum(r,3)*(r<180))[:,None]
+   F=np.array([np.bincount(a,q,minlength=len(i))-np.bincount(b,q,minlength=len(i)) for q in V.T])
+   w=(F*dt+np.sqrt(2*1.380649e-23*10*C*.032*dt)*rg.standard_normal(x.shape).T)
+   dr=(w[0]+1j*w[1])*1e9/(C*(.032+8j*np.pi*f));x[:,0]+=dr.real;x[:,1]+=dr.imag
+   if it%100==99:m&=inn(x)
+  z=np.sum((x-last)**2,axis=1)
+  print(n,z[f].mean(),z[~f].mean(),m.sum(),m0)
