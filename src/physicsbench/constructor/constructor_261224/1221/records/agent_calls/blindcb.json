@@ -1,0 +1,57 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "text((await tools.exec_command({cmd:`python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'`,sandbox_permissions:'require_escalated',justification:'允许只读内存公开题面以进行盲读盲解吗？',max_output_tokens:9000})).output)\n"
+  },
+  {
+    "line": 29,
+    "redacted": false,
+    "input": "store(\"f\",`async (c)=>text(await tools.exec_command({cmd:\"python3 -B -c '\"+c+\"'\",yield_time_ms:1000}))`)\nawait eval(load(\"f\"))(`import numpy as np\nfrom scipy.special import k1\nfor n in (7,9):\n i,j=np.indices((n,n)).reshape(2,-1)\n for m in (j,i+j):\n  q=m%2==0\n  z=(42*(i+1j*j)).astype(complex)\n  ins=lambda z:(z.real>=z[~q].real.min())&(z.real<=z[~q].real.max())&(z.imag>=z[~q].imag.min())&(z.imag<=z[~q].imag.max())\n  keep=q&ins(z)&(i>0)&(i<n-1)&(j>0)&(j<n-1)\n  k=keep.sum()\n  C=4*np.pi*1e-7*580000e-9/221100\n  rng=np.random.default_rng(41)\n  u,v=np.triu_indices(n*n,1)\n  d=0*z\n  for t in range(5000):\n   r=z[u]-z[v];r-=1000*r.__truediv__(1000).round()\n   a=abs(r); b=np.maximum(a,3)\n   F=np.where(a<180,5.52e-12*k1(b/30)*r/b,0)\n   f=np.zeros_like(z); np.add.at(f,u,F);np.add.at(f,v,-F)\n   dz=(f*1e-14+np.sqrt(2*1.380649e-22*C*.032e-14)*rng.standard_normal((n*n,2)).view(complex).ravel())*1e9/(C*(.032+8j*np.pi*q))\n   z+=dz; d+=dz\n   if t%100==99:keep&=ins(z)\n  print(n,k,keep.sum(),*[np.mean(abs(d[g])**2) for g in (q,~q)])\nprint(C,4*1.380649e-22*5e-11*1e18/C/.032)`)\n"
+  },
+  {
+    "line": 36,
+    "redacted": false,
+    "input": "await eval(load(\"f\"))(`import numpy as np\nfrom scipy.stats import rankdata\nfor L in (64,128):\n for seed in (41,42,43):\n  a=np.random.default_rng(seed).random((L+1,2048+L))\n  N=2048; x=np.arange(N); d=np.full((N,L+3),np.inf);d[:,L//2+1]=0; trace=[]\n  for j in range(1,L+1):\n   m=min(j,L-j); l=L//2+1-m; r=l+2*m+1\n   b,c,e=[d[:,l+h:r+h] for h in (-1,0,1)]\n   trace.append(((e<c)&(e<b)).astype(np.int8)-((b<c)&(b<e)))\n   w=np.minimum(np.minimum(b,c),e)+np.lib.stride_tricks.sliding_window_view(a[j,l-1:r+N-2],r-l)\n   d.fill(np.inf);d[:,l:r]=w\n  y=np.zeros((L+1,N),int)\n  for j in range(L,0,-1):y[j-1]=y[j]+trace[j-1][x,y[j]+min(j,L-j)]\n  event=np.diff(y.sum(0))+L>=L**(5/3)/2\n  pos=np.lib.stride_tricks.sliding_window_view(event,5).any(1);p=sum(pos)\n  print(L,seed,p,*[(rankdata(h[:-5])[pos].sum()-p*(p+1)/2)/p/(2043-p) for h in ((L+1)*(y*y).sum(0)-y.sum(0)**2,-y[L//8]-y[-1-L//8])],np.diff(y+x,axis=1).min())`)\n"
+  },
+  {
+    "line": 43,
+    "redacted": false,
+    "input": "text(await tools.write_stdin({session_id:9686,chars:\"\"}))\nawait eval(load(\"f\"))(`import numpy as np\nw=4.94;k=np.array([13.2,.002]);T=np.sqrt(k.prod())/2;J=np.diag([1,1,-1,-1]);D=np.diag(np.sqrt(np.tile(k,2)))\nfor d in [0,.5,1,.75]:\n S=T*d/2/(w-d)\n A=-D@D/2-1j*J@np.array([[w,T,0,S],[T,w,S,0],[0,S,w,T],[S,0,T,w]])\n U=np.eye(4)-D@np.linalg.solve(-1j*w*np.eye(4)-A,D)\n G=abs(U[0,1])**2;n=sum(abs(U[0,2:])**2);print(d,G,n,1-np.exp(-4*(1-np.sqrt(G))**2/(1+n))/(1+n),max(np.linalg.eigvals(A).real),abs(U@J@U.conj().T-J).max())\nfor h in [False,True]:\n for t in [.2,.3,.25]:\n  c=np.resize([np.cos(np.pi*t),np.sin(np.pi*t)],19);a=.1*np.sqrt(2/np.pi)*h\n  g=((c**4+4*c**3*a+.06*c*c+.08*c*a+.0003)/(c*c+2*a*c+.01)**2).cumprod()\n  x=np.random.default_rng(0).normal(0,.1,(100000,19));x+=0\n  y=((c+(abs(x) if h else x))**2).cumprod(1)\n  print(h,t,g[[3,4,18]],((y*y).mean(0)/y.mean(0)**2)[[3,4,18]])`)\n"
+  },
+  {
+    "line": 52,
+    "redacted": false,
+    "input": "await eval(load(\"f\"))(`from scipy.integrate import quad\nfrom scipy.optimize import brentq as root\nfor m in (.73,.75):\n def run(a,b,final=False):\n  def H(r,c):return 1-.054675*r*r*(1+c*r**(-3*(1+a)*(1+b)))**(1/(1+b))\n  def F(r,c):return quad(H,1,r,args=(c,))[0]\n  c=root(lambda c:F(m,c),0,1000)\n  k=-H(m,c)/2/m\n  if final:\n   r=root(lambda r:r*H(r,c)-3*F(r,c),1.001,3)\n   f=lambda x:F(x,c)/x\n   V=lambda x:f(x)/x**2\n   for h in [.001,.0001]:\n    lam=(-r*r*f(r)/2*(V(r+h)+V(r-h)-2*V(r))/h**2)**.5\n    print(m,a,c,k,r,lam,lam/2/k,F(m,c),f(r))\n  return k\n K=run(.1,1,True)\n run(root(lambda a:run(a,.5)-K,0,.3),.5,True)`)\n"
+  },
+  {
+    "line": 75,
+    "redacted": false,
+    "input": "store(\"c\",`import numpy as np,itertools,functools\nI=np.eye(2);X=I[::-1];Z=np.diag([1,-1]);Y=1j*X@Z\ns=np.sin(.35);c=np.cos(.35);R=I*np.cos(.175)-1j*X*np.sin(.175);D=np.diag(np.exp(-.075j*np.array([1,-1])))\ndef calc(p,old,L):\n a=.2*p*old;b=.4*p-a\n def mixer(M):\n  M=R@M@R.conj().T\n  M=M*(1-a)+a*X@M@X\n  M=M*(1-b)+b*Z@M@Z\n  return D@M@D.conj().T\n rho={q:mixer((I+q*Z)/2) for q in (-1,1)}\n T=np.array([[mixer(np.outer(i,j)) for j in I] for i in I])\n directions=[(1,0),(-1,0),(0,1),(0,-1)]\n def adj(u):\n  return [(u[0]+i,u[1]+j) for i,j in directions if 0<=u[0]+i<L and 0<=u[1]+j<L]\n def q(u):return (-1)**sum(u)\n def W(u):return (1-2*p)**sum(1+int(v>u) for v in adj(u))\n B=(1-2*p)*(1-.2*p)\n def local(u):\n  star=[u]+adj(u);n=len(star)\n  vals=np.array(list(itertools.product([0,1],repeat=n)))\n  z=1-2*vals\n  M=np.ones((len(z),len(z)),complex)\n  outer={}\n  for k,v in enumerate(star):\n   i=vals[:,k];h=z[:,k];active=i[:,None]!=i\n   M*=rho[q(v)][i[:,None],i]*W(v)**active\n   for w in adj(v):\n    if w not in star:outer[w]=outer.get(w,0)+h\n    elif v==u:\n     g=z[:,star.index(w)]*h\n     M*=np.exp(-.15j*(g[:,None]-g))*B**(g[:,None]!=g)\n  for v,h in outer.items():\n   phase=.15*(h[:,None]-h)\n   M*=np.cos(phase)-1j*q(v)*c*(1-2*a)*np.sin(phase)\n  M=M.reshape([2]*(2*n))\n  for k in range(n):\n   M=np.tensordot(M,T,axes=([0,n],[0,1]))\n   M=np.moveaxis(M,-2,n-1)\n  M=M.reshape((2**n,2**n))\n  result=0\n  for i in range(2**(n-1)):\n   t=.30*sum(z[i,1:])\n   O=(1-2*a)*(c*Z+s*W(u)*B**(n-1)*(Y*np.cos(t)+X*np.sin(t)))\n   idx=[i,i+2**(n-1)]\n   result+=np.trace(O@M[np.ix_(idx,idx)]).real\n  return result*q(u)\n return np.array([[local((x,y)) for y in range(3)] for x in range(3)]) if L>=6 else np.array([[local((x,y)) for y in range(L)] for x in range(L)])\nfor o in [1,0]:\n for h in [1e-5,1e-6]:\n  A=(calc(h,o,8)-calc(-h,o,8))/(2*h)\n  print(A)\n  for l in [6,8,10,12]:\n   w=np.array([2,2,l-4])\n   print(l,w@A@w/l**2)\nprint(calc(0,1,2),(calc(1e-6,1,2)-calc(-1e-6,1,2))/2e-6)`)\nawait eval(load(\"f\"))(load(\"c\"))\n"
+  },
+  {
+    "line": 82,
+    "redacted": false,
+    "input": "store(\"d\",load(\"c\").split(\" return np.array([[local\")[0]+` return local\nfor o in [1,0]:\n for h in [1e-5,1e-6]:\n  plus=calc(h,o,8);minus=calc(-h,o,8)\n  groups=[[0,7],[1,6],[2,3]]\n  A=np.array([[np.mean([(plus((x,y))-minus((x,y)))/(2*h) for x in g for y in f]) for f in groups] for g in groups])\n  print(A)\n  for l in [6,8,10,12]:\n   w=np.array([2,2,l-4])\n   print(l,w@A@w/l**2)`)\nawait eval(load(\"f\"))(load(\"d\"))\n"
+  },
+  {
+    "line": 89,
+    "redacted": false,
+    "input": "await eval(load(\"f\"))(load(\"c\").split(\"for o in [1,0]\")[0]+`\ndef brute(p):\n H=(Z+X)/np.sqrt(2);E=np.diag(np.exp(-.15j*np.array([1,-1])))\n def embed(U,k):\n  return np.kron(np.kron(np.eye(2**k),U),np.eye(2**(3-k)))\n rho=np.outer(np.eye(16)[6],np.eye(16)[6])\n def gate(U,ks,rate):\n  nonlocal rho\n  rho=U@rho@U.conj().T\n  for k in ks:\n   A=embed(Z,k)\n   rho=(1-rate)*rho+rate*A@rho@A\n for _ in range(3):\n  for i,j in [(0,2),(1,3),(0,1),(2,3)]:\n   CX=np.eye(16)[[k^((k>>(3-i)&1)<<(3-j)) for k in range(16)]]\n   gate(CX,[i,j],p);gate(embed(E,j),[j],p*.1);gate(CX,[i,j],p)\n  for k in range(4):\n   for U in [H,D,H,np.diag(np.exp(-.075j*np.array([1,-1])))]:gate(embed(U,k),[k],p*.1)\n return np.array([np.trace(rho@embed(Z,k)).real for k in range(4)])*[1,-1,-1,1]\nprint(brute(0),(brute(1e-6)-brute(-1e-6))/2e-6)`)\n"
+  },
+  {
+    "line": 96,
+    "redacted": false,
+    "input": "await eval(load(\"f\"))(load(\"c\").split(\"for o in [1,0]\")[0]+`\ndef brute(p):\n H=(Z+X)/np.sqrt(2);E=np.diag(np.exp(-.15j*np.array([1,-1])))\n def embed(U,k):\n  return np.kron(np.kron(np.eye(2**k),U),np.eye(2**(3-k)))\n rho=np.outer(np.eye(16)[6],np.eye(16)[6])\n def gate(U,ks,rate):\n  nonlocal rho\n  rho=U@rho@U.conj().T\n  for k in ks:\n   A=embed(Z,k)\n   rho=(1-rate)*rho+rate*A@rho@A\n for _ in range(3):\n  for i,j in [(0,2),(1,3),(0,1),(2,3)]:\n   CX=np.eye(16)[[k^((k>>(3-i)&1)<<(3-j)) for k in range(16)]]\n   gate(CX,[i,j],p);gate(embed(E,j),[j],p*.1);gate(CX,[i,j],p)\n  for k in range(4):\n   for U in [H,np.diag(np.exp(-.175j*np.array([1,-1]))),H,D]:gate(embed(U,k),[k],p*.1)\n return np.array([np.trace(rho@embed(Z,k)).real for k in range(4)])*[1,-1,-1,1]\nprint(brute(0),(brute(1e-6)-brute(-1e-6))/2e-6)`)\n"
+  },
+  {
+    "line": 103,
+    "redacted": false,
+    "input": "text(load(\"d\"))\n"
+  },
+  {
+    "line": 109,
+    "redacted": false,
+    "input": "await eval(load(\"f\"))(load(\"d\").replace(\"outer.get(w,0)+h\",\"outer.get(w,0)+h;M*=B**active\")+`\nprint([(calc(1e-6,1,2)(u)-calc(-1e-6,1,2)(u))/2e-6 for u in [(0,0),(0,1),(1,1)]])`)\n"
+  }
+]

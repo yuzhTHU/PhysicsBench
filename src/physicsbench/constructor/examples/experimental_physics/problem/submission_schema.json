@@ -1,0 +1,25 @@
+{
+  "required_files": [
+    "answer.md",
+    "workflow.py",
+    "evidence.csv"
+  ],
+  "tables": {
+    "evidence.csv": {
+      "columns": [
+        "observable",
+        "condition",
+        "value",
+        "unit"
+      ],
+      "keys": [
+        "observable",
+        "condition",
+        "unit"
+      ],
+      "numeric": [
+        "value"
+      ]
+    }
+  }
+}

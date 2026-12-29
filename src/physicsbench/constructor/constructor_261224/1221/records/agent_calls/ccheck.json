@@ -1,0 +1,212 @@
+[
+  {
+    "line": 25,
+    "redacted": true,
+    "input": "store(\"ids\",\"29472 29949 30550 31085 31113 29760 30504 29530 29555 29625 29881 29897 30500 31003 31192 14273 29702 29887 30250 30331 30469 30780 31086 31207 15365 16374 29600 29644 29197 30160 30336 30712 30516\".split(' '))\nstore(\"run\",`async (ids)=>{let r=await tools.exec_command({cmd:\\`python3 -B -c 'import concurrent.futures as c,subprocess as s,json\ndef read(k):\n p=s.run([\"curl\",\"-fsSL\",\"--retry\",\"3\",\"--retry-all-errors\",\"--max-time\",\"18\",\"https://arxiv.org/pdf/2612.\"+k],capture_output=True)\n t=s.run([\"<home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/poppler/bin/pdftotext\",\"-\",\"-\"],input=p.stdout,capture_output=True)\n print(k,json.dumps(t.stdout.decode() or p.stderr.decode(),ensure_ascii=False),flush=True)\nwith c.ThreadPoolExecutor(4) as e:list(e.map(read,\"\\${ids.join(' ')}\".split()))'\\`,sandbox_permissions:'require_escalated',justification:'是否允许只读访问 arXiv 计算物理论文并在内存中核对全文？',max_output_tokens:1500000,yield_time_ms:1000});let buf='';while(1){buf+=r.output;let lines=buf.split('\\\\n');buf=lines.pop();for(let l of lines){try{let i=load('ids').indexOf(l.slice(0,5))+1,t=JSON.parse(l.slice(6));store('c'+i,t);text([i,t.length,t.slice(0,100)])}catch{ text(l.slice(0,150)) }}if(!r.session_id)break;r=await tools.write_stdin({session_id:r.session_id,chars:'',yield_time_ms:2000,max_output_tokens:1500000})}}`)\nawait eval(load('run'))(load('ids'))\n"
+  },
+  {
+    "line": 31,
+    "redacted": false,
+    "input": "// @exec: {\"yield_time_ms\": 1}\nfor(let i=7;i<20;i+=3)await eval(load('run'))(load('ids').slice(i,Math.min(20,i+3)))\n"
+  },
+  {
+    "line": 37,
+    "redacted": false,
+    "input": "store('s',`(ids,re,len=180,n=4)=>{for(let i of ids){let t=load('c'+i)?.replace(/\\\\s+/g,' ');if(!t)continue;text([i,[...t.matchAll(re)].slice(0,n).map(m=>t.slice(m.index,m.index+len))])}}`)\neval(load('s'))([1,2,3,4,5,6,7],/Fig(?:ure)?\\.? \\d+[:.] |Table \\d+[:.] |data availability|github.com/gi,165,7)\n"
+  },
+  {
+    "line": 47,
+    "redacted": false,
+    "input": "eval(load('s'))([1,2,3,4,5,6,7],/TABLE IV\\. Short|FIG\\. 4\\. A single|Fig\\. 3\\. Numerical|TABLE [IV]+\\. |Table [2-5]:|FIG\\. 2\\. Long|github\\.com|Data availability/gi,410,3)\ntext(await tools.exec_command({cmd:\"python3 -B -c 'import numpy,scipy'\"}))\n"
+  },
+  {
+    "line": 58,
+    "redacted": false,
+    "input": "eval(load('s'))([1,2,4,5,6,7],/TABLE IV\\. Short|FIG\\. 4\\. A single|TABLE III\\. [A-Z]|data and code|available (?:at|on|upon|from)|zenodo|FIG\\. 4\\. a. Temperature|TABLE I\\. Relative/gi,670,2)\n"
+  },
+  {
+    "line": 62,
+    "redacted": false,
+    "input": "eval(load('s'))([1,2,4,5,6],/sin x|pitchfork|Rcrit =|Figure [5678]:|FIG\\. (?:8|9|10)\\./gi,250,4)\n"
+  },
+  {
+    "line": 74,
+    "redacted": false,
+    "input": "eval(load(\"s\"))([4,6],/TABLE II\\. [A-Z]|FIG\\. 8\\. a\\. In|FIG\\. 9\\. The critical/gi,780,3)\nfor(let i=8;i<=19;i++){let t=load('c'+i).replace(/\\s+/g,' ');text([i,t.slice(280,890)])}\n"
+  },
+  {
+    "line": 80,
+    "redacted": false,
+    "input": "eval(load('s'))([1,4],/sinh y|TABLE I\\. Process|µm,|µm and/gi,610,2)\n"
+  },
+  {
+    "line": 84,
+    "redacted": false,
+    "input": "store('py',`async c=>text((await tools.exec_command({cmd:'python3 -B -c \\\\''+c+'\\\\''})).output)`)\nawait eval(load('py'))(`import numpy as np\nfrom scipy.integrate import solve_bvp\nfor T in [.01,.1,1,2]:\n t=np.linspace(0,T,301)\n def f(t,z):\n  x,y,p,q=z;a,b,c,d=np.sin(x)*.5,np.cos(x)*.5,np.sinh(y),np.cosh(y);D=d-b\n  return np.array([c/D+p,-a/D+q,(p*c*a+q*(b*D-a*a))/D**2,(-p*(d*D-c*c)-q*a*c)/D**2])\n z=solve_bvp(f,lambda a,b:[a[0],a[1],b[0]-2*np.pi,b[1]],t,np.array([t*2*np.pi/T,t*0,t*0+2*np.pi/T,t*0]),tol=1e-7)\n print(T,z.success,np.mean(np.sum(z.sol(t)[2:]**2,axis=0)),np.trapezoid(np.linalg.norm(f(t,z.sol(t))[:2],axis=0),t))\nfor k,n in zip([2.5,64.1,189.4,298.5],[.553,.258,.15,.101]):print(.5*.055*1e6/(3**((1+n)/2)*k*(60e-6/(np.pi*.002**3))**n))`)\n"
+  },
+  {
+    "line": 99,
+    "redacted": false,
+    "input": "eval(load('s'))([8,9,10,11,12,15,16,17,18,19,20],/(?:FIG\\.|Figure|TABLE) (?:[123]|[IV]+)[.:] |github\\.com|zenodo/gi,180,4)\n"
+  },
+  {
+    "line": 103,
+    "redacted": false,
+    "input": "eval(load('s'))([8,12,16,17,18,19,20],/TABLE I[.:] (?:Fit|Impulsive|ϕ)|TABLE 1: Protocol|Table 2\\. Multiroot|FIG\\. [456]\\. |particle-based model is/gi,450,3)\n"
+  },
+  {
+    "line": 107,
+    "redacted": false,
+    "input": "eval(load('s'))([8,12,17,18,19],/L = 400|Thiele equation|Pref =|single pulse |Table 1: Protocol|TABLE IV\\. [A-Z]/gi,380,4)\n"
+  },
+  {
+    "line": 111,
+    "redacted": false,
+    "input": "await eval(load(\"py\"))(`import numpy as np\nfrom scipy.linalg import expm,eigh_tridiagonal\nfrom scipy.optimize import minimize_scalar\nj=np.arange(29);a=(j+1)/np.sqrt((2*j+1)*(2*j+3));M=np.diag(a,1)+np.diag(a,-1);K=expm(1j*2.67268*(M@M)[::2,::2]/2);J=np.arange(0,30,2)\ndef leak(t):\n v=(K@np.diag(np.exp(-2j*np.pi*t*J*(J+1)/6))@K)[:2,:2]\n return 1-min(np.linalg.svd(v,compute_uv=False))**2\nprint(leak(0),leak(1.06),minimize_scalar(leak,bounds=(1,1.12),method=\"bounded\"))\nfor s in [.3,.5,.7]:\n y=[]\n for n in [400,600,800,1000]:\n  v=eigh_tridiagonal(np.arange(1,n+1)**s,-np.ones(n-1))[1]\n  y.append(np.mean(np.sort((v**4).sum(0))[int(.6*n):int(.8*n)]))\n print(s,y,-np.polyfit(np.log([400,600,800,1000]),np.log(y),1)[0])`)\neval(load('s'))([8,12,18],/D2 = 0\\.|F ij =|Table 1: Protocol/gi,750,1)\n"
+  },
+  {
+    "line": 118,
+    "redacted": false,
+    "input": "eval(load('s'))([12,18],/Here C = µ|Figure 2: The fully/gi,1350,1)\nfor(let i=21;i<=33;i++){let t=load('c'+i).replace(/\\s+/g,' ');text([i,t.slice(400,860)])}\n"
+  },
+  {
+    "line": 124,
+    "redacted": false,
+    "input": "eval(load('s'))([18,12,16,13],/M \\(q\\) =|FIG\\. 3\\. Particle|∆q|Theorem 1\\.1/gi,400,2)\n"
+  },
+  {
+    "line": 128,
+    "redacted": false,
+    "input": "await eval(load('py'))(`import numpy as np\nN=[40,80,160,320]\nS=[np.linalg.svd(np.eye(2*n)*2-np.diag(([4,1]*n)[:-1],1),compute_uv=False)[-1] for n in N]\nprint(S,-np.polyfit(np.log(N),np.log(S),1)[0])`)\n"
+  },
+  {
+    "line": 143,
+    "redacted": false,
+    "input": "eval(load('s'))([21,22,23,24,25,26,27,28,29,30,31,32,33],/(?:FIG\\.|Figure|TABLE|Fig\\.) (?:[123]|[IV]+)[.:] |github\\.com|zenodo/g,180,4)\n"
+  },
+  {
+    "line": 147,
+    "redacted": false,
+    "input": "eval(load('s'))([21,22,23,24,26,28,29,31,32,33],/Figure 1: Minimal|FIG\\. 1\\. Signed|TABLE I\\. |TABLE II\\. |FIG\\. [456]\\. |Table [123]\\. |Table [123]: |Table [123] /g,310,3)\n"
+  },
+  {
+    "line": 153,
+    "redacted": false,
+    "input": "eval(load('s'))([23,24,33],/Z\\(L\\) =|open 8 × 8|FIG\\. 2\\. Dephasing|FIG\\. 1\\. \\(a\\) The scheme|short-time regime|Table 2\\. |Table 3\\. |\\(2\\.10\\)/gi,560,4)\n"
+  },
+  {
+    "line": 159,
+    "redacted": false,
+    "input": "eval(load('s'))([24,33],/Table 2\\. Scalar|Gaussian|uniform distribution|staggering angle θ =/gi,1400,2)\n"
+  },
+  {
+    "line": 163,
+    "redacted": false,
+    "input": "eval(load('s'))([24,33,32,29,26,21],/normal distribution|distributed|sh = 1|ρ\\(r\\) =|Figure 1: Minimal|Fig\\. 6, the|FIG\\. 4\\. Loading|FIG\\. 4\\. \\(a\\) Number/gi,450,3)\n"
+  },
+  {
+    "line": 169,
+    "redacted": false,
+    "input": "store('33p',`from scipy.integrate import quad\nfrom scipy.optimize import brentq\nimport numpy as np\ndef calc(a,b,x=.73):\n L=.135**2*3;m=3*(1+a)*(1+b)\n def u(r,C):return 1-r*r*L*(1+C*r**(-m))**(1/(1+b))\n C=brentq(lambda c:quad(lambda r:u(r,c),x,1)[0],0,1e5)\n v=lambda r:u(r,C)\n k=-v(x)/(2*x)\n F=lambda r:quad(v,1,r)[0]/r\n r=brentq(lambda r:v(r)-3*F(r),1,4)\n g=3*(1+a)*C/(C+r**m)\n d=np.sqrt(F(r)*(2-g*(1-v(r)))/2)/r/2\n return C,k,r,d,d/k\nfor x in [.73,.75]:\n R=calc(.1,1,x);A=brentq(lambda a:calc(a,.5,x)[1]-R[1],0,.3);print(x,R,A,calc(A,.5,x))`)\nawait eval(load('py'))(load('33p'))\nlet t=load('c24').replace(/\\s+/g,' ');text(t.slice(t.indexOf('distributed')-590,t.indexOf('distributed')+55))\n"
+  },
+  {
+    "line": 176,
+    "redacted": false,
+    "input": "eval(load('s'))([24,32,23],/short interaction times|Gaussian|uniform |N[eé]el state|θJ , θx , θz|driving step t/gi,510,3)\n"
+  },
+  {
+    "line": 180,
+    "redacted": false,
+    "input": "eval(load('s'))([23,24,32],/Figure 1 defines|the first kick|For short|folded|Jt \\(w\\)|\\|y\\(x/gi,780,2)\n"
+  },
+  {
+    "line": 186,
+    "redacted": false,
+    "input": "for(let [i,q] of [[23,'Figure 1 defines'],[32,'uniform on [0'],[32,'(4) immediately'],[4,'(20)'],[4,'q daughter'],[3,'Fig. 3. Numerical']]){let t=load('c'+i).replace(/\\s+/g,' '),n=t.indexOf(q);text(t.slice(n-300,n+((i==23)?1660:600)))}\n"
+  },
+  {
+    "line": 200,
+    "redacted": false,
+    "input": "await eval(load('py'))(`import numpy as np\nfrom scipy.integrate import solve_bvp\nfrom scipy.linalg import eigh_tridiagonal,expm\nfor T in [.01,.1,.5,1,2]:\n t=np.linspace(0,T,2001)\n def f(t,z):\n  x,y,p,q=z;a,b,c,d=np.sin(x)*.5,np.cos(x)*.5,np.sinh(y),np.cosh(y);D=d-b\n  return np.array([c/D+p,-a/D+q,(p*c*a+q*(b*D-a*a))/D**2,(-p*(d*D-c*c)-q*a*c)/D**2])\n z=solve_bvp(f,lambda a,b:[a[0],a[1],b[0]-2*np.pi,b[1]],t,np.array([t*2*np.pi/T,t*0,t*0+2*np.pi/T,t*0]),tol=1e-8)\n print(T,z.success,np.trapezoid(np.sum(z.sol(t)[2:]**2,axis=0),t),np.trapezoid(np.linalg.norm(f(t,z.sol(t))[:2],axis=0),t),z.sol(T/2))\nfor s in [.3,.5,.7]:\n n=1200;v=eigh_tridiagonal(np.arange(1,n+1)**s,-np.ones(n-1))[1];print(s,np.mean(np.sort((v**4).sum(0))[720:960]))\nj=np.arange(29);a=(j+1)/np.sqrt((2*j+1)*(2*j+3));M=np.diag(a,1)+np.diag(a,-1);K=1j*2.67268*(M@M)[::2,::2];J=np.arange(0,30,2)\nfor x in [.4,.6]:\n v=(expm((1-x)*K)@np.diag(np.exp(-2j*np.pi*1.06*J*(J+1)/6))@expm(x*K))[:2,:2]\n print(x,1-min(np.linalg.svd(v,compute_uv=False))**2,abs(v[0]@np.array([1,1j]))**2/2)\nfor g in [.4,.5,.6]:\n n=100;print(g,np.linalg.svd(np.eye(2*n)*2-np.diag(([4,2*g]*n)[:-1],1),compute_uv=False)[-1])`)\neval(load('s'))([18,32,4],/H = ∑︂|H = h|Jt \\(ℓ\\)|Jt \\(l\\)|logarithmic grid of|entrance and exit passages/gi,430,2)\n"
+  },
+  {
+    "line": 207,
+    "redacted": false,
+    "input": "await eval(load('py'))(`import numpy as np\nfrom scipy.integrate import solve_bvp\nfor T in [.01,.1,.5,1,2]:\n t=np.linspace(0,T,301)\n def f(t,z):\n  x,y,p,q=z;a,b,c,d=np.sin(x)*.5,np.cos(x)*.5,np.sinh(y),np.cosh(y);D=d-b\n  return np.array([c/D+p,-a/D+q,(p*c*a+q*(b*D-a*a))/D**2,(-p*(d*D-c*c)-q*a*c)/D**2])\n z=solve_bvp(f,lambda a,b:[a[0],a[1],b[0]-2*np.pi,b[1]],t,np.array([t*2*np.pi/T,t*0,t*0+2*np.pi/T,t*0]),tol=1e-7,max_nodes=20000)\n t=np.linspace(0,T,10001);print(T,z.success,np.trapezoid(np.sum(z.sol(t)[2:]**2,axis=0),t),np.trapezoid(np.linalg.norm(f(t,z.sol(t))[:2],axis=0),t),z.sol(T/2))`)\nfor(let [i,q] of [[4,'Entrance and exit passages'],[18,'−2ξN'],[32,'2t −'],[4,'1.0099']]){let t=load('c'+i).replace(/\\s+/g,' '),n=t.indexOf(q);text(t.slice(n-400,n+740))}\n"
+  },
+  {
+    "line": 228,
+    "redacted": false,
+    "input": "eval(load(\"s\"))([4,18,32],/Since both passages|each passage|2kX|2k X|2kδ|end-slope contrast is|end-slope contrast at|yt \\(L −/gi,370,3)\n"
+  },
+  {
+    "line": 234,
+    "redacted": false,
+    "input": "store(\"4p\",`from scipy.special import betainc\nimport numpy as np\nfor N in [1000,2000]:\n r=np.geomspace(1,19300,N);x=(np.sqrt(r[1:]*r[:-1])[:,None]/r)**3\n P=np.diff(np.vstack((np.zeros(N),betainc(4,4,x.clip(0,1)),np.ones(N))),axis=0)\n for k,n in [(2.5,.553),(64.1,.258),(189.4,.15),(298.5,.101)]:\n  rc=.5*.055*1e6/(3**((1+n)/2)*k*(60e-6/(np.pi*.002**3))**n)\n  u=np.sqrt(np.maximum(r/rc-1,0));p=1-np.exp(-4/(3*n)*(u-np.arctan(u)))\n  v=np.zeros(N);v[-1]=1\n  for i in range(1,51):\n   w=v*p;v=v-w+2*(P@w)\n   if i in [20,35,50]:\n    m=v@r/v.sum();print(N,k,i,round(m,5),round(np.sqrt(v@((r-m)**2)/v.sum())/m,6),round(v@(r/r[-1])**3,6))`)\nawait eval(load(\"py\"))(load(\"4p\"))\n"
+  },
+  {
+    "line": 247,
+    "redacted": false,
+    "input": "store(\"23p\",`import numpy as np\ndef local(L,x,y,m=4):\n s=[(i,j) for i in range(L) for j in range(L) if abs(i-x)+abs(j-y)<=2];q=s.index((x,y))\n a=np.arange(2**len(s));z=1-2*((a[None,:]>>np.arange(len(s))[:,None])%2)\n d=[i for i in range(len(s)) if z[i].size];r=[abs(i-x)+abs(j-y) for i,j in s]\n v=np.zeros(len(a),complex);v[sum(2**k for k,(i,j) in enumerate(s) if (i+j)%2)]=1\n v=v[None,:]\n for kick in range(3):\n  edges=[(i,j) for i,(p,b) in enumerate(s) for j,(c,e) in enumerate(s) if abs(p-c)+abs(b-e)==1 and j>i and min(r[i],r[j])<=2-kick]\n  if kick:\n   v*=np.exp(-.15j*sum(z[i]*z[j] for i,j in edges))\n   v=np.vstack([v]+[v[0]*w for i,j in edges for w in [np.sqrt(2)*z[i],z[j],np.sqrt(1.1)*z[i]*z[j]]])\n  for i in d:\n   if r[i]>2-kick:continue\n   flip=a^(1<<i)\n   v=np.cos(.175)*v-1j*np.sin(.175)*v[:,flip]\n   if m==4:v=np.vstack([v,np.sqrt(.2)*v[0,flip]])\n   v*=np.exp(-.075j*z[i])\n   v=np.vstack([v,np.sqrt(.2 if m==4 else .4)*z[i]*v[0]])\n p=abs(v)**2\n return np.sum((p[1:]@z[q])-(p[1:].sum(axis=1))*(p[0]@z[q]))*(-1)**(x+y)\nfor m in [4,2]:\n C=np.array([[(local(8,x,y,m)+local(8,7-x,y,m))/2 for y in range(3)] for x in range(3)])\n print(C)\n for L in [6,8,10,12,14]:\n  u=np.array([2,2,L-4])/L;print(m,L,u@C@u)`)\nawait eval(load(\"py\"))(load(\"23p\"))\n"
+  },
+  {
+    "line": 254,
+    "redacted": false,
+    "input": "store(\"23p\",load('23p').replace('(local(8,x,y,m)+local(8,7-x,y,m))/2','sum(local(8,i,j,m) for i in [x,7-x] for j in [y,7-y])/4'))\nawait eval(load(\"py\"))(load(\"23p\"))\n"
+  },
+  {
+    "line": 267,
+    "redacted": false,
+    "input": "store('32p',`import numpy as np\nfrom scipy.stats import rankdata\ndef go(seed,L):\n n=2048;d=L//2\n U=np.random.default_rng(seed).random((L+1,n+L))\n V=np.full((n,L+1),np.inf);V[:,d]=0\n Y=np.arange(n)\n p=[]\n for i in range(1,L+1):\n  b=np.pad(V,((0,0),(1,1)),constant_values=np.inf)\n  A=np.stack([b[:,i:i+L+1] for i in range(3)])\n  p.append(A.argmin(0).astype(int)-1)\n  V=A.min(0)+np.lib.stride_tricks.sliding_window_view(U[i],L+1)\n j=np.full(n,d);r=np.zeros((L+1,n))\n for i in reversed(range(L)):\n  j+=p[i][Y,j];r[i]=j-d\n S=L+np.diff(r.sum(0));l=L//8;J=-(r[l]+r[-l-1])/l\n B=np.lib.stride_tricks.sliding_window_view(S,5).max(-1)>=L**(5/3)/2\n def auc(a):\n  k=B.sum();return (rankdata(a)[B].sum()-k*(k+1)/2)/k/(len(B)-k)\n print(L,seed,S.min(),B.sum(),auc(J[:-5]),auc(np.std(r,axis=0)[:-5]))\nfor L in [64,128]:\n for seed in [41,42,43]:go(seed,L)`)\nawait eval(load('py'))(load('32p'))\n"
+  },
+  {
+    "line": 280,
+    "redacted": false,
+    "input": "eval(load('s'))([3,12,16,19],/\\(5\\.2\\)|\\(5\\.3\\)|\\(5\\.4\\)|\\(5\\.5\\)|MS =|γ0 =|TABLE IV\\. Extracavity|\\(27\\)|\\(28\\)|\\(10\\) |\\(11\\) /gi,330,4)\n"
+  },
+  {
+    "line": 286,
+    "redacted": false,
+    "input": "for(let [i,q] of [[3,'(5.4)'],[19,'TABLE IV. Extracavity'],[16,'0.5826'],[12,'For Fig. 3, we identify']]){let t=load('c'+i).replace(/\\s+/g,' '),n=t.indexOf(q);text(t.slice(n-200,n+1290))}\n"
+  },
+  {
+    "line": 292,
+    "redacted": false,
+    "input": "await eval(load(\"py\"))(`import numpy as np\ns=np.sqrt(.5)\nfor t in [.2,.5,.8]:\n for b in [0,1]:\n  d=2*(1+1/s)*(np.cos(t)-1)\n  x=np.sin(t)/s;y=x*s;h=1+b*(np.cos(t)-1)/2\n  print(t,b,np.linalg.eigvals([[d,-2j*x+.5j*b*y,-2j*y-.5j*b*x],[-2j*x,d,h],[-2j*y,-h,d]]))`)\n"
+  },
+  {
+    "line": 299,
+    "redacted": false,
+    "input": "for(let [i,q] of [[19,'(27) Formulae'],[19,'(23)'],[16,'(17)'],[16,'(16)']]){let t=load('c'+i).replace(/\\s+/g,' '),n=t.indexOf(q);text(t.slice(n-570,n+450))}\n"
+  },
+  {
+    "line": 305,
+    "redacted": false,
+    "input": "await eval(load(\"py\"))(`import numpy as np\na,b,w=13.2,.002,4.94;T=np.sqrt(a*b)/2;K=np.diag(np.sqrt([a,b,a,b]))\nfor d in [0,.1,.5,.75,1]:\n S=T*d/(2*(w-d))\n H=np.array([[w,T,0,S],[T,w,S,0],[0,-S,-w,-T],[-S,0,-T,-w]])\n R=np.eye(4)-K@np.linalg.inv(K@K/2+1j*(H-w*np.eye(4)))@K\n r=R[0];g=abs(r[1])**2;n=sum(abs(r[2:])**2)\n print(d,g,n,1-np.exp(-4*(g**.5-1)**2/(1+n))/(1+n),np.max(np.linalg.eigvals(-1j*H-K@K/2).real))`)\n"
+  },
+  {
+    "line": 318,
+    "redacted": false,
+    "input": "eval(load(\"s\"))([12,16],/FIG. 4. Fast|half-escape time|grid|spacing|discret/gi,450,4)\ntext(await tools.exec_command({cmd:\"python3 -B -c 'import pyscf'\"}))\n"
+  },
+  {
+    "line": 325,
+    "redacted": false,
+    "input": "store('12p',`import numpy as np\nfrom scipy.special import k1\nfrom scipy.spatial.distance import cdist\nC=4*np.pi*1e-7*580e3*1e-9/2.211e5\nfor N in [7,9]:\n for s in [0,1]:\n  x=np.indices((N,N)).reshape(2,-1).T\n  fm=(s*x[:,0]+x[:,1])%2==0\n  z=(x-(N-1)/2)*42.;r=z.copy()\n  rng=np.random.default_rng(41)\n  dt=1e-14;d=.032;B=d+8j*np.pi*fm\n  live=(~fm)&(abs(z[:,0])<max(z[:,0]))&(abs(z[:,1])<max(z[~fm,1]));m=live.sum();h=None\n  for i in range(5000):\n   dx=r[:,0,None]-r[None,:,0];dy=r[:,1,None]-r[None,:,1]\n   dx-=1000*np.rint(dx/1000);dy-=1000*np.rint(dy/1000)\n   a=np.sqrt(dx*dx+dy*dy);b=np.maximum(a,3)\n   F=5.52e-12*k1(b/30)/b*(a<180)\n   w=dt*np.column_stack(((F*dx).sum(1),(F*dy).sum(1)))+np.sqrt(2*1.380649e-23*10*C*d*dt)*rng.standard_normal(r.shape)\n   v=(w[:,0]+1j*w[:,1])/C/B*1e9\n   r[:,0]+=v.real;r[:,1]+=v.imag\n   if (i+1)%100==0:\n    live&=(abs(r[:,0])<=max(z[:,0]))&(abs(r[:,1])<=max(z[~fm,1]))\n    if live.sum()<=m/2 and h is None:h=(i+1)*1e-5\n  print(N,s,m,h,live.sum(),[((r-z)[j]**2).sum(1).mean() for j in [fm,~fm]])`)\nawait eval(load(\"py\"))(load('12p'))\n"
+  },
+  {
+    "line": 340,
+    "redacted": false,
+    "input": "text(await tools.clock__curr_time({}));eval(load(\"s\"))([16],/vα \\(q, k\\) =|Percus-Yevick static|ξc =|q c σ/gi,450,2)\n"
+  },
+  {
+    "line": 346,
+    "redacted": false,
+    "input": "let t=load('c16').replace(/\\s+/g,' ');text(t.slice(t.indexOf('ρc(k) =')-650,t.indexOf('ρc(k) =')+130))\n"
+  },
+  {
+    "line": 352,
+    "redacted": false,
+    "input": "await eval(load(\"py\"))(`import numpy as np\nfor t in [.2,.25,.3]:\n for a in [0,np.sqrt(2/np.pi)]:\n  x=np.array([np.cos(t*np.pi),np.sin(t*np.pi)])\n  s=.1\n  g=(x**4+4*a*x**3*s+6*x*x*s*s+8*a*x*s**3+3*s**4)/(x*x+2*a*x*s+s*s)**2\n  print(t,a,g,np.cumprod(np.tile(g,10))[[3,4,18]])`)\n"
+  }
+]

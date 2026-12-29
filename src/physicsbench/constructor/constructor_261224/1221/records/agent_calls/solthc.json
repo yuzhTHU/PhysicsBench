@@ -1,0 +1,47 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "store('c',`async code=>text((await tools.exec_command({cmd:\"python3 -B -c '\"+code+\"'\",sandbox_permissions:\"require_escalated\",justification:\"允许只读内存公开题面并在内存内独立解题吗？\"})).output)`);await eval(load('c'))(`import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().split(\"T23｜\")[1].split(\"T34｜\")[0])`)\n"
+  },
+  {
+    "line": 25,
+    "redacted": false,
+    "input": "await eval(load('c'))(`import numpy as np\nfrom scipy.special import jv\nfrom scipy.integrate import simpson\nfor d,e in [(4,1),(4,4),(8,1),(8,4),(6,3)]:\n x=d/2;y=45; m=9*x/(x+y)+e/2;v=81*x*y/(x+y)**2/(x+y+1)+e*e/8\n rng=np.random.default_rng(d+e);z=9*rng.beta(x,y,500000)+e*np.cos(rng.uniform(0,6.283185307,500000))**2\n print(d,e,m,v,m*m+v,2*m*m/v,z.mean(),z.var())\nfor a in [0.001,.5,1,1.3,1.5,2]:\n p=1/(2+np.sqrt(4+2*(1-a)));u=1-a*p/2\n b=(1-a)*p-3*u;r=(-b+np.sqrt(b*b-4*(2*a-3)*u*p))/2\n rho=lambda R:R*(1+p/R)**a/np.sqrt(1-2*u/R)\n print(a,p,u,r,rho(r))\n if a==1.3:\n  for R in [10,2]:\n   x=np.arcsin(rho(r)/rho(R));print(R,x,np.degrees(x if R>r else np.pi-x))\nfor a,n in [(0,0),(.5,2),(.5,4),(.5,6),(.4,3)]:\n s=np.sqrt(1-a*a);print(n,np.pi/3*(2*s-n*n*(1-s)))\n for N in [240,480,960]:\n  t=1+a*np.sin(np.arange(N)*2*np.pi*n/N);B=np.diag(t[::2])+np.roll(np.diag(t[1::2]),1,axis=0)\n  print(N,(2*N/np.pi-np.linalg.svd(B,compute_uv=False).sum())*N)`)\n"
+  },
+  {
+    "line": 33,
+    "redacted": false,
+    "input": "await eval(load('c'))(`import numpy as np\nfrom scipy.special import jv\nfrom scipy.integrate import simpson,solve_ivp\nr=np.linspace(0,.85,401);R=[np.ones_like(r),r,2*r*r-1,r**2,6*r**4-6*r**2+1,4*r**4-3*r**2,r**4]\nfor add in [0,.1]:\n for l in [2,4,6]:\n  z=0\n  for d,c in [(2,.15),(4,add)]:\n   if l<=2*d:z+=c*c/2*simpson(r*R[{(2,0):2,(2,2):3,(4,0):4,(4,2):5,(4,4):6}[d,abs(l-d)]]**2,x=r)\n  print(add,l,z/(1+.15**2/6+add**2/10))\nfor K in [400,800]:\n k=np.arange(0,K+.125,.25);v={}\n for m in range(0,11,2):\n  M=jv(m,np.outer(r,k))\n  for d in [0,2,4]:\n   v[d,m]=2*simpson(r*simpson(M*jv(d+1,k),x=k,axis=1)**2,x=r)\n print(K,[sum(c*c*v[abs(d),abs(l+d)] for d,c in [(0,1),(-2,.075),(2,.075),(-4,.05),(4,.05)])/(1+.15**2/6+.001) for l in [2,4,6]])\na=1.3;p=.2601518475690376;u=.8309012990801256\nfor R,x in [(10,25.6391176),(2,120.7602568)]:\n for angle in [x-.0001,x+.0001]:\n  H=lambda z:1+p/z;F=lambda z:(1-2*u/z)/H(z)**a\n  b=R*H(R)**(a/2)/np.sqrt(F(R))*np.sin(np.radians(angle))\n  def fun(t,y):\n   z,v=y;return [v,-b*b*.5*H(z)**(-2*a)/z**2*(2*u/z**2+F(z)*H(z)**a*(-2/z+2*a*p/(z*(z+p))))]\n  def ev(t,y):return (y[0]-2*u)*(y[0]-30)\n  ev.terminal=True\n  print(angle,solve_ivp(fun,[0,150],[R,-np.cos(np.radians(angle))],events=ev,rtol=1e-11,atol=1e-12).y[0,-1])`)\n"
+  },
+  {
+    "line": 55,
+    "redacted": false,
+    "input": "await eval(load('c'))(`import numpy as np\nfrom scipy.integrate import simpson,solve_ivp\nfrom scipy.optimize import brentq\nw=np.sqrt(1.9996)\nfor n,t in [(1,40),(1,80),(2,120)]:\n for N in [1000,4000]:\n  k=np.linspace(0,18,N+1);q=np.exp(-k)\n  def I(x):\n   z=1j*x\n   u=np.expm1(z)/z\n   for l in range(1,n+1):u=l*(u-1)/z\n   return np.where(abs(z)<.01,sum(np.math.factorial(n)*z**j/np.math.factorial(n+1+j) for j in range(7)),u)\n  def G(d):\n   o=np.sqrt(w*w+d)\n   return t/(2j*o)*(I((w+o)*t)-I((w-o)*t))\n  h=q*q+q*(q*q-1)/2*(G(-q)-G(q))\n  def show(h):\n   f=lambda x:simpson(h*np.cos(k*x),x=k)/np.pi\n   i=np.where(abs(h)>.5)[0][-1];print(np.interp(.5,abs(h[[i+1,i]]),k[[i+1,i]]),f(0),2*brentq(lambda x:abs(f(x)/f(0))**2-.5,0,1))\n  show(h)\n  if N==1000:\n   z=np.r_[-q,q]\n   def fun(x,y):\n    a,b=y.reshape(2,-1);return np.r_[b,(x/t)**n+2j*w*b-z*a]\n   y=solve_ivp(fun,[0,t],np.zeros(2*len(z),complex),method=\"DOP853\",rtol=1e-8,atol=1e-11,t_eval=[t]).y[:,0]\n   a,b=np.split(y[:len(z)],2);h2=q*q+q*(q*q-1)/2*(a-b);print(max(abs(h2-h)));show(h2)\n print(brentq(lambda x:(np.sin(x)/x if n==1 else 2*(1-np.cos(x))/x**2)-.5,.1,4))`.replace('import numpy as np','import numpy as np,math').replaceAll('np.math','math'))\n"
+  },
+  {
+    "line": 63,
+    "redacted": false,
+    "input": "await eval(load('c'))(`import numpy as np,math\nfrom scipy.integrate import simpson\nfrom scipy.optimize import brentq\nw=np.sqrt(1.9996)\nfor n,t in [(1,40),(1,80),(2,120)]:\n def h(k):\n  q=np.exp(-k)\n  def I(x):\n   z=1j*x;u=np.expm1(z)/z\n   for l in range(1,n+1):u=l*(u-1)/z\n   return np.where(abs(z)<.1,sum(math.factorial(n)*z**j/math.factorial(n+1+j) for j in range(10)),u)\n  def G(d):\n   o=np.sqrt(w*w+d)\n   return t/(2j*o)*(I((w+o)*t)-I((w-o)*t))\n  return q*q+q*(q*q-1)/2*(G(-q)-G(q))\n print(brentq(lambda x:abs(h(x))-.5,0,5),h(np.array([2,4,6,8,9,12.])))\n for N in [1000,4000]:\n  k=np.linspace(0,18,N+1);a=h(k)\n  f=lambda x:simpson(a*np.cos(k*x),x=k)/np.pi\n  print(f(0),2*brentq(lambda x:abs(f(x)/f(0))**2-.5,0,1))`)\n"
+  },
+  {
+    "line": 71,
+    "redacted": false,
+    "input": "await eval(load('c'))(`import numpy as np\nfrom scipy.integrate import simpson\nfrom scipy.optimize import brentq\nw=np.sqrt(1.9996)\ndef h(k):\n q=np.exp(-k)\n def I(x):\n  z=1j*x;return (2*(np.expm1(z)/z-1)/z-1)/z\n def G(d):\n  o=np.sqrt(w*w+d)\n  return 120/(2j*o)*(I((w+o)*120)-I((w-o)*120))\n return q*q+q*(q*q-1)/2*(G(-q)-G(q))\nprint(brentq(lambda x:abs(h(x))-.5,0,5))\nfor N in [1000,4000]:\n k=np.linspace(0,18,N+1);a=h(k)\n f=lambda x:simpson(a*np.cos(k*x),x=k)/np.pi\n print(f(0),2*brentq(lambda x:abs(f(x)/f(0))**2-.5,0,1))`)\n"
+  },
+  {
+    "line": 85,
+    "redacted": true,
+    "input": "await eval(load(\"c\"))(`import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().split(\"T23｜\")[1].split(\"T24｜\")[0])`)\n"
+  },
+  {
+    "line": 93,
+    "redacted": false,
+    "input": "store(\"sol\",`import numpy as np\nfrom scipy.signal import fftconvolve\nfrom scipy.linalg import solve\ndef calc(T,k,L=14):\n d=3.06*np.sqrt(1-T);h=d/k;n=int(L/h);i=np.arange(k,n);e=(i+.5)*h\n a=np.arange(k,n+1)*h;a[0]=d\n A=np.diff(np.sqrt(a*a-d*d))/h;D=d*np.diff(np.arccosh(a/d))/h\n b=.5/np.cosh(e/(2*T)); x=np.sqrt(1-(d/e)**2)\n def ext(a,s):return np.r_[s*a[::-1],np.zeros(2*k),a]\n B=ext(A*b,1);V=ext(D*b,-1)\n W=(fftconvolve(B,B)-fftconvolve(V,V))*h\n z=slice(3*n-1+k,4*n-1)\n diag=b*h*(A*fftconvolve(B,W)[z]+D*fftconvolve(V,W)[z])\n p=i[:,None];M=np.diag(diag)-h*b[:,None]*b[None,:]*(W[2*n-1+p-i]+W[2*n+p+i])\n y=solve(M,b*b,assume_a=\"pos\")\n res=2*h*np.sum(b*b*y)\n return res,y[0]/y[int(1/h)],x[0],res*d\nfor k in [2,4,8,12]:\n a=calc(.9975,k);b=calc(.99,k);print(k,a,b,a[0]/b[0])\nfor d in [.08,.04,.02]:\n print(d,calc(1-(d/3.06)**2,2))`);await eval(load('c'))(load('sol'))\n"
+  },
+  {
+    "line": 109,
+    "redacted": false,
+    "input": "await eval(load(\"c\"))(load(\"sol\").split(\"for k in [2\")[0]+`for k in [16,24]:\n a=calc(.9975,k,18);b=calc(.99,k,18);print(k,a,b,a[0]/b[0])`)\n"
+  }
+]

@@ -1,0 +1,30 @@
+from scipy.special import roots_legendre as lg
+for N in [120,240]:
+ l,w=lg(N);l=(l+1)*12;w=w*12
+ u,v=lg(N//2)
+ for t in [.01,1,.1]:
+  def calc(k):
+   q=np.sqrt(l[:,None]**2+k*k-2*l[:,None]*k*u);C=4*np.pi*(np.sin(q)-q*np.cos(q))*np.exp(-1e-4*q*q)/q**3
+   times=(np.exp(-2*k*k*t)-np.exp(-2*q*q*t))/(2*(q*q-k*k))
+   return k*k*(w@(C*C*times)@(v*(1-u*u)))/(2*np.pi**2)
+  r=opt.minimize_scalar(lambda x:-calc(x),bounds=(.2,3.5),method="bounded");print('T13',r.x,-r.fun)
+from scipy.special import factorial
+from scipy.linalg import eigh
+a=np.diag(np.sqrt(np.arange(1,13)),1);p=np.arange(13);y=.8**p/np.sqrt(factorial(p))*(p%2==0);y/=la.norm(y);P=np.outer(y,y)
+K=a@a-.64*np.eye(13);K=K.T@K
+for et,xx,yy,w in [(.8,1.20552031,4.42043613,.93907134),(.95,1.27289603,20.15910449,.9814647),(.88,1.24089415,7.90278057,.9592712)]:
+ M=et*(p@y.__class__(y) if False else p@(y*y));R=la.norm((et*a@a-.64*np.eye(13))@y)**2
+ H=P+xx*np.diag(p)+yy*K;res=eigh(H)[0][0]-xx*M-yy*R
+ print('T19',res)
+for n in [1,2]:
+ for t in ([40,80] if n==1 else [120]):
+  # time convolution, use complex envelope
+  w=1.9996**.5
+  z,v=lg(180);s=(z+1)*t/2;v=v*t/2*np.exp(1j*w*s)*(1-s/t)**n
+  def H(k):
+   q=np.exp(-np.atleast_1d(k));f=lambda b:np.sin(b[:,None]*s)@v/b
+   return q*q+q*(q*q-1)*(f(np.sqrt(w*w-q))-f(np.sqrt(w*w+q)))/2
+  B=opt.brentq(lambda k:abs(H(k)[0])-.5,1,5)
+  x,y1=lg(600);k=8*(x+1);h=H(k)*y1;u0=abs(h.sum())**2
+  width=2*opt.brentq(lambda x:abs(np.cos(x*k)@h)**2/u0-.5,.01,1)
+  print('T24',B,width)

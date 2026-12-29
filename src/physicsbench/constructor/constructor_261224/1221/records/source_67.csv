@@ -1,0 +1,68 @@
+﻿题号,arXiv,论文题名
+T01,2612.31225,A theory of intermittency in active nematics at a low density of defects
+T02,2612.26369,Low-Reynolds-number drag on a sphere to cubic order
+T03,2612.29744,Semiclassical $\hbar$-Expansion of Stationary States in the Wigner-Weyl Formalism
+T04,2612.30898,Non-Markovianity as a Resource for Continuous Sensing
+T05,2612.30899,Dynamical equivalence and universality in sample-space reducing processes: the canonical representation of stationary distributions
+T06,2612.29569,Coalescing and Annihilating particles on a torus
+T07,2612.29833,Information-weighted dissipation and the thermal noise of precision measurements
+T08,2612.30030,Asymptotic Decoupling of Thermodynamics and Quantum Theory in Quantum Thermodynamics
+T09,2612.30401,Floquet-coherence-induced nonequilibrium energy transport in a driven spin-boson model with noncommuting bath couplings
+T10,2612.31182,Quantum Kovacs Effect and the Role of Bath-Induced Coherence
+T11,2612.31217,Higher-form dualities for 2+1-dimensional stochastic fluids
+T12,2612.31234,Postselection in Thermal Correlations: The Sign of Spin Influence in the Ising Model at Fixed Temperature
+T13,2612.23546,Concentration Fluctuations in Free Diffusion with Buoyancy
+T14,2612.27828,Conformal covariance of the Dyson integral on a closed curve
+T15,2612.15263,Backpressure transport in dynamic networks: a stability criterion and exact Ising-phase thresholds
+T16,2612.29554,Non-ideal quantum reference frames can provide more information than ideal ones
+T17,2612.29668,Characterizing quantum metrological resources and dissipation-induced enhancement in quadratic Lindbladians
+T18,2612.29921,Momentum-space decomposition of a refracted photon state and its Fermi-Dirac statistical constraints
+T19,2612.30100,Moment-constrained certification of bosonic superposition states
+T20,2612.30499,Complementarity relations of delayed-choice quantum eraser in the presence of quantum obstacle
+T21,2612.31149,Heisenberg-scaling precision of parameter estimation with uncorrelated non-unitary encoding
+T22,2612.30345,Two-flavor neutrino oscillations in space-fractional quantum mechanics
+T23,2612.30425,Two-fluid hydrodynamics with fermionic quasiparticles in a superfluid Fermi gas
+T24,2612.29667,Analysis of the Point Spread Function of Superlenses Excited at Complex Frequencies
+T25,2612.29669,Inherent Limitations of Complex-Frequency Excitations for Sub-Diffraction Imaging
+T26,2612.29894,Bound States in the Continuum in an Unpatterned Time-Modulated Medium
+T27,2612.31235,An analytic model of the vortex coronagraph
+T28,2612.29996,How Can a Finite Elastic Crease Relax at Fixed Contact Length?
+T29,2612.18239,Kinetic-energy distributions of a bead-spring molecule in quasi-equilibrium and dynamically induced conformations
+T30,2612.29547,Accelerating thin shells with geodesic passengers
+T31,2612.29632,Photon sphere and shadow for a dyon-like black hole
+T32,2612.30635,Radial null defocusing and local black hole-to-white hole transitions from positive energy radiation
+T33,2612.30734,Curvature-induced Casimir effect in analogue vacua
+T34,2612.07848,Photon-sphere circumference bounds black-hole orbital periods
+C01,2612.29472,Action-Informed Operator Learning for Optimal Control of Tracers in Steady Vortical Flow
+C02,2612.29949,Boundary integral equations for multivalued director fields: Immersed bodies in 2D liquid crystals and active nematics
+C03,2612.30550,Dispersion analysis of linearly well-balanced finite-volume schemes for the 2D rotating shallow water equations on the sphere
+C04,2612.31085,A population-balance model for bubble breakup in Tessari-type foaming of shear-thinning liquids
+C05,2612.31113,"An upscaling framework for single-component PFAS adsorption in water-saturated porous media: Model development, calibration, and sensitivity analysis"
+C06,2612.29760,Critical behavior of two-dimensional Heisenberg magnets with easy-axis and easy-plane single-ion anisotropy
+C07,2612.30504,Long-Time Spectral Signatures of Dissipative Quantum Chaos
+C08,2612.29530,"Ergodic in Fock Space, Frozen in Real Space: NEE phase in a Disorder-Free Model"
+C09,2612.29555,Symmetry-resolved gaps of the square-lattice quantum dimer model from neural-network-guided reptation quantum Monte Carlo
+C10,2612.29625,Energy--reliability tradeoffs at the limits of CMOS voltage scaling
+C11,2612.29881,Area-Law Embedding of Volume-Law Chaos in an Ergodic Sea
+C12,2612.29897,Self-Organization in Binary Mixtures of Ferromagnetic and Antiferromagnetic Skyrmions
+C13,2612.30500,Scaling relations of dynamical elliptic percolation under the bootstrap and of Glauber dynamics of the Ising model
+C14,2612.31003,"Order and Packing of Hard Particles in Two Dimensions: Shape, Symmetry, and Phase Boundaries"
+C15,2612.31192,Multiresolution normalizing flows and training critical slowing down
+C16,2612.14273,Significance of the time-convolutionless mode-coupling theory II -- Numerical verification based on the Percus-Yevick static structure factor for hard spheres
+C17,2612.29702,Reconstructing rotational coherence with nonresonant ultrafast pulses: Interferometric suppression of single-population readout bias
+C18,2612.29887,Sequential LOCC Operation of Networked Quantum Batteries: Ising Criticality and Coherent versus Dissipative Feedback
+C19,2612.30250,Competing nonlinearities in atom-based quantum transduction
+C20,2612.30331,"Variational Quantum Eigensolver Potential Energy Curves of Dicarbon and Thioformaldehyde: Role of the Active Space, Reference Determinant, and Orbital Choice"
+C21,2612.30469,Accelerated quantum Zeno dragging for ground state preparation of frustration-free Hamiltonians
+C22,2612.30780,Frame-based simulation of Lindblad dynamics via continuous-time Markov chains
+C23,2612.31086,Boundary and gate dependence of the dephasing response in kicked Ising circuits
+C24,2612.31207,Anderson noise avalanche and sudden coherence destruction in photonic Su-Schrieffer-Heeger chains with random off-diagonal disorder
+C25,2612.15365,Modeling fast three-dimensional tweezer transport of neutral atoms with Hagedorn wave packets
+C26,2612.16374,Kinetics of many-body subradiance in atom chains with strong hopping
+C27,2612.29600,Recovering phase-resolved scattering parameters from time domain pulse data utilizing complex time delay
+C28,2612.29644,Rapid evaluation of net in-coupling efficiency in waveguide input gratings: a chain-based power transfer model and zone-by-zone optimization under fabrication constraints
+C29,2612.29197,Parametric Amplification in Time-Varying Split-Ring Resonators via Exceptional Points of Degeneracy
+C30,2612.30160,System size dependence of shear band thickness in cyclically sheared glasses
+C31,2612.30336,Stability of Quasicrystals in Systems with Two Length Scales
+C32,2612.30712,Predictable dragon kings amid scale-free avalanches in random directed polymers
+C33,2612.30516,Scalar quasinormal modes and strong cosmic censorship in modified Chaplygin-like dark-fluid black holes

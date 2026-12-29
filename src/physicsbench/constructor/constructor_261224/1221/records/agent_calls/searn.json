@@ -1,0 +1,37 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "text((await tools.exec_command({cmd:`python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'`,sandbox_permissions:\"require_escalated\",justification:\"只读内存公开题面盲解\",max_output_tokens:9500})).output)\n"
+  },
+  {
+    "line": 25,
+    "redacted": false,
+    "input": "store('p',`async code=>text((await tools.exec_command({cmd:\"python3 -B -c '\"+code+\"'\",yield_time_ms:10000})).output)`);await eval(load('p'))(`import numpy as np\nfrom scipy.optimize import minimize_scalar\nfor a,q in [(.8,.5),(.6,.8)]:\n h=1+np.sqrt(max(0,1-a*a-q*q))\n def c(r):return 2*np.pi*np.sqrt(r*r+a*a+a*a*(2*r-q*q)/r**2)\n def t(r):return c(r)**2/(2*np.pi*(r*np.sqrt(max(0,(r-1)**2-(1-a*a-q*q)))+a*(2*r-q*q)/r))\n r=minimize_scalar(t,bounds=(h,8),method=\"bounded\",options={\"xatol\":1e-13}).x\n print(h,r,t(r),c(r),t(r)/c(r),t(h),c(h),np.roots([1,-6,9+4*q*q,-12*q*q-4*a*a,4*q**4+4*a*a*q*q]))\n`)\n"
+  },
+  {
+    "line": 32,
+    "redacted": false,
+    "input": "await eval(load('p'))(`import numpy as np\nfrom scipy.optimize import minimize_scalar\nfor a,q in [(.8,.5),(.6,.8)]:\n h=1+np.sqrt(max(0,1-a*a-q*q))\n def c(r):return 2*np.pi*np.sqrt(r*r+a*a+a*a*(2*r-q*q)/r**2)\n def t(r):return c(r)**2/(2*np.pi*(np.sqrt(max(0,(r-1)**2-(1-a*a-q*q)))+a*(2*r-q*q)/r**2))\n r=minimize_scalar(t,bounds=(h,8),method=\"bounded\",options={\"xatol\":1e-13}).x\n print(h,r,t(r),c(r),t(r)/c(r),t(h),c(h))\nfor theta,y in [([150,135,120,105,75,60],[4.75,5.7,6.5,10,28.6,68.9]),([150,135,120,105,75,60,45,37.5,30],[22.2,27.4,33,47.3,136,320,989,1760,5260])]:\n x=-np.log(np.sin(np.radians(theta)/2));z=-np.log(np.sin(np.radians([22.5,15])/2))\n print(y*np.exp(-4*x))\n for sl in [slice(None),slice(0,6),slice(-4,None)]:\n  p=np.polyfit(x[sl],np.log(y[sl]),1); print(p,np.exp(np.polyval(p,z)),np.exp(np.mean((np.log(y)-4*x)[sl])+4*z))\nx=np.array([4.29,5.37,6.32,7.26]);y=np.array([14.77,14.90,15.03,15.15])\np=np.polyfit(x,y,1);print(p,np.polyval(p,[8.30,9.25]),np.sqrt(1.25+([8.30,9.25]-x.mean())**2/np.sum((x-x.mean())**2))*.01)`)\n"
+  },
+  {
+    "line": 37,
+    "redacted": false,
+    "input": "await eval(load('p'))(`import numpy as np\nfrom scipy.stats import kendalltau,chi2\nx=np.array([.23376157,.23439815,.23525463,.23614583,.23734954,.23850694,.23974537,.24052083,.24129630,.24208333,.24318287,.24446759,.24550926,.24672454])-.24\ny=np.array([18.95,18.95,19.41,19.14,19.17,18.90,18.93,18.53,19.01,18.46,18.83,18.63,18.39,18.47])\ns=np.array([39,19,42,33,24,25,21,20,23,16,22,30,14,17])*.01\np,c=np.polyfit(x,y,1,w=1/s,cov=\"unscaled\");print(p,np.sqrt(c.diagonal()),kendalltau(x,y),np.median(s))\nfor f in [np.average(y,weights=s**-2),np.polyval(p,x),p[1]-4*x]:\n q=np.sum(((f-y)/s)**2);print(q,chi2.sf(q,13))\nfor u in [.00938657,.01077546,.01103009]:\n print(np.polyval(p,u),np.sqrt([u,1]@c@[u,1]+.22**2))\nfor x,y,a in [([23,100,199,300,400,601,806,1001,1198,1400,1601],[87.91,64.83,47.33,36.88,30.05,22.35,18.27,15.60,13.71,12.27,11.18],6.197),([23,101,201,301,402,600,800,1000,1205,1400,1599],[55.22,51.55,47.74,45.19,42.89,39.74,36.97,34.55,32.15,29.29,26.65],7.069)]:\n x=np.array(x);y=np.array(y)\n for end in [10,11]:\n  for n in [3,4,5]:\n   t=x[end] if end==10 else 1799\n   sl=slice(end-n,end)\n   v=np.exp(np.polyval(np.polyfit(np.log(x[sl]+273.15),np.log(y[sl]),1),np.log(t+273.15)))\n   l=np.polyval(np.polyfit(x[sl],y[sl],1),t)\n   print(end,n,v,l,v*(1+a*.001776)**2,l*(1+a*.001776)**2)`)\n"
+  },
+  {
+    "line": 42,
+    "redacted": false,
+    "input": "await eval(load('p'))(`import numpy as np\ny=np.fromstring(\"850 740 900 1070 930 850 950 980 980 880 1000 980 930 650 760 810 1000 1000 960 960 960 940 960 940 880 800 850 880 900 840 830 790 810 880 880 830 800 790 760 800 880 880 880 860 720 720 620 860 970 950 880 910 850 870 840 840 850 840 840 840 890 810 810 820 800 770 760 740 750 760 910 920 890 860 880 720 840 850 850 780 890 840 780 810 760 810 790 810 820 850 870 870 810 740 810 940\",sep=\" \")\nx=np.arange(1,97); d=np.isin(x,[4,5,89,90,91,92])\nprint(y.mean(),y.std(ddof=1),np.median(y),y.reshape(8,12).mean(1),y.reshape(8,12).mean(1).std(ddof=1)/np.sqrt(8))\nfor sl in [slice(0,12),slice(84,None),slice(None),slice(48,None),slice(72,None)]:\n z=y[sl];b=d[sl]\n print(z.mean(),z.std(ddof=1),z[b].mean()-z[~b].mean(),np.median(z))\nX=np.column_stack([np.ones(96),x-48.5,d]);p=np.linalg.lstsq(X,y,rcond=None)[0];c=np.linalg.inv(X.T@X)*np.sum((X@p-y)**2)/93;print(p,np.sqrt(np.diag(c)))\nfor i in range(4):\n v=[1,48.5+i,1]; print(v@p,2*np.sqrt(v@c@v+np.sum((X@p-y)**2)/93))`)\n"
+  },
+  {
+    "line": 51,
+    "redacted": false,
+    "input": "await eval(load('p'))(`import numpy as np\nfor x,y in [([23,100,199,300,400,601,806,1001,1198,1400,1601],[87.91,64.83,47.33,36.88,30.05,22.35,18.27,15.60,13.71,12.27,11.18]),([23,101,201,301,402,600,800,1000,1205,1400,1599],[55.22,51.55,47.74,45.19,42.89,39.74,36.97,34.55,32.15,29.29,26.65])]:\n x=np.array(x);y=np.array(y)\n for sl in [slice(0,5),slice(-4,None)]:\n  print(np.polyfit(np.log(x[sl]+273.15),np.log(y[sl]),1),np.polyfit(x[sl],y[sl],1))\n for z,t in [(np.log(x[-4:]+273.15),np.log(2072.15)),(x[-4:],1799)]:\n  w=.25+(t-z.mean())*(z-z.mean())/np.sum((z-z.mean())**2)\n  print(w,np.linalg.norm(w),.05*np.linalg.norm(w*y[-4:]))\nprint(13.88+(8004.29-7992.49)*(.4/(7982.53-7923.45)))`)\n"
+  },
+  {
+    "line": 79,
+    "redacted": false,
+    "input": "await eval(load('p'))(`import numpy as np\nfrom scipy.optimize import minimize_scalar\nfor a in [0,.3,.5,.6,.8,.99999999]:\n for e in [1e-5,1e-7]:\n  q2=1-a*a-e*e\n  def g(r):return r*r+a*a+a*a*(2*r-q2)/r**2\n  def t(r):return g(r)/(np.sqrt((r-1)**2-e*e)+a*(2*r-q2)/r**2)\n  r=minimize_scalar(t,bounds=(1+e,5),method=\"bounded\",options={\"xatol\":1e-12}).x\n  print(a,e,r,t(r)/np.sqrt(g(r)))`)\n"
+  }
+]

@@ -1,0 +1,18 @@
+import numpy as np
+from scipy.special import roots_legendre,spherical_jn
+from scipy.optimize import minimize_scalar
+for N in [150,400,800]:
+ u,w=roots_legendre(N)
+ y,v=roots_legendre(3*N)
+ z=(y+1)/2
+ def S(k,t):
+  p=k*z
+  q=np.r_[p,k+z/(1-z)]
+  dq=np.r_[v*k,v/(1-z)**2]/2
+  q2=q*q
+  ti=((np.exp(-2*k*k*t)-np.exp(-2*q2*t))/(2*(q2-k*k)))
+  angular= ((w*(1-u*u))@((k*k+q2[None,:]-2*k*u[:,None]*q[None,:])**(-2)))
+  return np.dot(dq,ti*angular*8*k**2*q2**2*(spherical_jn(1,q)/q)**2*np.exp(-2e-4*q2))
+ for t in [.01,1,.1]:
+  ans=minimize_scalar(lambda k:-S(k,t),bounds=(.05,6),method="bounded")
+  print(N,t,ans.x,-ans.fun)

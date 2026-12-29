@@ -1,0 +1,22 @@
+[
+  {
+    "line": 15,
+    "redacted": true,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'\",sandbox_permissions:\"require_escalated\",justification:\"只读公开题面盲答\",max_output_tokens:7000}));\n"
+  },
+  {
+    "line": 23,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B - <<'PY'\\nimport numpy as np, math\\np=.7;b=-.5;N=7;t=.37\\nF=0\\nfor k in range(N+1):\\n w=p**k*(1-p)**(N-k);v=p**(N-k)*(1-p)**k;P=w+v;a=k+b*(N-k);c=N-k+b*k\\n r=(w*np.exp(1j*a*t)+v*np.exp(-1j*c*t))/P;d=(1j*a*w*np.exp(1j*a*t)-1j*c*v*np.exp(-1j*c*t))/P\\n F+=math.comb(N,k)*P*(abs(d)**2+(np.real(r.conjugate()*d))**2/(1-abs(r)**2))/2\\nprint(F)\\nPY\",\"max_output_tokens\":300}));\n"
+  },
+  {
+    "line": 30,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B - <<'PY'\\nimport numpy as np\\nfrom scipy.integrate import solve_bvp,simpson\\neta=.5\\ndef fun(s,z,T):\\n x,y,vx,vy=z;D=np.cosh(y)-eta*np.cos(x);bx=np.sinh(y)/D;by=-eta*np.sin(x)/D\\n bxx=-np.sinh(y)*eta*np.sin(x)/D**2;bxy=np.cosh(y)/D-np.sinh(y)**2/D**2\\n byx=-eta*np.cos(x)/D+eta**2*np.sin(x)**2/D**2;byy=eta*np.sin(x)*np.sinh(y)/D**2\\n curl=byx-bxy\\n return np.array([vx,vy,-T*curl*vy+T*T*(bx*bxx+by*byx),T*curl*vx+T*T*(bx*bxy+by*byy)])\\ndef bc(a,b):return [a[0],a[1],b[0]-2*np.pi,b[1]]\\nfor T in [.01,.1,.5,1]:\\n s=np.linspace(0,1,400);z=np.array([2*np.pi*s,.2*T*np.sin(np.pi*s),np.full_like(s,2*np.pi),.2*T*np.pi*np.cos(np.pi*s)])\\n sol=solve_bvp(lambda s,z:fun(s,z,T),bc,s,z,tol=1e-9,max_nodes=10000);ss=np.linspace(0,1,10001);x,y,vx,vy=sol.sol(ss);D=np.cosh(y)-.5*np.cos(x);bx=np.sinh(y)/D;by=-.5*np.sin(x)/D\\n print(T,sol.sol(.5)[1],simpson(np.hypot(vx,vy),x=ss),simpson((vx/T-bx)**2+(vy/T-by)**2,x=ss)*T,np.max(np.abs(bc(sol.y[:,0],sol.y[:,-1]))))\\nPY\",\"max_output_tokens\":500}));\n"
+  },
+  {
+    "line": 37,
+    "redacted": false,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B - <<'PY'\\nimport numpy as np\\nq=.18\\nprint('limit',-.5*np.log1p(-q**(2*np.arange(1,100))).sum())\\nfor N in [8,16,32]:\\n t=np.arange(16384)*2*np.pi/16384;z=np.exp(1j*t)+q*np.exp(-1j*t);V=z[:,None]**np.arange(N);G=V.conj().T@(np.abs(1-q*np.exp(-2j*t))[:,None]*V)/len(t);print(N,np.linalg.slogdet(G)[1])\\nPY\",\"max_output_tokens\":300}));\n"
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "line": 925,
+    "input": "store('pdfcmd',`ids=>\\`python3 -B -c 'import subprocess,concurrent.futures\ndef fetch(id):\n p=subprocess.run([\"curl\",\"-fsSL\",\"--retry\",\"3\",\"--retry-all-errors\",\"--max-time\",\"35\",\"https://arxiv.org/pdf/\"+id],stdout=subprocess.PIPE)\n if p.returncode:return id+\" unavailable\"\n return id+\"\\\\\\\\n\"+subprocess.check_output([\"<home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/poppler/bin/pdftotext\",\"-\",\"-\"],input=p.stdout).decode()\nwith concurrent.futures.ThreadPoolExecutor(4) as pool:\n for val in pool.map(fetch,\\${JSON.stringify(ids)}):print(\"___PAPER___\"+val,flush=True)'\\``)\n"
+  },
+  {
+    "line": 1808,
+    "input": "store(\"p20\",`async (code,k,timeout=500,max=100000)=>{let r=await tools.exec_command({cmd:\"python3 -B -c \"+ \"'\"+code.replaceAll(\"'\",\"'\\\\\\\\''\")+\"'\",sandbox_permissions:\"require_escalated\",justification:\"能否在内存读取 arXiv 公开论文目录和正文，用于这批跨学科选题和核验？不会写入文件。\",max_output_tokens:max,yield_time_ms:timeout});store(k,r.output);store(k+\"id\",r.session_id||0);text([k,r.session_id,r.output.length,r.output.slice(0,150)])}`)\n"
+  },
+  {
+    "line": 4763,
+    "input": "store(\"fetchlists\",`import subprocess,re,html,concurrent.futures\ndef get(c):\n u=\"https://arxiv.org/list/\"+c+\"/recent\"\n p=subprocess.run([\"curl\",\"-fsSL\",\"--retry\",\"2\",\"--retry-all-errors\",\"--max-time\",\"18\",u],capture_output=True)\n out=[]\n for t in p.stdout.decode().split('<dt>')[1:]:\n  id=re.search(r'/abs/(\\\\d+\\\\.\\\\d+)',t)\n  ti=re.search('list-title mathjax\">(.*?)</div>',t,re.S)\n  if id and ti:out.append(id[1]+' '+html.unescape(' '.join(re.sub('<.*?>','',ti[1]).split())).replace('Title: ',''))\n return c+'\\\\n'+'\\\\n'.join(out)+'\\\\n'\nwith concurrent.futures.ThreadPoolExecutor(4) as pool:\n for s in pool.map(get,['physics.comp-ph','physics.flu-dyn','cond-mat.stat-mech','physics.class-ph','gr-qc','quant-ph','physics.optics','nlin.CD','cond-mat.soft','astro-ph.DA']):print(s,flush=True)`)\nawait eval(load('p20'))(load('fetchlists'),'flnew',700)\n"
+  },
+  {
+    "line": 4772,
+    "input": "store('drainnew',`async(k,t=1000)=>{let id=load(k+'id');if(id){let r=await tools.write_stdin({session_id:id,chars:'',yield_time_ms:t,max_output_tokens:1800000});store(k,load(k)+r.output);store(k+'id',r.session_id||0)}text([k,load(k).length,load(k+'id'),load(k).slice(0,270)])}`);await eval(load('drainnew'))(\"flnew\",3000)\n"
+  },
+  {
+    "line": 4797,
+    "input": "store(\"listn\", load('fetchlists').replace('\"/recent\"','\"/new\"').replace('list-title mathjax\">','list-title[^>]*>').replace('pool.map(get,','[j.result() for j in concurrent.futures.as_completed([pool.submit(get,cat) for cat in ').replace(\"DA']):\",\"DA']])]:\").replace('for s in [j.result() for j in','for j in').replace(']])]:print(s',']]):print(j.result()').replace('\"18\"','\"10\"'));text(load('listn'));await eval(load(\"p20\"))(load('listn'),'fl2',300)\n"
+  },
+  {
+    "line": 4813,
+    "input": "let t=[...new Map(load('fl2').split(\"\\n\").filter(x=>/^2612/.test(x)&&!load(\"ids100\").includes(x.slice(0,10))).map(x=>[x.slice(0,10),x])).values()];store('pooln',t);text(t.length);text(t.map((s,i)=>i+' '+s.slice(11,88)).filter(s=>!(/quantum (comput|circuit|classifi|error|learning|algorithm|information|gravity|network)|transformer|entangle|teleport|classical shadow|qubit|bell inequal|qudit|device.independ|crypt|survey|JWST|experiment|observat|detector|search for|photonic chip|fabricat|catalog|dataset|LLM|tutorial|bibliom|Review|deep learning|benchmark|machine learning|nonlocality|chaotic map for|stabilizer|correcting code/i.test(s))).slice(0,220).join('\\n'))\n"
+  },
+  {
+    "line": 4819,
+    "input": "let ti=[6,7,8,11,12,15,17,20,23,29,32,33,36,37,38,48,51,59,66,82,110,127,128,154,155,158,173,178,185,187,191,208,229,234],ci=[0,2,3,4,5,9,10,13,14,16,18,19,24,27,31,35,52,58,72,73,81,93,105,135,141,143,152,153,174,179,180,181,203];let s=[...ti,...ci].map(i=>load('pooln')[i]);store('n67',s);text(s.map((v,i)=>`${i+1} ${v.slice(0,10)}`).join(' '));store('pullnew',`async (ix,k)=>{let ids=ix.map(i=>load(\"n67\")[i-1].slice(0,10));let cmd=eval(load(\"pdfcmd\"))(ids).replace('\"35\"','\"20\"').replace('p.stdout).decode()','p.stdout).decode(errors=\"replace\")').replace('val,flush=True','val+\"__ENDDOC__\",flush=True');let r=await tools.exec_command({cmd,sandbox_permissions:\"require_escalated\",justification:\"能否在内存中读取本轮全新论文全文，核实研究目标、数据和复算条件，不保存文件？\",max_output_tokens:1800000,yield_time_ms:500});store(k,r.output);store(k+'id',r.session_id||0);text([k,r.session_id,r.output.length])}`);await eval(load('pullnew'))(s.map((_,i)=>i+1),'batchn')\n"
+  },
+  {
+    "line": 4857,
+    "input": "await eval(load('drainnew'))('batchn',1000);store(\"indexn\",`(k='batchn')=>{let v=load(k).split('___PAPER___').slice(1);let bad=[];for(let raw of v){if(!raw.includes('__ENDDOC__'))continue;let j=1+load(\"n67\").findIndex(t=>t.slice(0,10)===raw.slice(0,10));let t=raw.split('__ENDDOC__')[0].slice(11).replace(/curl: \\\\(\\\\d+\\\\).*?\\\\n|Syntax Warning: .*?\\\\n/g,'').replace(/\\\\s+/g,' ');if(t.length<300)bad.push(j);else store('DOC'+j,t)}text([v.length,bad])}`);eval(load('indexn'))()\n"
+  },
+  {
+    "line": 4893,
+    "input": "store('peekd',`(a,b,n=420)=>{for(let i=a;i<=b;i++){let v=load(\"DOC\"+i);if(!v)continue;let p=v.search(/abstract\\\\b/i);if(p<0||p>2700)p=240;text(i+' '+v.slice(p,p+n)+'\\\\n')}}`);eval(load('peekd'))(1,16);eval(load('peekd'))(60,67)\n"
+  },
+  {
+    "line": 4938,
+    "input": "let peek=eval(load('peekd'));peek(17,34,295);peek(35,59,275)\n"
+  },
+  {
+    "line": 4944,
+    "input": "// @exec: {\"yield_time_ms\": 10}\nstore(\"nget\",`async(urls,k,wait=500)=>{let code=\\`import subprocess,concurrent.futures\ndef get(u):\n p=subprocess.run([\"curl\",\"-fsSL\",\"--max-time\",\"16\",\"--retry\",\"3\",\"--retry-all-errors\",u],capture_output=True)\n b=p.stdout\n if b.startswith(b\"%PDF\"):\n  b=subprocess.run([\"<home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/poppler/bin/pdftotext\",\"-\",\"-\"],input=b,capture_output=True).stdout\n return \"___PAGE\"+str(urls.index(u))+\"__\"+b.decode(errors=\"replace\")[:6000000]+\"___ENDPAGE\"\nurls=\\${JSON.stringify(urls)}\nwith concurrent.futures.ThreadPoolExecutor(4) as p:\n for q in p.map(get,urls): print(q,flush=True)\\`;await eval(load('p20'))(code,k,wait,1750000);while(load(k+'id'))await eval(load('drainnew'))(k,20000);for(let m of load(k).matchAll(/___PAGE(\\\\d+)__([\\\\s\\\\S]*?)___ENDPAGE/g))store(k+m[1],m[2]);text(urls.map((u,i)=>load(k+i)?.length))}`);await eval(load('nget'))(['https://vincentarelbundock.github.io/Rdatasets/datasets.csv','https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/datasets.csv','https://raw.githubusercontent.com/dfm/kepler-tutorial/master/data/rv.csv'],'elistn')\n"
+  },
+  {
+    "line": 4985,
+    "input": "let t=load('elistn0').split('\\n').filter(s=>/cavendish|newcomb|morley|michelson|light speed|speed of light|gravitation|hubble|galaxies|millikan|planck|[Pp]endulum|[Rr]utherford|[Ff]ranck|thermal expansion|star cluster|[Hh]ertzsprung|[Rr]adioact|[pP]hoton|[Ff]araday|[Pp]arallax|cosmic ray|[Gg]alileo|[Rr]esistivity|[Bb]lackbody|[Bb]oiling|[Dd]ensity of the earth|[Ss]pectral [Ll]ine/i.test(s));store('esn',t);text(t.map((x,i)=>i+x.slice(0,82)).join('\\n'))\n"
+  },
+  {
+    "line": 4991,
+    "input": "let t=load('elistn0').split('\\n').filter(s=>/galaxy|[Ss]unspot|[Tt]hermal|[Ee]lectr(ic|on)|[Ss]pace [Ss]huttle|[Cc]hemical|[Ll]ightning| [Ss]tar[s ]|[Bb]rownian|[Mm]ercury|[Mm]agnetic|[Ss]urface [Tt]ension|[Tt]elescope|[Ss]olar |[Ss]peed of [Ss]ound|[Ss]uperconduct|[Ll]aser|aerodynamic|[Ff]luid|[Pp]hysics|[Ss]pectro|[Ss]peed of [Ll]ight|[Pp]ressure [Dd]rop|[Pp]olarization|[Ee]vaporation|[Ff]reezing|[Gg]eomag|[Dd]iffraction/i.test(s));t=[...new Set(t)];store('esnx',t);text(t.map((x,i)=>i+x.slice(0,74)).join('\\n').slice(0,2600));text(load('esn')[4])\n"
+  },
+  {
+    "line": 4997,
+    "input": "// @exec: {\"yield_time_ms\": 10}\nlet t=[3,4,7,10,8,6].map(i=>load(\"esn\")[i]).concat(load('esnx')[28]);let u=t.flatMap(s=>s.match(/https[^\"]+/g));store('erurls',u);await eval(load(\"nget\"))(u,'erd')\n"
+  },
+  {
+    "line": 5003,
+    "input": "// @exec: {\"yield_time_ms\": 10}\nlet names=['Bennett5','Thurber','Roszman1','Eckerle4','Nelson','Hahn1','Kirby2','Chwirut1','Misra1a','DanWood','MGH09','ENSO'];store(\"namesnst\",names);await eval(load('nget'))(names.map(n=>'https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/'+n+'.dat'),'ens')\n"
+  },
+  {
+    "line": 5010,
+    "input": "store(\"sn\",`(i,r,n=2,m=300)=>{let s=load(\"DOC\"+i);text([i,[...s.matchAll(new RegExp(r,'ig'))].slice(0,n).map(x=>s.slice(Math.max(x.index-55,0),x.index+m))])}`);let g=eval(load('sn'));g(5,'transition matrix|stationary distribution|discrete case',4);g(3,'quartic oscillator|quartic potential',3);g(35,'Stuart|Table III',4);g(38,'TABLE I|Tessari|coefficient of variation',3);g(57,'after three|θ =|square lattice',4)\n"
+  },
+  {
+    "line": 5053,
+    "input": "for(let i=1;i<14;i+=2){let v=load('erd'+i).replace(/<[^>]*>/g,' ').replace(/\\s+/g,\" \");text(v.slice(-650))}for(let j=0;j<12;j++){let v=load('ens'+j);if(v)text(j+v.slice(260,770).replace(/\\s+/g,' '))}\n"
+  },
+  {
+    "line": 5059,
+    "input": "// @exec: {\"yield_time_ms\": 10}\nstore('esearch',`async (pairs)=>{await Promise.all(pairs.map(async ([id,q])=>{let w=await tools.web__run({search_query:[{q}],response_length:'medium'});store(\"w\"+id,w);text([id,w.split(\"\\\\n\").filter(v=>v.includes(\"(http\")).slice(0,3).map(x=>x.slice(-170))])}))}`);await eval(load('esearch'))([[22,\"Cavendish 1798 Experiments density Earth table 29 experiments original text 5.48\"],[23,\"Michelson Experimental determination velocity light 1879 velocity 100 determinations table full text gutenberg\"],[24,\"Forbes boiling water barometer 1857 original Correspondence pressure observations 17 data 1846 Alps table Forbes\"],[25,\"Simon Newcomb velocity light experiments 1882 66 measurements 1882 paper time light\"],[26,\"Postman Huchra Geller Corona Borealis redshifts 1986 PDF\"],[27,\"Herschel on orbit gamma Virginis 1833 position angle binary stars 171 222 pdf\"],[28,\"Nelson 1981 accelerated dielectric breakdown strength data regression original paper NIST degradation\"],[29,\"Hubble 1929 relation distance radial velocity PDF data table 24 galaxies original text\"],[30,\"Geiger Marsden 1913 laws deflexion alpha particles table angle raw data wikisource\"],[31,\"Millikan 1913 Elementary Electrical Charge table measurements full text PDF\"],[32,\"J J Thomson cathode rays 1897 e m velocities tables text cathode rays data wikisource\"],[33,\"Hahn copper thermal expansion 1970 Standard reference copper NBS original article pdf 20 800\"]])\n"
+  },
+  {
+    "line": 5070,
+    "input": "let g=eval(load('sn'));g(1,'isolated defect|flow alignment|tumbling',3,320);g(7,'oscillator',2);g(9,'Hamiltonian of|H[Ss] \\\\(',2);g(10,'(γ =|Λ system|waiting time|temperatures)',4,300);g(25,'SNR|signal.to.noise',3);g(31,'metric|H\\\\(R\\\\)',3);g(33,'hopping',3)\n"
+  },
+  {
+    "line": 5101,
+    "input": "// @exec: {\"yield_time_ms\": 1}\nlet urls=[22,23,26,29,30,31,32].map((id,i)=>load(\"w\"+id).split(\"\\n\").filter(s=>s.includes(\"(http\"))[[0,1,1,0,0,1,0][i]].split('(http').pop().replace(/^/,'http').replace(/#page=.*|\\)$/g,''));store('nurls',urls);text(urls);await eval(load('nget'))(urls,'epap')\n"
+  },
+  {
+    "line": 5108,
+    "input": "let g=eval(load('sn'));g(10,'κ = 0.9|T0 =|β0 =|ω0 =|γ0 =',3,350);g(9,'ω0 =|ωc =|TL =',3);g(1,'λ =|aligning parameter|Leslie|flow.align',3,280);g(29,'tri.?atomic|Nb = 3|three.bead',2);g(31,'H =|𝐻 =|𝑑𝑠2',3);g(33,'sinusoidal|cos\\\\(|t\\\\(x\\\\) =',3,290);g(28,'trial|ansatz',2);g(32,'Bardeen|Hayward',2)\n"
+  },
+  {
+    "line": 5122,
+    "input": "let g=eval(load('sn'));g(10,'FIG. 2\\\\.|FIG. 3\\\\.',2,630);g(9,'FIG. 2:',1,440);g(1,'5.026',1,320);g(4,'FIG. 3\\\\.',1,480);g(27,'even charge|Zernike',1,240);g(32,'f˜\\\\(H0 \\\\) =',3,195);g(33,'modulation profile|Jj =|J\\\\(x\\\\) =',3,220)\n"
+  },
+  {
+    "line": 5129,
+    "input": "let g=eval(load('sn'));g(1,'\\\\(30\\\\)|Ln \\\\(λ\\\\) =',2,430);g(4,'FIG. 4\\\\.',1,450);g(29,'fast modes|fast-mode energy',2,245);g(32,'focusing equation|Raychaudhuri',2,260);g(33,'Fig. 4|oscillations',2,220);g(10,'γ\\\\(|Jα|Γα',3,270)\n"
+  },
+  {
+    "line": 5141,
+    "input": "for(let [i,q] of [[1,'Finally, for a given defect'],[33,'(17)'],[10,'(10)'],[29,'(20)']]){let t=load(\"DOC\"+i),x=t.indexOf(q);text(t.slice(x-270,x+530))}for(let i of [3,4]){let t=load('epap'+i).replace(/\\s+/g,' ');store(\"pe\"+i,t);text([i,t.slice(0,290),[...t.matchAll(/table (?:i|v)/gi)].map(x=>x.index)])}\n"
+  },
+  {
+    "line": 5160,
+    "input": "// @exec: {\"yield_time_ms\": 50}\nawait Promise.all([[32,\"https://en.wikisource.org/wiki/Cathode_Rays\"],[31,\"https://history.aip.org/exhibits/gap/PDF/millikan.pdf\"],[22,load(\"nurls\")[0]]].map(async ([n,u])=>{let w=await tools.web__run({open:[{ref_id:u}],response_length:'long'});store('epw'+n,w);text([n,w.length,w.slice(0,230)])}))\n"
+  },
+  {
+    "line": 5190,
+    "input": "text(load('epw32').split('\\n').filter(s=>/air |hydrogen |gas |Table |TABLE /.test(s)).slice(-9).join('\\n').slice(-1600));text(load(\"pe4\").slice(12920,14730));text(load('pe3').slice(1360,2830));text(load('DOC29').match(/.{0,50}fast.{0,135}/ig)?.slice(0,4));text(load(\"DOC25\").match(/.{0,90}(?:point dipole|permittivity|Fig. 2).{0,140}/g)?.slice(0,4));text(load('DOC33').match(/.{0,40}(?:N = 4|N = 2).{0,75}/g)?.slice(0,3))\n"
+  },
+  {
+    "line": 5196,
+    "input": "let w=load('epap1').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ');store('mic',w);text(w.slice(-2800));text(load(\"epw32\").slice(-1110));text(load('pe4').slice(14725,15300));text(load('DOC29').match(/.{0,45}arcsine.{0,95}/ig)?.slice(0,2))\n"
+  },
+  {
+    "line": 5202,
+    "input": "let t=load('mic');text(t.match(/.{0,85}(?:299850|299,850|299\\.850|299[89].. |299 8).{0,150}/gi)?.slice(0,5));text(load(\"erd2\").slice(0,134));text(t.match(/.{0,40}(?:kilometers in vacuo|vacuum|reduction to a vacuum|correction for ).{0,125}/ig)?.slice(-8));text(load('DOC29').match(/.{0,75}(?:nDIC|FIG. 6).{0,145}/g)?.slice(0,4))\n"
+  },
+  {
+    "line": 5312,
+    "input": "let w=load('mic');let xp=w.indexOf(\"114.85 0.300\");let y=w.slice(xp,xp+15600);let vv=[...y.matchAll(/(\\d{2,3}\\.\\d\\d) (?:\\d\\d\\.\\d{2,3}) (?:0?\\.\\d{4,5}) (299\\d{3}|300\\d{3})/g)];text([vv.length,vv.slice(-5).map(x=>x[0]),y.slice(9300,9480)]);text(load(\"erd2\").split('\\n').slice(-7));text(load('pe4').slice(15208,16125));text(load('nTH').split(\"\\n\").map(t=>t.slice(0,3)))\n"
+  },
+  {
+    "line": 5320,
+    "input": "let w=load(\"mic\");let t=w.slice(w.indexOf(\"114.85 0.300\"),w.indexOf('64.32 33.205')+29);let r=[...t.matchAll(/(299\\d{3}|300\\d{3})/g)];text(r.length);text(r.map((v,i)=>[i+1,t.slice(v.index-25,v.index+6)]).filter(v=>!v[1].includes(\"257.\")).slice(0,30));text(load('erd2').trim().split('\\n').slice(1).map(v=>v.split(',')[1]).join(' '));text(load('pe4').slice(14620,15250))\n"
+  },
+  {
+    "line": 5326,
+    "input": "let w=load(\"mic\");let t=w.slice(w.indexOf(\"114.85 0.300\"),w.indexOf('64.32 33.205')+29);let r=[...t.matchAll(/(299\\d{3}|300\\d{3})/g)].map(x=>+x[1]-299000);store(\"micr\",r);text(r.map((x,i)=>x==load('erd2').trim().split('\\n')[i+1].split(',')[1]?null:[i+1,x]).filter(Boolean));text(r.reduce((a,b)=>a+b)/100)\n"
+  }
+]

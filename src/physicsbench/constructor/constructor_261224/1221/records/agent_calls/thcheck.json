@@ -1,0 +1,122 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "store(\"p\",`import subprocess as s, concurrent.futures as c, re\nids='31225 26369 29744 30898 30899 29569 29833 30030 30401 31182 31217 31234 23546 27828 15263 29554 29668 29921 30100 30499 31149 30345 30425 29667 29669 29894 31235 29996 18239 29547 29632 30635 30734 07848'.split()\ndef f(i):\n p=s.Popen(['curl','-fsSL','--retry','3','--retry-all-errors','--max-time','18','https://arxiv.org/pdf/2612.'+ids[i-1]],stdout=s.PIPE)\n t=s.check_output(['<home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/poppler/bin/pdftotext','-','-'],stdin=p.stdout).decode()\n return t\n`)\nstore(\"run\",`async(code)=>await tools.exec_command({cmd:\"python3 -B -c '\"+(load('p')+code).replaceAll(\"'\",\"'\\\\\\\\''\")+\"'\",sandbox_permissions:\"require_escalated\",justification:\"允许只读下载 arXiv 论文到内存并提取正文，核查选题可行性吗？\",tty:true,yield_time_ms:1000})`)\ntext(await eval(load(\"run\"))(`a={}\nwith c.ThreadPoolExecutor(4) as e:\n d={e.submit(f,i):i for i in range(1,35)}\n for b in c.as_completed(d):\n  i=d[b]\n  try:a[i]=b.result();print(i,len(a[i]),' '.join(a[i].split())[:125])\n  except:print('fail',i)\nwhile True:\n try:exec(input())\n except Exception as exc:print(exc)\n`))\n"
+  },
+  {
+    "line": 32,
+    "redacted": false,
+    "input": "store('r',`async(chars='')=>text((await tools.write_stdin({session_id:33988,chars:chars+'\\\\n',yield_time_ms:450})).output)`);await eval(load('r'))(\"def show(x):\\n\")\n"
+  },
+  {
+    "line": 37,
+    "redacted": false,
+    "input": "await eval(load(\"r\"))(`t={i:' '.join(v.split()) for i,v in a.items()};show=lambda x:[print(i,t[i][165:1020],re.findall(r'(?:FIG\\\\.|Fig\\\\.|Figure|Theorem) [123][.: ] .{0,90}',t[i])[:3]) for i in x];show(range(1,11))`)\n"
+  },
+  {
+    "line": 50,
+    "redacted": false,
+    "input": "await eval(load(\"r\"))(`pick=lambda d:[print(i,*re.findall('.{0,55}(?:'+r+').{0,170}',t[i],re.I)[:3]) for i,r in d.items()];pick({1:'bi-fractal',2:'𝑐 3 =',3:'FIG. 1:',4:'FIG. 3.|FIG. 4.',5:'admissib',6:'last reaction time',7:'FIG. 2.',8:'Theorem 1\\\\.',9:'FIG. 2:',10:'FIG. 3.'})`)\n"
+  },
+  {
+    "line": 55,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[5][1000:1750]);print(re.findall('FIG. [456]. .{0,330}',t[4])[:3]);print(re.findall('.{0,60}min .{0,80}',t[1])[-4:])`)\n"
+  },
+  {
+    "line": 66,
+    "redacted": false,
+    "input": "await eval(load('r'))(`brief=lambda x:[print(i,t[i][500:1130],re.findall(r'(?:FIG\\\\.|Fig\\\\.|Figure|Theorem|Proposition) [1-9][.: ] .{0,80}',t[i])[:4]) for i in x];brief(range(11,23))`)\n"
+  },
+  {
+    "line": 71,
+    "redacted": false,
+    "input": "await eval(load(\"r\"))(`pick({11:'retarded|pole',14:'ellipse|elliptic',15:'magnetization|magnetisation',16:'FIG. 2.',17:'FIG. 3:',18:'fit|phenomenolog',19:'FIG. 2.',22:'benchmark B'})`)\n"
+  },
+  {
+    "line": 76,
+    "redacted": false,
+    "input": "await eval(load('r'))(`pick({11:'diffusion pole|diffusion mode|susceptibility',14:'β = 1|β = 2|asymptotic',15:'Theorem [0-9]+[.]|capacity is',16:'finite-dimensional|total momentum',19:'semidefinite program'})`)\n"
+  },
+  {
+    "line": 83,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(re.findall('(?:Theorem|Proposition) [0-9].[0-9] [(].{0,110}',t[15])[:14]);print(t[16][1110:1460]);brief(range(23,35))`)\n"
+  },
+  {
+    "line": 98,
+    "redacted": false,
+    "input": "await eval(load('r'))(`pick({23:'quadrature|basis functions|truncat',24:'Figure [567]:',25:'Figure 2:',26:'FIG. 2[.]|Q factor',27:'Fig. 4[.]',28:'coefficients|repository|data availability',29:'mode 1|analytical',30:'example|numerical',31:'impact parameter|shadow angle',32:'example|model [A-Z]',33:'FIG. 4[.]',34:'Kerr'})`)\n"
+  },
+  {
+    "line": 103,
+    "redacted": false,
+    "input": "await eval(load('r'))(`pick({26:'harmonics|modulation depth|permittivity',28:'TABLE S|Table S',29:'FIG. [5678][.]',30:'boundary condition|first order',32:'AdS-core|defocusing criterion'})`)\n"
+  },
+  {
+    "line": 110,
+    "redacted": false,
+    "input": "await eval(load('r'))(`pick({26:'supplement|numerical|slab',30:'Appendix [A-Z] (gives|shows|derives)|quadrupole',29:'convolution|arcsine',28:'fixed contact length|∆E'})`)\n"
+  },
+  {
+    "line": 115,
+    "redacted": false,
+    "input": "await eval(load('r'))(`pick({26:'supplement|numerical|MHz|GHz|ε0',30:'quadrupole|Taylor remainder|pulses per leg'});print(t[30][1050:1510])`)\n"
+  },
+  {
+    "line": 122,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[26][5800:7250]);print(t[26][-400:]);print(re.findall('FIG. 2. .{0,500}',t[26]))`)\n"
+  },
+  {
+    "line": 127,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[26][7300:8600]);print(t[26][9900:10700])`)\n"
+  },
+  {
+    "line": 148,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[13][23500:25200]);print(t[15][t[15].find('Theorem 4.1 (')-2600:t[15].find('Theorem 4.1 (')+950]);print(t[14][3050:4250]);print(t[16][4800:5900])`)\n"
+  },
+  {
+    "line": 153,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print([m.start() for m in re.finditer('Theorem 4.1',t[15])][:8]);print(t[13][27200:29400]);pick({17:'parameter of interest|estimated|estimating|Kitaev chain Hamiltonian',21:'Kraus operators',22:'two-term',23:'collision integral',24:'Drude'})`)\n"
+  },
+  {
+    "line": 158,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[15][29800:33740]);print(t[21][8050:8750]);print(t[24][5850:7200]);print(t[23][5000:7000])`)\n"
+  },
+  {
+    "line": 165,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[15][7600:9800]);print(t[15][35800:37400]);print(t[13][30000:30800]);print(t[21][9400:10400])`)\n"
+  },
+  {
+    "line": 180,
+    "redacted": false,
+    "input": "await eval(load(\"r\"))(`print(t[15][10600:12100]);print(t[20][6200:8250]);print(t[21][10400:11600]);print(re.findall('FIG. 3: .{0,600}',t[17]));print(re.findall('.{0,30}Cˆcoh.{0,125}',t[19])[:3])`)\n"
+  },
+  {
+    "line": 187,
+    "redacted": false,
+    "input": "await eval(load('r'))(`print(t[20][10300:11900]);print(t[17][t[17].find('Kitaev chain,')-100:t[17].find('Kitaev chain,')+850]);print(t[23][12500:14000])`)\n"
+  },
+  {
+    "line": 214,
+    "redacted": false,
+    "input": "await eval(load(\"r\"))(`print(t[20][11900:13050]);print(re.findall('.{0,200}(?:divergence|diverges|critical temperature).{0,230}',t[23])[-5:]);print(t[23][-2000:])`)\n"
+  },
+  {
+    "line": 221,
+    "redacted": false,
+    "input": "await eval(load(\"r\"))(`print(t[20][13050:14200]);print(re.findall('.{0,100}(?:Lorentz|plasma frequency).{0,130}',t[24])[:3])`)\n"
+  },
+  {
+    "line": 244,
+    "redacted": false,
+    "input": "await eval(load('r'))('raise SystemExit')\n"
+  }
+]

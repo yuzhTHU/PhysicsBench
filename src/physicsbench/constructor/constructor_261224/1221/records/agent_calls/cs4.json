@@ -1,0 +1,12 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"只读公开题面以完成独立闭卷考试\",\"max_output_tokens\":7000});text(r.output)\n"
+  },
+  {
+    "line": 29,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as n; p=.7;b=-.5;N=7;t=.37;z=p*n.exp(1j*t)+(1-p)*n.exp(1j*b*t); dz=1j*(p*n.exp(1j*t)+b*(1-p)*n.exp(1j*b*t));c=z**N;dc=N*z**(N-1)*dz;print(abs(dc)**2+(n.real(n.conj(c)*dc))**2/(1-abs(c)**2))'\",\"max_output_tokens\":100});text(r.output)\n"
+  }
+]

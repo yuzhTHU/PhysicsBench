@@ -1,0 +1,7 @@
+[
+  {
+    "line": 15,
+    "redacted": true,
+    "input": "text(await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().split(\\\"C01｜\\\")[0])'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"只读内存公开题面\",\"max_output_tokens\":10000}));\n"
+  }
+]

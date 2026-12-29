@@ -1,6 +1,5 @@
 """Host end of the only network channel mounted into the solver namespace."""
 import json
-import secrets
 import socketserver
 import threading
 from contextlib import contextmanager
@@ -45,9 +44,6 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def do_POST(self):
-        if self.server.token and self.headers.get("Authorization") != "Bearer " + self.server.token:
-            self.send_error(401)
-            return
         endpoint = urlsplit(self.path).path.removeprefix("/v1/").strip("/")
         if endpoint not in {"messages", "responses", "chat/completions"}:
             self.send_error(404)
@@ -58,17 +54,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(413)
                 return
             body = json.loads(self.rfile.read(length))
-            tools = body.get("tools", []) if isinstance(body, dict) else []
-            domains = self.server.web_domains
-            search = [tool for tool in tools if tool.get("type") in {"web_search", "web_search_preview"}] if domains is not None else []
-            checked = {**body, "tools": [tool for tool in tools if tool not in search]} if search else body
-            if not offline_request(checked):
+            if not offline_request(body):
                 self.send_error(403, "Only local tools allowed")
                 return
-            for tool in search:
-                tool["type"] = "web_search"
-                if domains:
-                    tool["filters"] = {"allowed_domains": list(domains)}
             with self.server.budget_lock:
                 if self.server.calls >= self.server.limit:
                     self.server.exhausted = True
@@ -97,12 +85,10 @@ class Server(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
 
 
 @contextmanager
-def _serve(server, provider, limit, token=None, web_domains=None):
-    with server:
+def relay(path, provider, limit):
+    with Server(str(path), Handler) as server:
         server.exhausted = False
         server.budget_lock = threading.Lock()
-        server.token = token
-        server.web_domains = web_domains
         server.provider, server.limit, server.calls = provider, limit, 0
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -111,25 +97,3 @@ def _serve(server, provider, limit, token=None, web_domains=None):
         finally:
             server.shutdown()
             thread.join()
-
-
-def relay(path, provider, limit):
-    return _serve(Server(str(path), Handler), provider, limit)
-
-
-@contextmanager
-def codex_gateway(provider, limit=120, *, web_domains=None):
-    """Expose the model to a host-side Codex process without exposing the gateway key."""
-    server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Handler)
-    server.daemon_threads = True
-    token = secrets.token_urlsafe(24)
-    base = f"http://127.0.0.1:{server.server_address[1]}/v1"
-    with _serve(server, provider, limit, token, web_domains):
-        yield codex_route_args(base), {"BENCH_TOKEN": token}
-
-
-def codex_route_args(base):
-    return ["-c", 'model_provider="bench"', "-c", 'model_providers.bench.name="PhysicsBench"',
-            "-c", "model_providers.bench.base_url=" + json.dumps(base),
-            "-c", 'model_providers.bench.wire_api="responses"',
-            "-c", 'model_providers.bench.env_key="BENCH_TOKEN"']

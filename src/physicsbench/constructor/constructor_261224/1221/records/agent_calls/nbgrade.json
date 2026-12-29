@@ -1,0 +1,12 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "store(\"r\",`async (id,n)=>text((await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\\\\\"/\"+id+\"\\\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'\",sandbox_permissions:\"require_escalated\",justification:\"是否允许只读内存评分测试？\",max_output_tokens:n})).output)`);await eval(load('r'))(\"<shared_memory>\",10000)\n"
+  },
+  {
+    "line": 23,
+    "redacted": true,
+    "input": "await eval(load('r'))('<shared_memory>',16000)\n"
+  }
+]

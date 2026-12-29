@@ -1,0 +1,5 @@
+observable,condition,value,unit
+largest_exponent,"Ci=.248,spread=1.44,dt=0.01",-0.00020887274869648,inverse model time
+largest_exponent,"Ci=.248,spread=4.4,dt=0.01",-4.7366752886107e-05,inverse model time
+largest_exponent,"Ci=.248,spread=7.84,dt=0.01",0.022821387506746,inverse model time
+largest_exponent,"Ci=.248,spread=7.84,dt=0.005",0.026439077908273,inverse model time

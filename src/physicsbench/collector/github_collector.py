@@ -54,3 +54,6 @@ class GithubCollector(CodexCollector):
         if record.published_on is None or record.published_on > today:
             return None
         return record
+
+
+GithubConstructor = GithubCollector

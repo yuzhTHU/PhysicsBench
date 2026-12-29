@@ -1,0 +1,27 @@
+[
+  {
+    "line": 15,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(\\\"\\\\n\\\".join(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().splitlines()[0:13]))'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"Read the publicly provided exam prompt from shared memory, as instructed.\",\"max_output_tokens\":7000});\ntext(r.output);\n"
+  },
+  {
+    "line": 23,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import numpy as np'\",\"yield_time_ms\":1000});\ntext(r.output);\n"
+  },
+  {
+    "line": 38,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(\\\"\\\\n\\\".join(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().splitlines()[13:26]))'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"Read the next publicly provided exam prompt segment as instructed.\",\"max_output_tokens\":7000});\ntext(r.output);\n"
+  },
+  {
+    "line": 60,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(\\\"\\\\n\\\".join(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().splitlines()[26:39]))'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"Read the next exam segment as instructed.\",\"max_output_tokens\":7000});text(r.output);\n"
+  },
+  {
+    "line": 66,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"true\",\"max_output_tokens\":1});text(r.output);\n"
+  }
+]

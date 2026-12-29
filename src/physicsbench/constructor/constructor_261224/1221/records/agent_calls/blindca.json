@@ -1,0 +1,32 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "text((await tools.exec_command({cmd:`python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\"/<shared_memory>\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode().split(\"C19｜\")[0])'`,sandbox_permissions:\"require_escalated\",justification:\"允许只读内存中的公开题面进行盲读盲解吗？\"})).output)\n"
+  },
+  {
+    "line": 29,
+    "redacted": false,
+    "input": "store(\"run\",`async code=>text(await tools.exec_command({cmd:\"python3 -B -c '\"+code+\"'\",yield_time_ms:60000}))`)\nawait eval(load(\"run\"))(`import numpy as np, scipy as sp;print(sp.__version__)`)\n"
+  },
+  {
+    "line": 36,
+    "redacted": false,
+    "input": "await eval(load(\"run\"))(`import numpy as np\nfrom scipy.linalg import *\nfrom scipy.optimize import minimize_scalar\nfor t in [.2,.5,.8]:\n x,y=np.sqrt(2)*np.sin(t),np.sin(t)\n for b in [0,1]:\n  c=1-b*np.sin(t/2)**2;A=-4*(1+np.sqrt(2))*np.sin(t/2)**2\n  M=np.array([[0,-2j*x+1j*b*y/2,-2j*y-1j*b*x/2],[-2j*x,0,c],[-2j*y,-c,0]])+A*np.eye(3)\n  w=eigvals(M);d=eigvals(expm(M*.4)); print(t,b,w, -1/w[np.argmin(abs(w.imag))].real, max(w.imag)/np.sqrt(1+12*t*t)-1,max(abs(np.sort_complex(np.log(d)/.4).real-np.sort_complex(w).real)))\nfor s in [.3,.5,.7]:\n L=np.arange(400,1201,200);m=[]\n for n in L:\n  V=eigh_tridiagonal(np.arange(1,n+1)**s,-np.ones(n-1))[1];m.append(np.mean(np.sort((V**4).sum(0))[3*n//5:4*n//5]))\n a,b=np.polyfit(np.log(L[:-1]),np.log(m[:-1]),1);p=np.exp(b)*1200**a;print(s,m,a,p,p/m[-1]-1)\nfor n in [8,14,22]:\n j=np.arange(n-1);a=(j+1)/np.sqrt((2*j+1)*(2*j+3));C=np.diag(a,1)+np.diag(a,-1);D=(C@C)[::2,::2];J=np.arange(0,n,2)\n def f(p,t=1.06):\n  kick=lambda r:expm(2.67268j*r*D)\n  U=(kick(1-p)@np.diag(np.exp(-2j*np.pi*t*J*(J+1)/6))@kick(p))[:2,:2]\n  return 1-svdvals(U)[-1]**2,abs(U[0]@[1,1j])**2/2\n print(n,[f(p) for p in [1,.5,.4,.6]],minimize_scalar(lambda t:f(.5,t)[0],bounds=(1,1.12),method=\"bounded\",options={\"xatol\":1e-13}))\ndef gap(n,g):\n a=np.resize([2.,g],2*n-1)\n return 2*svdvals(np.eye(2*n)+np.diag(a,1))[-1]\nL=[40,80,160,320];m=[gap(n,.5) for n in L];print(m,np.polyfit(np.log(L),np.log(m),1))\nfor g in [.4,.5,.6]:\n i=np.arange(64);H=np.diag([-6.+2*x.bit_count() for x in i])\n for j in range(5):H[i,i^(3<<j)]=-(2 if j%2==0 else g)\n print(g,gap(100,g),gap(3,g),np.diff(eigvalsh(H)[-2:]))`)\n"
+  },
+  {
+    "line": 43,
+    "redacted": false,
+    "input": "store(\"a\",`import numpy as np\nfrom scipy.integrate import solve_bvp, cumulative_trapezoid,simpson\npi=np.pi\ndef h(x,y):\n D=np.cosh(y)-.5*np.cos(x);u=np.sinh(y)/D;v=-.5*np.sin(x)/D\n return u,v,u*v,1 and np.cosh(y)/D-u*u,-.5*np.cos(x)/D+v*v\ns=np.linspace(0,1,50001);w=-.75*2*pi/(1-.5*np.cos(2*pi*s))**2\nV=cumulative_trapezoid(w,s,initial=0);V-=simpson(V,x=s);Y=cumulative_trapezoid(V,s,initial=0)\nprint(Y[25000],simpson(V**2,x=s)/(4*pi))\nfor T in [.01,.1,.5,1]:\n def ode(s,z):\n  x,y,p,q=z;u,v,a,b,c=h(x,y)\n  return np.array([p,q,T*(b-c)*q+T*T*(a*u+c*v),T*(c-b)*p+T*T*(b*u-a*v)])\n for N in [101,401]:\n  S=np.linspace(0,1,N);Z=np.array([2*pi*S,S*0,S*0+2*pi,S*0])\n  f=solve_bvp(ode,lambda l,r:np.r_[l[:2],r[:2]-[2*pi,0]],S,Z,tol=1e-6 if N==101 else 1e-10,max_nodes=50000)\n  x,y,p,q=f.sol(s);u,v,*_=h(x,y)\n  print(f.status,len(f.x),max(abs(np.r_[x[0],y[0],x[-1]-2*pi,y[-1]])),y[25000],simpson(np.hypot(p,q),x=s),simpson((p-T*u)**2+(q-T*v)**2,x=s)/T,simpson((2*pi)**2+(T*h(2*pi*s,s*0)[1])**2,x=s)/T)`)\nawait eval(load(\"run\"))(load(\"a\"))\n"
+  },
+  {
+    "line": 50,
+    "redacted": false,
+    "input": "store(\"b\",`import numpy as np\nfrom scipy.special import betainc\nfrom scipy.signal import fftconvolve\nfor d in [.012,.006,.003]:\n x=np.exp(-np.arange(0,12+d,d));p=-np.diff(betainc(4,4,x));m=-.5*np.diff(betainc(5,4,x));l=(m-p*x[1:])/(x[:-1]-x[1:]);kernel=2*(np.r_[l,0]+np.r_[0,p-l]);kernel[-1]+=2*betainc(4,4,x[-1]);kernel*=x\n for K,n in [(2.5,.553),(64.1,.258),(189.4,.150)]:\n  rc=27.5/(3**((1+n)/2)*K*(60e-6/(np.pi*.002**3))**n)\n  M=int(3*np.log(19.3/rc)/d)+1\n  vol=np.exp(-np.arange(M+len(x)-1)*d);r=19.3*vol**(1/3)\n  u=np.sqrt(np.maximum(r[:M]/rc-1,0));P=1-np.exp(-4*(u-np.arctan(u))/(3*n))\n  z=0*vol;z[0]=1\n  for i in range(1,51):\n   t=z[:M]*P;z[:M]-=t;z+=fftconvolve(t,kernel)\n   if i in ([35] if K>100 else [20,50]):\n    a=z/vol;R=np.average(r,weights=a)\n    print(d,rc,i,R,np.sqrt(np.average((r/R-1)**2,weights=a)),z.sum()-1)`)\nawait eval(load(\"run\"))(load(\"b\"))\n"
+  },
+  {
+    "line": 59,
+    "redacted": false,
+    "input": "await eval(load(\"run\"))(load(\"a\").replace(\"[.01,.1,.5,1]\",\"[.5,1]\").replace(\"for N in [101,401]:\",\"for amp in [-2,-1,1,2]:\\n  N=101\").replace(\"S*0,S*0+2*pi,S*0\",\"amp*np.sin(pi*S),S*0+2*pi,amp*pi*np.cos(pi*S)\")+`\nfrom scipy.linalg import *\nfor s in [.3,.5,.7]:\n n=1200;V=eigh_tridiagonal(np.arange(1,n+1)**s,-np.ones(n-1),lapack_driver=\"stemr\")[1];print(np.mean(np.sort((V**4).sum(0))[720:960]))\nfor g in [.4,.5,.6]:\n M=np.eye(200)+np.diag(np.resize([2.,g],199),1)\n print(2/svdvals(solve_triangular(M,np.eye(200)))[0])\nj=np.arange(21);a=(j+1)/np.sqrt((2*j+1)*(2*j+3));C=np.diag(a,1)+np.diag(a,-1);D=(C@C)[::2,::2];J=np.arange(0,22,2)\nK=expm(1.33634j*D)[:2];ts=np.linspace(1,1.12,1201)\nF=np.array([1-svdvals(K@np.diag(np.exp(-2j*np.pi*t*J*(J+1)/6))@K.T)[-1]**2 for t in ts]);print(ts[F.argmin()],np.sum(np.diff(np.sign(np.diff(F)))>0))`)\n"
+  }
+]

@@ -76,8 +76,7 @@ def has_stored_tags(row: dict) -> bool:
     return bool(row.get("task_types") and row.get("physics_domains"))
 
 
-def save_record(record: ResearchMetadata, output: Path, papers: Path, collector: BaseCollector | None = None) -> None:
-    tag = collector.tag_candidate if collector is not None else BaseCollector.tag
+def save_record(record: ResearchMetadata, output: Path, papers: Path, collector: type[BaseCollector] = BaseCollector) -> None:
     key = hashlib.sha256(record.id.encode()).hexdigest()
     path = output / f"research-{key}.json"
     with locked_directory(output):
@@ -87,42 +86,15 @@ def save_record(record: ResearchMetadata, output: Path, papers: Path, collector:
             if not newer:
                 if not has_stored_tags(old):
                     # Tag the saved version, which may be newer than the incoming one.
-                    tagged = tag(ResearchMetadata.from_dict(old))
+                    tagged = collector.tag(ResearchMetadata.from_dict(old))
                     write_json(path, tagged.to_dict())
                 return
         if not (record.task_types and record.physics_domains):
-            record = tag(record)
+            record = collector.tag(record)
         write_json(path, resolve_pdf(record, papers).to_dict())
 
 
-def screen_articles(output, input, priority):
-    from ..api.gateways import GatewayAPI
-    from ..collector.readiness import screen
-    from ..constructor.sources import copy_paper
-    from ._jsonl import open_input, read_articles
-
-    if output == Path("-"):
-        raise ValueError("Screening requires a private report directory")
-    api = GatewayAPI()
-    with open_input(input) as stream:
-        for record in read_articles(stream):
-            if input and input != Path("-"):
-                record = replace(record, **{
-                    name: input.resolve().parent / path for name in ("source_path", "pdf_path")
-                    if (path := getattr(record, name))})
-            with tempfile.TemporaryDirectory() as tmp:
-                pdf = Path(tmp) / "reference.pdf"
-                copy_paper(record, pdf)
-                report = screen(record, pdf, api)
-            key = hashlib.sha256(record.id.encode()).hexdigest()
-            write_json(output / f"screen-{key}.json", report)
-            if not priority or report["priority"] in priority:
-                print(json.dumps(record.to_dict(), ensure_ascii=False, allow_nan=False), flush=True)
-
-
 def run(source: str, output: Path | None, options: dict) -> None:
-    if source == "screen":
-        return screen_articles(output, **options)
     if output == Path("-"):
         output = None
     papers = Path("data/papers")
@@ -146,7 +118,7 @@ def run(source: str, output: Path | None, options: dict) -> None:
     collector = cls(**options)
     if output is not None:
         for record in collector.iter_candidates():
-            save_record(record, output, papers, collector)
+            save_record(record, output, papers, cls)
     else:
         for record in collector.iter_collect():
             result = resolve_pdf(record, papers)
@@ -156,11 +128,6 @@ def run(source: str, output: Path | None, options: dict) -> None:
 def register(commands):
     collect = commands.add_parser("collect", help=__doc__)
     sources = collect.add_subparsers(dest="source", required=True)
-    triage = sources.add_parser("screen", help="Assess rediscovery inputs and stream metadata")
-    triage.add_argument("-i", "--input", type=Path)
-    triage.add_argument("-o", "--output", required=True, type=Path, help="Private report directory")
-    triage.add_argument("--priority", action="append", choices=("first", "fetch", "review", "blocked"),
-                        help="Emit only matching records (repeatable, default all)")
     for key, cls in COLLECTORS.items():
         sub = sources.add_parser(key, parents=[cls.get_parser()])
         sub.add_argument("-o", "--output", type=Path, metavar="DIR", help="One JSON per result (default: JSON Lines on stdout)")

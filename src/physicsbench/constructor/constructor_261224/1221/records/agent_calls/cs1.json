@@ -1,0 +1,17 @@
+[
+  {
+    "line": 17,
+    "redacted": true,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import _posixshmem as s,mmap;print(mmap.mmap(s.shm_open(\\\"/<shared_memory>\\\",0),65536,access=mmap.ACCESS_READ)[:].rstrip(bytes(1)).decode())'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"只读公开题面盲答\",\"max_output_tokens\":7000});text(r.output)\n"
+  },
+  {
+    "line": 27,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import math; q=.18; print(-.5*sum(math.log1p(-q**(2*k)) for k in range(1,30)))'\",\"max_output_tokens\":100});text(r.output)\n"
+  },
+  {
+    "line": 34,
+    "redacted": false,
+    "input": "const r=await tools.exec_command({cmd:\"python3 -B -c 'import cmath,math; th=.37;p=.7;b=-.5;N=7; a=p*cmath.exp(1j*th)+(1-p)*cmath.exp(1j*b*th); d=1j*p*cmath.exp(1j*th)+1j*b*(1-p)*cmath.exp(1j*b*th); r=abs(a)**N; dr=N*r*(d/a).real; dp=N*(d/a).imag; print(r,dr,dp,dr*dr/(1-r*r)+r*r*dp*dp)'\",\"max_output_tokens\":100});text(r.output)\n"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "atom": "87Sr",
+  "lattice_nm": [
+    497,
+    813
+  ],
+  "clock_nm": 698,
+  "geometry": "horizontal collinear",
+  "ramsey_readout": "paired excitation fractions"
+}

@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import replace
 
-from ..api import BaseAPI, GatewayAPI
+from ..api import BaseAPI, OpenRouterAPI
 from ..core import ResearchMetadata
 from ..core.research import DOMAINS, TASK_TYPES
 from ..model import parse_answer
@@ -25,14 +25,13 @@ _TAG_INSTRUCTION = (
 
 
 class BaseCollector(ABC):
-    tag_model: str | None = None
-    provider: str | None = None
+    tag_model = "qwen/qwen3-30b-a3b-instruct-2507"
 
     @classmethod
     def tag(cls, metadata: ResearchMetadata, *, api: BaseAPI | None = None) -> ResearchMetadata:
         """Return a tagged copy using only the scientific metadata, independently of its source."""
         if api is None:
-            api = GatewayAPI(cls.tag_model)
+            api = OpenRouterAPI(cls.tag_model)
         evidence = {"title": metadata.title, "summary": metadata.summary, "keywords": metadata.keywords}
         messages = [
             {"role": "system", "content": _TAG_INSTRUCTION},
@@ -73,14 +72,9 @@ class BaseCollector(ABC):
             if version <= seen.get(record.id, -1):
                 continue
             if not (record.task_types and record.physics_domains):
-                record = self.tag_candidate(record)
+                record = self.tag(record)
             seen[record.id] = version
             yield record
-
-    def tag_candidate(self, record: ResearchMetadata) -> ResearchMetadata:
-        if self.provider is None:
-            return self.tag(record)
-        return self.tag(record, api=GatewayAPI(self.tag_model, provider=self.provider))
 
 
 class StreamingCollector(BaseCollector):

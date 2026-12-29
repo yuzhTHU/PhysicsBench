@@ -1,5 +1,4 @@
 """Inside bubblewrap: bridge the local CLI to its inference-only Unix socket."""
-import errno
 import os
 import selectors
 import socket
@@ -22,11 +21,7 @@ class Bridge(socketserver.BaseRequestHandler):
                         key.data.sendall(data)
                     else:
                         sel.unregister(key.fileobj)
-                        try:
-                            key.data.shutdown(socket.SHUT_WR)
-                        except OSError as error:
-                            if error.errno != errno.ENOTCONN:
-                                raise
+                        key.data.shutdown(socket.SHUT_WR)
 
 
 if __name__ == "__main__":

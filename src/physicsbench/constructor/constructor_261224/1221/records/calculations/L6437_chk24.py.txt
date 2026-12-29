@@ -1,0 +1,18 @@
+import numpy as np
+from scipy.optimize import brentq
+from scipy.integrate import simpson
+from scipy.special import roots_legendre
+for n,t in [(1,40),(1,80),(2,120)]:
+ for N in [1000,4000]:
+  x,w=roots_legendre(220)
+  u=(x+1)*.5*t
+  W=w*(t/2)*(1-u/t)**n*np.exp(1j*np.sqrt(1.9996)*u)
+  def amp(k):
+   q=np.exp(-np.asarray(k))
+   def A(d):
+    a=np.sqrt(1.9996+d)
+    return (np.sin(a[...,None]*u)@W)/a
+   return q*q+q*(q*q-1)/2*(A(-q)-A(q))
+  grid=np.linspace(0,16,N+1);y=amp(grid)
+  def f(x):return abs(simpson(y*np.cos(grid*x),x=grid))**2
+  print(n,t,N,brentq(lambda x:abs(amp(x))-.5,1,4),2*brentq(lambda x:f(x)-.5*f(0),.1,1.4))
