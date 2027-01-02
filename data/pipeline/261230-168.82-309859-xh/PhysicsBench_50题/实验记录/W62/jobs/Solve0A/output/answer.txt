@@ -1,0 +1,18 @@
+A题
+
+设有限链区间为 \Lambda_t=[-\lceil t^2\rceil,\lceil t^2\rceil]\cap\mathbb Z，按题意在该区间构造初态。将各项中相同的物理自旋基矢先合并，记未归一化态为
+|\Psi_m(t,0)\rangle=|1\rangle_R|X_m\rangle+|0\rangle_R\ell^{-5/2}|Y_m\rangle,
+|\widehat\Psi_m\rangle=|\Psi_m\rangle/\sqrt{\langle X_m|X_m\rangle+\ell^{-5}\langle Y_m|Y_m\rangle}.
+这里 X_m,Y_m 使用题给的 A,B,N,L,J_1,J_2 及参数，标签重合时系数相加。有限链演化算符是
+W_t=\exp[-it H_{\Lambda_t}],\quad H_{\Lambda_t}=\sum_{x=-\lceil t^2\rceil}^{\lceil t^2\rceil-1}(X_xX_{x+1}+Y_xY_{x+1}+0.75Z_xZ_{x+1}).
+
+令 P_t 为题定计数子空间与第一窗两个子区各一粒的投影，令 Q_{t,q}=U_t\Pi_t(q)U_t^\dagger，S_{t,q}=P_tQ_{t,q}P_t。单份成功算符为 S_{t,q}，五份联合成功算符为 S_{t,q}^{\otimes5}。这给出可直接核验的有限时恒等式
+p_{m,t}=\langle\widehat\Psi_m|^{\otimes5}(W_t^\dagger)^{\otimes5}S_{t,q}^{\otimes5}W_t^{\otimes5}|\widehat\Psi_m\rangle,
+\rho_{m,t}=\frac{\operatorname{Tr}_{2,4,5;\,R_2,R_4,R_5;\,\text{非第三窗}}[(S_{t,q}^{\otimes5})(W_t^{\otimes5})|\widehat\Psi_m\rangle\!\langle\widehat\Psi_m|^{\otimes5}(W_t^\dagger)^{\otimes5}(S_{t,q}^{\otimes5})]}{p_{m,t}},
+其中偏迹须按题目所说的物理格点张量因子实施，且保留第一份 R 与第三窗。相干量为 C_{m,t}=\langle1,w_t|\rho_{m,t}|0,\mathrm{空}\rangle，迹距离为 D_t=\tfrac12\|\rho_{+,t}-\rho_{-,t}\|_1；D_{0,t} 对两态先施加 R 计算基非选择测量再取同一迹距离。这些等式固定了计数、相干量和迹距离的计算顺序。
+
+不能从以上有限时恒等式直接推出数值长时答案。还需对 XXZ 域墙的前沿多粒子传播振幅作受控渐近展开，分别得到计数通道振幅及其相位，再在五份的 S_{t,q}^{\otimes5} 中保留所有同阶交叉项。单粒子色散或把五份成功率替成单份概率的五次方都不足以确定该题的条件态，因为 Q_{t,q} 跨份耦合了第一窗配置。题目给出的有限链定义本身没有提供上述展开的系数或误差界；在未实际求解该相互作用多体传播问题时，不能可靠给出 p、F_m、C_+、最优角或迹距离的指定精度数值。
+
+同阶通道与适用条件记录：计数投影保留 R=1 的 (2,0,1) 和 R=0 的 (2,0,0)，另与第一窗右、左区各一粒相交。必须先将 X、Y 内重复的反转标签合并，再传播；X 中 T_0、两支 V、以及显式 \omega 项都可能经传播进入成功子空间。Y 的四组项（含 \mu\ell 与 \nu 项）及其与 X 的交叉项也不能先验删除，只有经渐近幂次和窗口振幅估计证明低阶后方可舍去。五份投影的矩阵元含不同编号配置经右 (1234)、左 (1253) 循环后的匹配；U 的反序相位和 D 相位会改变干涉，未测部分错配会删改相应的非对角矩阵元。局部前沿、匹配及远尾的分解需要分别证明窗口外振幅可忽略、匹配标签不重合项的相位/幂次、以及远尾求和一致有界。这里没有完成这些证明或独立的真实初态干涉核查，因而不能声称具有所需误差控制。
+
+因此本答卷未能给出共同指数 p、原题全局最优角及其 F_±、D、D_0、G、C_+ 的可计算数值，也未能给出改 q=0、φ=1.57 后的新角、新 D、新 G 及其差值。任何填入的数字都会是未经动力学计算支持的猜测。

@@ -1,0 +1,13 @@
+A题
+
+按题面，有限时演化可写为 \(\mathcal U_t=\exp(-itH_t)\)，其中 \(H_t\) 是区间 \([-\lceil t^2\rceil,\lceil t^2\rceil]\) 上给定的开链哈密顿量。设 \(P_m(t;\gamma,q)\) 为每份的计数投影与附加投影之积，并令 \(Q_m=P_m^{\otimes5}\)。若 \(|\Psi_m(t)\rangle\) 是题给归一初态，则联合成功率的精确有限时表达式为
+\[
+S_m(t;\gamma,q)=\langle\Psi_m(t)|^{\otimes5}\,\mathcal U_t^{\dagger\otimes5}Q_m\mathcal U_t^{\otimes5}|\Psi_m(t)\rangle.
+\]
+成功后第一份参考比特与第三窗的未归一化态由
+\[
+\sigma_m=\operatorname{Tr}_{\text{其余自由度}}\!\left[Q_m\mathcal U_t^{\otimes5}|\Psi_m(t)\rangle^{\otimes5}\langle\Psi_m(t)|^{\otimes5}\mathcal U_t^{\dagger\otimes5}Q_m\right]
+\]
+给出，\(\rho_m=\sigma_m/\operatorname{Tr}\sigma_m\)。这些式子仅是有限时定义的重述，尚未完成题目要求的传播前沿渐近求值。
+
+我无法在当前作答中可靠地给出共同指数、全局最优角、指定数值及其误差界，也无法完成要求的真实初态领先干涉交叉核查。因而不对这些量作猜测或伪造数值；本答卷未达到题目要求。

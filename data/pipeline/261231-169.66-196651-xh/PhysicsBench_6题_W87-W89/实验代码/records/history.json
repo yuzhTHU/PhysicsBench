@@ -1,0 +1,458 @@
+{
+ "W49": {
+  "A": {
+   "geom": 6,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 7,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W50": {
+  "A": {
+   "geom": 5,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 6,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W51": {
+  "A": {
+   "geom": 4,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 5,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W52": {
+  "A": {
+   "geom": 9,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 10,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W53": {
+  "A": {
+   "geom": 11,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 12,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W54": {
+  "A": {
+   "geom": 12,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 11,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W55": {
+  "A": {
+   "geom": 15,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 16,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W56": {
+  "A": {
+   "geom": 14,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 15,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W57": {
+  "A": {
+   "geom": 4,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 7,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W58": {
+  "A": {
+   "geom": 9,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 8,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W59": {
+  "A": {
+   "geom": 10,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 10,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W60": {
+  "A": {
+   "geom": 11,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 13,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W61": {
+  "A": {
+   "geom": 12,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 14,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W62": {
+  "A": {
+   "geom": 14,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 16,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W63": {
+  "A": {
+   "geom": 17,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 13,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W64": {
+  "A": {
+   "geom": 15,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 13,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W65": {
+  "A": {
+   "geom": 2,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 3,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W66": {
+  "A": {
+   "geom": 1,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 2,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W67": {
+  "A": {
+   "geom": 5,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 8,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W68": {
+  "A": {
+   "geom": 16,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 17,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W69": {
+  "A": {
+   "geom": 17,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 8,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W70": {
+  "A": {
+   "geom": 9,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 7,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W71": {
+  "A": {
+   "geom": 3,
+   "legs": "yz",
+   "branch": 1
+  },
+  "B": {
+   "geom": 1,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W72": {
+  "A": {
+   "geom": 6,
+   "legs": "y",
+   "branch": 2
+  },
+  "B": {
+   "geom": 1,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W73": {
+  "A": {
+   "geom": 2,
+   "legs": "z",
+   "branch": 0
+  },
+  "B": {
+   "geom": 4,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W74": {
+  "A": {
+   "geom": 2,
+   "legs": "y",
+   "branch": 1
+  },
+  "B": {
+   "geom": 3,
+   "legs": "z",
+   "branch": 2
+  }
+ },
+ "W75": {
+  "A": {
+   "geom": 4,
+   "legs": "z",
+   "branch": 2
+  },
+  "B": {
+   "geom": 3,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W76": {
+  "A": {
+   "geom": 6,
+   "legs": "yz",
+   "branch": 0
+  },
+  "B": {
+   "geom": 7,
+   "legs": "y",
+   "branch": 1
+  }
+ },
+ "W77": {
+  "A": {
+   "geom": 5,
+   "legs": "yz",
+   "branch": 0
+  },
+  "B": {
+   "geom": 0,
+   "legs": "yz",
+   "branch": 1
+  }
+ },
+ "W78": {
+  "A": {
+   "geom": 10,
+   "legs": "z",
+   "branch": 2
+  },
+  "B": {
+   "geom": 11,
+   "legs": "yz",
+   "branch": 0
+  }
+ },
+ "W79": {
+  "A": {
+   "geom": 6,
+   "legs": "y",
+   "branch": 1
+  },
+  "B": {
+   "geom": 0,
+   "legs": "y",
+   "branch": 2
+  }
+ },
+ "W80": {
+  "A": {
+   "geom": 12,
+   "legs": "yz",
+   "branch": 0
+  },
+  "B": {
+   "geom": 12,
+   "legs": "y",
+   "branch": 1
+  }
+ },
+ "W81": {
+  "A": {
+   "geom": 13,
+   "legs": "y",
+   "branch": 1
+  },
+  "B": {
+   "geom": 14,
+   "legs": "z",
+   "branch": 2
+  }
+ },
+ "W82": {
+  "A": {
+   "geom": 14,
+   "legs": "y",
+   "branch": 1
+  },
+  "B": {
+   "geom": 13,
+   "legs": "z",
+   "branch": 2
+  }
+ },
+ "W83": {
+  "A": {
+   "geom": 3,
+   "legs": "y",
+   "branch": 1
+  },
+  "B": {
+   "geom": 5,
+   "legs": "z",
+   "branch": 2
+  }
+ },
+ "W84": {
+  "A": {
+   "geom": 6,
+   "legs": "z",
+   "branch": 2
+  },
+  "B": {
+   "geom": 7,
+   "legs": "yz",
+   "branch": 0
+  }
+ },
+ "W85": {
+  "A": {
+   "geom": 7,
+   "legs": "z",
+   "branch": 2
+  },
+  "B": {
+   "geom": 0,
+   "legs": "z",
+   "branch": 0
+  }
+ },
+ "W86": {
+  "A": {
+   "geom": 2,
+   "legs": "z",
+   "branch": 2
+  },
+  "B": {
+   "geom": 3,
+   "legs": "yz",
+   "branch": 0
+  }
+ }
+}

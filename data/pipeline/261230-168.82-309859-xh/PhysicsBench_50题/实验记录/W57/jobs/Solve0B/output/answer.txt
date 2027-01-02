@@ -1,0 +1,22 @@
+B题
+
+解答与可核验的有限时表达
+
+令 |\Psi_m\rangle=Z_m^{-1/2}(|1\rangle_R X_m+|0\rangle_R\ell^{-5/2}Y_m)，其中 Z_m=\langle X_m|X_m\rangle+\ell^{-5}\langle Y_m|Y_m\rangle。对 r 份系统令 W_t=e^{-itH}，令 Q_t 为单份给定计数投影，P_{q,t}=U_t\Pi_tU_t^\dagger 在五份 Q_t^{\otimes5} 子空间上的指定本征投影。于是单份输出未归一算符可精确定义为
+
+\Sigma_m(t,\gamma)=\operatorname{Tr}_{2,3,4,5,\,\mathrm{非第三窗}}[(I_R\otimes P_{q,t})(W_t|\Psi_m\rangle\langle\Psi_m|W_t^\dagger)^{\otimes5}(I_R\otimes P_{q,t})],
+
+F_m(\gamma)=\lim_{t\to\infty}\ell^p\operatorname{Tr}\Sigma_m(t,\gamma),\qquad \rho_m=\Sigma_m/\operatorname{Tr}\Sigma_m.
+
+这里有限时的演化和投影次序是精确的，且成功率是 \operatorname{Tr}\Sigma_m。定义各 R 块 \rho_m^{ab}=\langle a|\rho_m|b\rangle，则在该有限时表达取相同极限后，
+
+D=\tfrac12\|\rho_+-\rho_-\|_1,\quad D_0=\tfrac12\|\Delta_R(\rho_+-\rho_-)\|_1,
+\quad C_m=\langle w_t|\rho_m^{10}|\mathrm{空}\rangle,
+
+其中 \Delta_R 删除 R 的非对角块。以上恒等式也给出直接数值算法：在固定 t 的有限链上按总磁化扇区构造 H，指数化各扇区，按窗口计数构造 Q 与循环置换，再对五份空间应用 P 并偏迹。开边界取题给的 \lceil t^2\rceil 后，取格点长时序列极限。
+
+目前不能从题面提供的信息中把上述有限时恒等式化为所要求的长时数值。关键缺项是对 XXZ 域壁前沿多激发态的局部、匹配及远尾渐近核（包括相位和误差界）。这些核决定五份投影中的干涉项，且不能由单粒子色散、归一化或已给参数推出。题面虽允许引用有限时中间恒等式，却未提供相应渐近恒等式；从头证明并以 ≤0.5% 误差求出多通道极限，远超此处能可靠完成的计算。没有这些振幅而报出 p、最优角或数值会是无依据猜数。
+
+因此本答卷不伪造数值结论，也不能满足题目要求的共同指数、原/改题优化结果、独立领先干涉核查及误差控制。上述有限时公式是可检查的定义与投影次序，不能替代所要求的渐近解。
+
+附：按题意给出的新参数变更只会将有限时投影替换为 P_{0,t}、将 X 中相位参数替换为 -0.38。其余定义保持不变。由于同一渐近核缺失，新旧角之差及新旧 D、G 的差也均无法可靠定量计算。

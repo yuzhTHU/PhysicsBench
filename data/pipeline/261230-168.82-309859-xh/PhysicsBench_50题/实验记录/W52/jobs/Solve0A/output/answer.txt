@@ -1,0 +1,22 @@
+A题
+
+在给定信息下，我不能给出题目要求的共同指数、优化角及其数值、迹距离和误差界。以下记录可复核的有限时定义与缺失的计算步骤，不以猜测数值代替结果。
+
+令有限链区间为 \(\Lambda_t=[-\lceil t^2\rceil,\lceil t^2\rceil]\cap\mathbb Z\)，按题给正相位基构造未归一化向量
+\[
+|\Psi_t\rangle=|1\rangle_R|X\rangle+|0\rangle_R\ell^{-5/2}|Y\rangle,
+\qquad |\widehat\Psi_t\rangle=|\Psi_t\rangle/\sqrt{\langle\Psi_t|\Psi_t\rangle}.
+\]
+链演化为 \(W_t=e^{-itH_{\Lambda_t}}\)，参考比特不演化。记 \(P_t\) 为题给计数、第一窗分区及五份附加本征投影的联合成功投影（五份时演化和初态均取张量五次幂），则有限时成功率严格为
+\[
+p_t=\langle\widehat\Psi_t^{\otimes5}|(W_t^{\otimes5})^\dagger P_tW_t^{\otimes5}|\widehat\Psi_t^{\otimes5}\rangle.
+\]
+保留第一份参考比特和第三窗的未归一化条件算符由
+\[
+\sigma_t=\operatorname{Tr}_{\text{其余自由度}}
+\big[P_tW_t^{\otimes5}|\widehat\Psi_t^{\otimes5}\rangle\langle\widehat\Psi_t^{\otimes5}|(W_t^{\otimes5})^\dagger P_t\big],
+\quad \rho_t=\sigma_t/\operatorname{Tr}\sigma_t
+\]
+给出。该式包含两条参考比特分支的相干交叉项；计算 \(D,D_0\) 时分别对 \(\rho_+-\rho_-\) 及其参考比特计算基去相干后的差取 \(\tfrac12\|\cdot\|_1\)。它也说明仅分别算两条分支的概率不能确定题设的 \(C_m\) 或 \(G\)。
+
+要从这些恒等式得到所需答案，仍须对 XXZ 链的域壁前沿传播计算局部前沿核及多粒子散射/匹配项，控制远尾和有限链边界误差，再对五份带循环置换及 \(U\Pi U^\dagger\) 投影的相干振幅做渐近收缩。题面没有给出这些核或误差界；我在本地也未完成从给定哈密顿量推导并数值验证它们。因此不能可靠报告 \(p,F_m,C_+,L\) 的领先阶、两次全局最优角、指定的 \(D,D_0,G\) 或它们的差，也不能声称已完成跨参考比特干涉的定量交叉核查。没有据此臆造局部、匹配或远尾假设和数值。

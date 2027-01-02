@@ -1,0 +1,23 @@
+B题
+
+ID：B
+
+有限时精确表达与未完成项
+
+令 \(\Lambda_t=[-\lceil t^2\rceil,\lceil t^2\rceil]\cap\mathbb Z\)，在五份链的有限维自旋空间中令 \(Q_t\) 表示题给单份计数条件（含第一窗左右区各一粒），令 \(P_{m,t}\) 表示成功投影，即在五份计数子空间上取 \(U_t\Pi_tU_t^\dagger\) 的本征值 \(e^{4\pi i/5}\) 子空间。定义单份归一初态
+\[
+|\psi_{m,t}\rangle=\frac{|1\rangle_R|X_{m,t}\rangle+|0\rangle_R\ell^{-5/2}|Y_{m,t}\rangle}{\sqrt{\langle X|X\rangle+\ell^{-5}\langle Y|Y\rangle}},\qquad W_t=e^{-iH_{\Lambda_t}t}.
+\]
+五份测量前态为 \(|\Psi\rangle=(I_R\otimes W_t|\psi\rangle)^{\otimes5}\)。写 \(\mathcal P_t=P_{m,t}^{(1\ldots5)}\)，则有限时成功率严格为
+\[
+p_{m,t}=\langle\Psi|\mathcal P_t|\Psi\rangle.
+\]
+保留第一份参考比特和第三窗的量子通道由
+\[
+\widetilde\rho_{m,t}=\operatorname{Tr}_{\mathrm{discard}}(\mathcal P_t|\Psi\rangle\langle\Psi|\mathcal P_t),\quad \rho_{m,t}=\widetilde\rho_{m,t}/p_{m,t}
+\]
+给出。此处偏迹按题意在物理格点张量积上执行。因而 \(C_m(t)=\langle1,w_t|\rho_{m,t}|0,\mathrm{empty}\rangle\)，且 \(L_m(t)=p_{m,t}\operatorname{Im}C_m(t)\)。这些是有限时恒等式，可作为数值实现的校验定义。
+
+我未能完成所要求的长时局部/匹配/远尾渐近展开，也没有得到共同指数 \(p\)、全局最优角、\(F_\pm\)、迹距离及其改题后的差值。相互作用项 \(0.75ZZ\) 使传播态不能由单粒子色散关系独立确定；只使用孤粒子前沿或归一化检查不能给出题目要求的多粒子通道干涉。因此这里不报告未经验证的数值，也不声称上述有限时定义已解决渐近极限。
+
+可检查的计算方案应在固定 \(t\) 下先对精确有限链哈密顿量分粒子数/磁化扇区演化，再显式构造左右窗计数投影及五份循环置换，计算 \(p_{m,t}\) 和未归一化约化态；对递增 \(t\) 拟合共同幂次并检查缩放函数收敛，再在 \(0\leq\gamma<\pi\) 上全局扫描并局部精化。对每个候选角应分别算完整迹距离和参考比特去相干后的距离，并保留不同输入通道之间的复振幅交叉项。独立干涉核查需比较含/不含未测区错配振幅的结果。当前没有执行这些计算，故不能提供误差界或题定精度的核查。

@@ -1,0 +1,23 @@
+{
+  "rounds": [
+    87,
+    88,
+    89
+  ],
+  "items": 6,
+  "mode": "explore",
+  "effort": "medium",
+  "construction_pair_limit": 100000,
+  "prompt_solver": false,
+  "prompt_rater": true,
+  "delivery": "direct-v1",
+  "layout": "compact",
+  "selection": "imaginary-five",
+  "selection_hash": "35f59d5d1e2ae280a5e80785db9cc77b9127531aa0a152b6a45d0e2f18bb6a47",
+  "first_review": "one-reader-per-item",
+  "formal": "full",
+  "master": "01a2c72b-3589-7763-b8fe-2e9981c8afdf",
+  "start_utc": "2026-12-30T13:37:25.293Z",
+  "reset": 1799200341,
+  "end_utc": "2026-12-30T14:23:13.879Z"
+}

@@ -1,0 +1,326 @@
+{
+ "W87": {
+  "eligible": [
+   0,
+   1,
+   2
+  ],
+  "candidates": [
+   {
+    "index": 0,
+    "A": {
+     "count": [
+      12,
+      12,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0008855993300208673,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      13,
+      14,
+      11
+     ],
+     "angle_pass": 0,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0019588058904296043,
+     "precision": 0
+    }
+   },
+   {
+    "index": 1,
+    "A": {
+     "count": [
+      12,
+      14,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.000208716118746545,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      11,
+      14,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0010829928827840174,
+     "precision": 0
+    }
+   },
+   {
+    "index": 2,
+    "A": {
+     "count": [
+      11,
+      12,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0011813748004299526,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      12,
+      12,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0022712693690421643,
+     "precision": 0
+    }
+   }
+  ]
+ },
+ "W88": {
+  "eligible": [
+   0,
+   1,
+   2
+  ],
+  "candidates": [
+   {
+    "index": 0,
+    "A": {
+     "count": [
+      12,
+      11,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0018745116638181646,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      12,
+      14,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0003127845222829823,
+     "precision": 0
+    }
+   },
+   {
+    "index": 1,
+    "A": {
+     "count": [
+      12,
+      13,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0016647852985957408,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      13,
+      14,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0006187501231181406,
+     "precision": 0
+    }
+   },
+   {
+    "index": 2,
+    "A": {
+     "count": [
+      12,
+      13,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.002739965948074719,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      12,
+      14,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.00021079061905024572,
+     "precision": 0
+    }
+   }
+  ]
+ },
+ "W89": {
+  "eligible": [
+   0,
+   1,
+   2
+  ],
+  "candidates": [
+   {
+    "index": 0,
+    "A": {
+     "count": [
+      11,
+      14,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.00044146613328447347,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      13,
+      14,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0011671357962791183,
+     "precision": 0
+    }
+   },
+   {
+    "index": 1,
+    "A": {
+     "count": [
+      12,
+      10,
+      11
+     ],
+     "angle_pass": 1,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.00019343864561646024,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      12,
+      14,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.000662136674831745,
+     "precision": 0
+    }
+   },
+   {
+    "index": 2,
+    "A": {
+     "count": [
+      11,
+      13,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0018273358632839042,
+     "precision": 0
+    },
+    "B": {
+     "count": [
+      11,
+      13,
+      11
+     ],
+     "angle_pass": 2,
+     "transfer": [
+      6,
+      6,
+      6
+     ],
+     "minimum": 0.0013810147928557098,
+     "precision": 0
+    }
+   }
+  ]
+ }
+}

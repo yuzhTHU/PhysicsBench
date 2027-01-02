@@ -1,0 +1,12 @@
+{
+ "A": {
+  "geom": 6,
+  "legs": "z",
+  "branch": 0
+ },
+ "B": {
+  "geom": 7,
+  "legs": "yz",
+  "branch": 1
+ }
+}
