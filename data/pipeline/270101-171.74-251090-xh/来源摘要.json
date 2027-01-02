@@ -1,0 +1,32 @@
+{
+  "Q01": {
+    "seed": null,
+    "tag": "2109.00807v1",
+    "text": "78085686c7b2f030f1c49d206a9f13088a8d5751303c14954e0e587c42a9333e"
+  },
+  "Q02": {
+    "seed": null,
+    "tag": "2505.02892v2",
+    "text": "f7561423390423bd7cbb6006ce817a530b1dd5d6ab88bc106329da9fe72acbcb"
+  },
+  "Q03": {
+    "seed": null,
+    "tag": "2510.11376v1",
+    "text": "cffcb9a2406201b5d96016b0fc8a82ee8777d27cce3985282874b8cc2ab69d61"
+  },
+  "Q04": {
+    "seed": null,
+    "tag": "2511.08692v2",
+    "text": "f5e5b34dc550d5b422d406582ef7da60eb3b76c70aaee11e22732459d67c1225"
+  },
+  "Q05": {
+    "seed": null,
+    "tag": "2512.15537v2",
+    "text": "b191a232e0924bbf4d307b5b42cf0b7e2ed4dc1c34b0bd6455b02bf288ec999e"
+  },
+  "Q06": {
+    "seed": null,
+    "tag": "2605.29844v3",
+    "text": "fb0871bede6c0b1b796bd124084500147c4fd20d0066275eed5536bbc2e0c0cb"
+  }
+}

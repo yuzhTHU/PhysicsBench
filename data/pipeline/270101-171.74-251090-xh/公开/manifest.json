@@ -1,0 +1,34 @@
+{
+  "files": {
+    "Q01": {
+      "inputs.md": "600c04b51d513d3f35ede542a76d7fe1b1b05776b88d8a6b08a5b25a69ac4cb3",
+      "instructions.md": "4b1f44c11218f3e3549b7c04c78c3504d16c2dbc57066419e9ff45011eb207f8",
+      "question.md": "580fc9c1c82c6fda578ab12f6553c00de50dec970071b88f5e9c4a32caf973a7"
+    },
+    "Q02": {
+      "inputs.md": "4df047870f3672a719a420d87c825e6ab27335081690ebb155c216323c56cebb",
+      "instructions.md": "4b1f44c11218f3e3549b7c04c78c3504d16c2dbc57066419e9ff45011eb207f8",
+      "question.md": "ccdbccf6dffe9d08688f5b06275a26543bb29f3039241715e91c395b8bb200d9"
+    },
+    "Q03": {
+      "inputs.md": "0cfc47b74513378886e27c00c0f6b4102f678fca0e250f67a279007212f23424",
+      "instructions.md": "4b1f44c11218f3e3549b7c04c78c3504d16c2dbc57066419e9ff45011eb207f8",
+      "question.md": "b8003bc3ccd7205d9c85d3571b933ac6e909d7157850a6177b6fa16fcdd630fa"
+    },
+    "Q04": {
+      "inputs.md": "c80612ec331106fffab18d1e438c694cf132ebaa919f722de416e49dcf3310b6",
+      "instructions.md": "4b1f44c11218f3e3549b7c04c78c3504d16c2dbc57066419e9ff45011eb207f8",
+      "question.md": "72a667f0b78591f08bcad5e3cf3427df033968f8adbb02bc5aa79c7a7d3303e4"
+    },
+    "Q05": {
+      "inputs.md": "cc2274c1bf8152afa61366e363c7f598883150f69d1d15e7252f3baa0e4de47f",
+      "instructions.md": "4b1f44c11218f3e3549b7c04c78c3504d16c2dbc57066419e9ff45011eb207f8",
+      "question.md": "ec46c064023cfeb12ac373c5d030450b73ddeac019889da636f86d54c24130b0"
+    },
+    "Q06": {
+      "inputs.md": "56bb6cad6a18eae7001cd05368a67ce17c9d76a8392fffe7c61d498c229db01f",
+      "instructions.md": "4b1f44c11218f3e3549b7c04c78c3504d16c2dbc57066419e9ff45011eb207f8",
+      "question.md": "b7976c372789dd3f1dd7d8f286e9b824eedd11fd641e550c4cb523ab363ee517"
+    }
+  }
+}
